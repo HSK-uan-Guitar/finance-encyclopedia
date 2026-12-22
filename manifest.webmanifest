@@ -1,7 +1,7 @@
 {
   "name": "財經百科 — 投資理財互動學習 App",
   "short_name": "財經百科",
-  "description": "269 個財經投資名詞、233 組公式算例、30 堂課程、73 檔標的資料庫、10 大計算機、300 題測驗，支援離線與 GitHub Gist 三端同步。",
+  "description": "16 篇專題、371 個財經投資名詞、335 組公式算例、30 堂課程、73 檔標的資料庫、10 大計算機、456 題測驗，支援離線與 GitHub Gist 三端同步。",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

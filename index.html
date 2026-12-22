@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>財經百科</title>
-  <meta name="description" content="整合盤面期權籌碼、總體經濟、財報與初級會計、資產配置 ETF、個人理財與 73 檔標的資料庫的 269 詞互動學習 PWA App，含 233 組公式算例、30 堂課程、10 大計算機、300 題題庫與 GitHub Gist 三端同步。" />
+  <meta name="description" content="整合盤面期權籌碼、總體經濟、財報與初級會計、資產配置 ETF、個人理財與 73 檔標的資料庫的 371 詞互動學習 PWA App，含 16 篇專題、335 組公式算例、30 堂課程、10 大計算機、456 題題庫與 GitHub Gist 三端同步。" />
   <meta name="theme-color" content="#120f1c" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -233,11 +233,15 @@
           </div>
         </div>
 
-        <!-- Primary 6-View Switcher -->
+        <!-- Primary navigation -->
         <nav aria-label="主要學習模式" class="flex flex-wrap items-center gap-1 p-1 rounded-xl ed-subtle">
           <button id="nav-encyclopedia" onclick="switchView('encyclopedia')"
                   class="px-2.5 sm:px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition cursor-pointer whitespace-nowrap">
             名詞百科
+          </button>
+          <button id="nav-reading" onclick="location.hash='read'"
+                  class="px-2.5 sm:px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition cursor-pointer whitespace-nowrap">
+            專題閱讀
           </button>
           <button id="nav-courses" onclick="switchView('courses')"
                   class="px-2.5 sm:px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition cursor-pointer whitespace-nowrap">
@@ -265,7 +269,7 @@
         <div class="flex items-center gap-2 shrink-0">
           <div class="hidden xl:flex items-center gap-2 px-3 py-1.5 rounded-lg ed-subtle text-xs">
             <span class="ed-muted">已學會</span>
-            <span id="header-progress-text" class="font-semibold tabular-nums ed-ink">0 / 269</span>
+            <span id="header-progress-text" class="font-semibold tabular-nums ed-ink">0 / 371</span>
             <div class="w-16 h-1.5 rounded-full overflow-hidden" style="background: var(--ed-border);">
               <div id="header-progress-bar" class="h-full transition-all duration-300" style="width: 0%; background: var(--ed-accent);"></div>
             </div>
@@ -286,6 +290,23 @@
 
   <main class="max-w-7xl mx-auto px-4 sm:px-6 py-6 sm:py-8">
 
+    <section id="view-reading" class="hidden">
+      <div id="reading-index" class="space-y-5">
+        <div class="ed-surface rounded-2xl p-5 space-y-4">
+          <h1 class="text-2xl font-bold ed-ink">專題閱讀</h1>
+          <p class="ed-soft text-sm">從一個生活問題讀懂背後的原理。每篇附計算範例、延伸詞條與專屬練習，答錯的題目會收進錯題本。</p>
+          <div class="flex flex-wrap gap-3">
+            <input id="reading-search" type="search" oninput="filterReadings()" aria-label="搜尋專題全文" placeholder="搜尋文章、詞條或來源" class="ed-subtle ed-ink min-w-0 flex-1 rounded-xl p-3 text-sm border ed-border">
+            <select id="reading-category" onchange="filterReadings()" aria-label="專題分類" class="ed-subtle ed-ink rounded-xl p-3 text-sm border ed-border">
+              <option value="">全部主題</option>
+            </select>
+          </div>
+        </div>
+        <div id="reading-grid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4"></div>
+      </div>
+      <article id="reading-detail" class="hidden max-w-3xl mx-auto ed-surface rounded-2xl p-5 sm:p-10 space-y-5"></article>
+    </section>
+
     <!-- ==================== VIEW 1: ENCYCLOPEDIA ==================== -->
     <section id="view-encyclopedia" class="space-y-6">
 
@@ -294,14 +315,14 @@
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
           <div class="lg:col-span-7 space-y-3">
             <h1 class="text-2xl sm:text-3xl font-bold tracking-tight ed-ink">
-              把理財規劃、總經、財報會計、資產配置與盤面期權串成一套投資系統
+              把理財規劃、經濟學、財報會計、資產配置與盤面期權串成一套投資系統
             </h1>
             <p class="text-sm sm:text-base ed-soft leading-relaxed">
-              完整整合六大投資核心領域共 <span id="hero-total-count" class="font-semibold tabular-nums ed-ink">233</span> 個詞條，所有數值與比率均附 <strong class="ed-ink">清楚定義＋公式變數＋一步步計算範例</strong>。不想學的名詞可隨時點下方 <strong class="ed-ink">「自訂詞庫」</strong> 一鍵勾選隱藏（同步排除對應考題）。
+              <a class="font-bold underline" href="#read">讀 16 篇專題，練習案例題 →</a><br>六大領域共 <span id="hero-total-count" class="font-semibold tabular-nums ed-ink">371</span> 個詞條，所有數值與比率均附 <strong class="ed-ink">清楚定義＋公式變數＋一步步計算範例</strong>。不想學的名詞可隨時點下方 <strong class="ed-ink">「自訂詞庫」</strong> 一鍵勾選隱藏（同步排除對應考題）。
             </p>
             <div class="flex flex-wrap items-center gap-2 pt-1 text-xs">
               <span class="ed-pill pill-tx">模組一・盤面期權與技術籌碼</span>
-              <span class="ed-pill pill-macro">模組二・總體經濟學</span>
+              <span class="ed-pill pill-macro">模組二・個體與總體經濟學</span>
               <span class="ed-pill pill-fin">模組三・財報與估值</span>
               <span class="ed-pill pill-acct">模組四・初級會計學</span>
               <span class="ed-pill pill-port">模組五・資產配置、ETF／債券與風控</span>
@@ -323,7 +344,7 @@
               </div>
               <div class="flex items-start gap-2 p-2 rounded-lg" style="background: var(--ed-surface); border: 1px solid var(--ed-border);">
                 <span class="ed-pill pill-macro shrink-0">天氣氣候</span>
-                <div><strong class="ed-ink">總體經濟學</strong><span class="ed-soft">：通膨、聯準會利率、景氣循環與匯率資金水位</span></div>
+                <div><strong class="ed-ink">個體與總體經濟學</strong><span class="ed-soft">：供需、賽局、成長、利率與匯率</span></div>
               </div>
               <div class="flex items-start gap-2 p-2 rounded-lg" style="background: var(--ed-surface); border: 1px solid var(--ed-border);">
                 <span class="ed-pill pill-acct shrink-0">記帳底層</span>
@@ -366,7 +387,7 @@
         <div class="flex flex-wrap items-center gap-2 pb-0.5">
           <button onclick="setDomainFilter('all')" id="domain-all" class="px-3.5 py-1.5 rounded-full text-xs font-semibold ed-btn-ghost cursor-pointer whitespace-nowrap">全部領域</button>
           <button onclick="setDomainFilter('tx')" id="domain-tx" class="px-3.5 py-1.5 rounded-full text-xs font-semibold ed-btn-ghost cursor-pointer whitespace-nowrap">模組一：盤面期權與技術籌碼</button>
-          <button onclick="setDomainFilter('macro')" id="domain-macro" class="px-3.5 py-1.5 rounded-full text-xs font-semibold ed-btn-ghost cursor-pointer whitespace-nowrap">模組二：總體經濟學</button>
+          <button onclick="setDomainFilter('macro')" id="domain-macro" class="px-3.5 py-1.5 rounded-full text-xs font-semibold ed-btn-ghost cursor-pointer whitespace-nowrap">模組二：個體與總體經濟學</button>
           <button onclick="setDomainFilter('fin')" id="domain-fin" class="px-3.5 py-1.5 rounded-full text-xs font-semibold ed-btn-ghost cursor-pointer whitespace-nowrap">模組三：財務報表與估值</button>
           <button onclick="setDomainFilter('acct')" id="domain-acct" class="px-3.5 py-1.5 rounded-full text-xs font-semibold ed-btn-ghost cursor-pointer whitespace-nowrap">模組四：初級會計學</button>
           <button onclick="setDomainFilter('port')" id="domain-port" class="px-3.5 py-1.5 rounded-full text-xs font-semibold ed-btn-ghost cursor-pointer whitespace-nowrap">模組五：資產配置、ETF／債券與風控</button>
@@ -380,7 +401,7 @@
       <!-- Results Summary & Term Cards Grid -->
       <div class="flex flex-wrap items-center justify-between gap-2 text-xs ed-muted px-1">
         <div class="flex items-center gap-2">
-          <span id="results-count" class="tabular-nums">顯示 233 個詞條</span>
+          <span id="results-count" class="tabular-nums">顯示 371 個詞條</span>
           <span id="hidden-badge" class="hidden ed-pill pill-warn cursor-pointer" onclick="openManageModal()">已隱藏 0 詞（點此管理）</span>
         </div>
         <div class="flex items-center gap-3">
@@ -488,7 +509,7 @@
           <div>
             <h2 class="text-xl sm:text-2xl font-bold ed-ink">全方位實戰測驗與動手練習中心</h2>
             <p class="text-sm ed-soft mt-1">
-              共 <span id="quiz-total-active" class="font-semibold tabular-nums ed-ink">256</span> 題選擇題庫 ＋ <strong>8 題借貸分錄實作</strong> ＋ <strong>18 題數字計算填答</strong> ＋ <strong>6 大綜合情境案例（18 小題）</strong>（合計 300 題練習）。
+              共 <span id="quiz-total-active" class="font-semibold tabular-nums ed-ink">412</span> 題選擇題庫 ＋ <strong>8 題借貸分錄實作</strong> ＋ <strong>18 題數字計算填答</strong> ＋ <strong>6 大綜合情境案例（18 小題）</strong>（合計 <span id="quiz-total-all">456</span> 題練習）。
             </p>
           </div>
           <div class="flex items-center gap-2.5 text-xs shrink-0">
@@ -509,7 +530,7 @@
 
         <!-- 4 Practice Format Tabs -->
         <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-2 pt-3 border-t ed-border">
-          <button onclick="selectQuizSubtab('mcq')" id="qsub-mcq" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold ed-btn-ghost cursor-pointer text-left sm:text-center">1. 精選選擇題庫（256 題）</button>
+          <button onclick="selectQuizSubtab('mcq')" id="qsub-mcq" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold ed-btn-ghost cursor-pointer text-left sm:text-center">1. 精選選擇題庫（412 題）</button>
           <button onclick="selectQuizSubtab('journal')" id="qsub-journal" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold ed-btn-ghost cursor-pointer text-left sm:text-center">2. 初會借貸分錄實作（8 題）</button>
           <button onclick="selectQuizSubtab('calc')" id="qsub-calc" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold ed-btn-ghost cursor-pointer text-left sm:text-center">3. 實戰數字計算填答（18 題）</button>
           <button onclick="selectQuizSubtab('cases')" id="qsub-cases" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold ed-btn-ghost cursor-pointer text-left sm:text-center">4. 微型綜合情境診斷（6 案）</button>
@@ -523,7 +544,7 @@
       <div id="quiz-panel-mcq" class="space-y-5">
         <div class="ed-surface rounded-2xl p-4 sm:p-5 space-y-3.5">
           <div class="flex flex-wrap items-center justify-between gap-2">
-            <div class="text-xs font-bold uppercase tracking-wider ed-muted">自訂出題條件（支援 27 個小章節精準刷題）</div>
+            <div class="text-xs font-bold uppercase tracking-wider ed-muted">自訂出題條件（支援 41 個小章節精準刷題）</div>
             <div class="flex flex-wrap items-center gap-1.5 text-xs">
               <button onclick="startCustomQuiz('wrong')" class="px-3 py-1.5 rounded-lg font-semibold ed-btn-ghost cursor-pointer" style="color: var(--ed-red); border-color: var(--ed-red);">
                 只練錯題本 (<span id="wrong-btn-count">0</span>)
@@ -541,7 +562,7 @@
                       style="background: var(--ed-bg); border: 1px solid var(--ed-border); color: var(--ed-ink);">
                 <option value="all">全部六大領域</option>
                 <option value="tx">模組一：盤面期權與技術籌碼</option>
-                <option value="macro">模組二：總體經濟學</option>
+                <option value="macro">模組二：個體與總體經濟學</option>
                 <option value="fin">模組三：財務報表與估值</option>
                 <option value="acct">模組四：初級會計學</option>
                 <option value="port">模組五：資產配置、ETF／債券與風控</option>
@@ -828,6 +849,7 @@
     <button onclick="applyPwaUpdate()" class="px-3 py-1.5 rounded-lg text-xs font-semibold ed-btn-primary cursor-pointer shrink-0">更新</button>
   </div>
 
+<script src="./study-v2.js"></script>
 <script>
 const CHAPTERS = [
   { id: 'tx-futures', domain: 'tx', name: '1.1 期貨合約與量價' },
@@ -859,9 +881,12 @@ const CHAPTERS = [
   { id: 'wealth-life', domain: 'wealth', name: '6.4 銀行、信用卡、貸款、保險、房產與退休金' }
 ];
 
+CHAPTERS.push(...STUDY_CHAPTERS);
+CHAPTERS.sort((a, b) => a.name.localeCompare(b.name, 'zh-Hant', { numeric: true }));
+
 const DOMAIN_META = {
   tx: { label: '盤面期權與技術籌碼', pillClass: 'pill-tx' },
-  macro: { label: '總體經濟學', pillClass: 'pill-macro' },
+  macro: { label: '個體與總體經濟學', pillClass: 'pill-macro' },
   fin: { label: '財務報表與估值', pillClass: 'pill-fin' },
   acct: { label: '初級會計學', pillClass: 'pill-acct' },
   port: { label: '資產配置・ETF／債券與風控', pillClass: 'pill-port' },
@@ -2632,11 +2657,11 @@ const TERMS_PART_6 = [
   },
   {
     id: 'w-fire4', domain: 'wealth', chapter: 'wealth-plan', title: '4% 安全提領法則（FIRE 財務自由計算）', en: '4% Safe Withdrawal Rate (FIRE Number)', tag: '退休規劃',
-    def: '源自美國三一研究（Trinity Study）：在股債平衡配置下，退休首年提領總資產的 4% 作為生活費（後續每年隨通膨微調），資產可支撐 30 年以上不歸零的機率極高；換算財務自由門檻 ＝ 年生活費 × 25 倍。',
-    understand: '如果你退休後一年需要 60 萬（月花 5 萬），60 萬 × 25 = 1,500 萬就是你的財務自由數字！且這包含「股息＋賣出部分資本利得」，不必為了領現金而硬去買報酬較差的高股息。',
+    def: '以 Bengen 的美國歷史研究及後續三一研究為背景。第一年提領投資組合起始價值的 4%，之後按物價調整提款金額。常見試算期為 30 年，結果受市場、年期、稅費與資產配置影響。',
+    understand: '先從年生活費扣除年金等穩定收入。每年若仍缺 60 萬，按 4% 試算，起始資產約 1,500 萬。股息與售出資產所得都可作為現金來源。',
     example: '目標退休月花費 5 萬（年花 60 萬）→ FIRE 資產門檻 = 60 萬 ÷ 4% = 1,500 萬元（保守型可抓 3.5% ＝ 28.6 倍 ≈ 1,714 萬）。',
-    pitfall: '退休前 5 年若剛好遇上嚴重股災（「報酬順序風險 Sequence of Returns Risk」），持續提領會加速本金耗損，因此臨近退休應預留 2–3 年現金與短債緩衝。',
-    related: ['w-rule72', 'w-real-return', 'port-rebalance']
+    pitfall: '歷史模擬無法保證未來一定足夠。退休初期的虧損尤其不利，宜比較不同支出彈性、年限與現金緩衝。',
+    related: ['sequence', 'currentwr', 'guardcut', 'w-rule72', 'w-real-return', 'port-rebalance']
   },
   {
     id: 'w-real-return', domain: 'wealth', chapter: 'wealth-plan', title: '實質報酬率與通膨購買力侵蝕', en: 'Real Return & Purchasing Power Erosion', tag: '複利核心',
@@ -3053,12 +3078,12 @@ const TERMS_PART_RICH02 = [
     related: ['w-real-estate', 'w-mortgage-eq', 'w-tw-divtax']
   },
   {
-    id: 'w-tw-retire', domain: 'wealth', chapter: 'wealth-life', title: '台灣退休金三支柱與「勞退自提 6%」超級節稅攻略', en: 'Taiwan 3-Pillar Pension & 6% Voluntary Tax Shield', tag: '退休規劃',
-    def: '台灣上班族退休三大來源：① 勞保老年給付（社會保險、選月領年金通常比一次領划算且活越久領越多）、② 勞工退休金新制（專戶制：雇主強制提撥 6% ＋ 個人可選「自願提繳最高 6%」免計入當年所得稅）、③ 個人投資退休金。',
-    understand: '<strong>勞退自提 6% 是台灣高所得上班族最被低估的合法神級節稅器！</strong>如果你適用綜所稅率 20% 或 30%，每年自提 10 萬元進勞退專戶，隔年報稅立刻直接省下 2–3 萬所得稅（等同第一年就先賺 20%–30% 確定報酬！），而且專戶還享有政府「兩年定存利率保底」與長期勞退基金平均 6%+ 分紅！',
-    example: '月薪 10 萬（適用 20% 稅率）選自提 6%（月提 6,000、年提 72,000 元）：隔年綜所稅直接少繳 72,000 × 20% = NT$14,400 元！',
-    pitfall: '勞退專戶資金須等到年滿 60 歲才能請領（鎖住流動性）；因此 5% 稅率小資族若資金吃緊可優先自買市值 ETF，但 **12%–40% 稅率上班族強烈建議提滿 6%**！',
-    related: ['w-fire4', 'w-tw-divtax', 'w-savings-rate']
+    id: 'w-tw-retire', domain: 'wealth', chapter: 'wealth-life', title: '台灣退休金三支柱與勞退自提', en: 'Taiwan 3-Pillar Pension & 6% Voluntary Tax Shield', tag: '退休規劃',
+    def: '勞保老年給付來自社會保險。適用勞退新制的一般受僱勞工，雇主須依月提繳工資至少提繳 6%，勞工可另在 6% 範圍內自願提繳。家庭也可用個人儲蓄和投資補足缺口。',
+    understand: '先確認月提繳工資與適用級距，再比較有無自提的實際應納稅額。合法自提額可排除於當年度薪資所得，當期稅差與專戶投資報酬應分開計算。',
+    example: '假設全年自提 36,000 元，全額適用 12% 邊際稅率，其他條件不變，當期少繳 4,320 元。',
+    pitfall: '一般須年滿 60 歲才可請領勞退新制退休金，特殊情形另有規定。選擇自提比例前應考慮流動性、未來領取時稅負及其他資金需求。',
+    related: ['pension', 'voluntary', 'w-fire4', 'w-tw-divtax', 'w-savings-rate']
   },
   {
     id: 'w-subsidy-safety', domain: 'wealth', chapter: 'wealth-life', title: '個人理財安全網：政府補助、勞保失業給付與節流三原則', en: 'Financial Safety Net: Unemployment Benefits, Subsidies & Smart Frugality', tag: '理財實務',
@@ -3103,6 +3128,10 @@ const TERMS_PART_RICH02 = [
 ];
 
 const ALL_TERMS = [...TERMS_PART_1, ...TERMS_PART_1B, ...TERMS_PART_2, ...TERMS_PART_3, ...TERMS_PART_4, ...TERMS_PART_5, ...TERMS_PART_6, ...TERMS_PART_RICH01, ...TERMS_PART_RICH02];
+for (const item of STUDY_TERMS) {
+  const chapter = CHAPTERS.find(c => c.id === item.chapter);
+  ALL_TERMS.push({ ...item, domain: chapter.domain, tag: chapter.name.split(' ').slice(1).join(' ') });
+}
 const TERM_MAP = Object.fromEntries(ALL_TERMS.map(t => [t.id, t]));
 
 /* ==================== QUIZ BANK (60 QUESTIONS: 18 TX + 15 MACRO + 15 FIN + 12 ACCT) ==================== */
@@ -5228,10 +5257,10 @@ const QUIZ_BANK = [
   },
   {
     id: 'q-r02-17', domain: 'wealth', type: '計算題', termId: 'w-tw-retire',
-    q: '月薪 60,000 元的上班族（綜所稅率級距 12%），選擇「勞退新制自願提繳 6%」，一年自提 43,200 元存入個人專戶。光看當年度直接省下的所得稅就約為多少？',
+    q: '某勞工全年自提 43,200 元，假設全額適用 12% 邊際稅率且其他條件不變，當年少繳多少所得稅？',
     options: ['5,184 元（相當於自提金額立刻鎖定 12% 節稅回報，外加政府 2 年期定存最低收益保證）', '432 元', '0 元（自提不能抵稅）', '21,600 元'],
     ans: 0,
-    explain: '勞退自提 6% 不計入當年度薪資所得課稅，直接省稅 = 43,200 × 12% = 5,184 元！所得稅級距 12% 以上者自提 6% 的節稅效益非常顯著。'
+    explain: '43,200 × 12%＝5,184 元。這是當期所得稅差額，實際跨級距時需分段計算。'
   },
   {
     id: 'q-r02-18', domain: 'wealth', type: '觀念題', termId: 'w-subsidy-safety',
@@ -5979,10 +6008,10 @@ const COURSES = [
   {
     id: 'c-wealth-6', track: 'wealth', num: '第 6 課', title: '台灣全方位個人理財實務：銀行／信用卡、信貸 APR、六大保險、買房稅制與勞退自提 6%',
     goal: '把日常生活中會用到的台灣理財工具一次串聯：數位帳戶與信用卡、個人與企業貸款 APR、六大基本保障保險、買房自備款與房地合一稅 2.0、勞保勞退與政府補助防詐。',
-    story: '投資報酬率多賺 2% 很不容易，但如果刷卡動到 15% 循環息、信貸沒看 APR 被收高開辦費、買錯高保費儲蓄險、或沒用勞退自提 6% 白白多繳所得稅，一年輕鬆漏掉好幾萬元！先把漏水桶補好，投資才滾得快。',
+    story: '一家人準備買房、繳保費並安排退休儲蓄。把各項費用與未來可以領取的資金放回時間表，每個月還剩多少可動用現金？',
     blocks: [
       { h: '日常現金流防漏四大支柱：記帳分流 × 數位帳戶 × 信用卡 × 貸款 APR', code: '1. 先存後花＋帳戶分流：薪轉日自動撥出投資／儲蓄款，每月只追蹤「淨資產變化」\n2. 數位帳戶高利活存：算清「限額內高利＋超額牌告」的加權平均實質利率，別被標題騙\n3. 信用卡黃金法則：全額繳清絕不動循環息（15%）；海外消費 淨回饋 = 回饋% − 1.5% 國外手續費\n4. 個人信貸／企業貸款：永遠只比「總費用年百分率（APR）」，且留意綁約違約金與好壞債分界' },
-      { h: '人生三大重頭戲：六大保險 × 買房與房地合一稅 2.0 × 勞退自提 6% 與稅制', p: '<strong>保險</strong>嚴守「保大不保小、先定期後終身、雙十原則」，優先配置實支實付醫療、意外、重大傷病、癌症一次金與定期壽險。<strong>買房</strong>現金除 2 成頭期外須再預留 10%～15% 稅費裝潢，並搞懂<strong>房地合一稅 2.0</strong>（2 年內 45%，自住設籍滿 6 年享 400 萬免稅＋10%）。<strong>退休與節稅</strong>必懂台灣綜所稅<strong>累進稅率</strong>（多賺絕不會倒賠稅），稅率 12% 以上強烈評估<strong>勞退自提 6%</strong>立刻鎖定節稅回報，並善用官方 <code>.gov.tw</code> 查詢失業給付與各項政府補助！' }
+      { h: '人生三大重頭戲：六大保險 × 買房與房地合一稅 2.0 × 勞退自提 6% 與稅制', p: '<strong>保險</strong>嚴守「保大不保小、先定期後終身、雙十原則」，優先配置實支實付醫療、意外、重大傷病、癌症一次金與定期壽險。<strong>買房</strong>現金除 2 成頭期外須再預留 10%～15% 稅費裝潢，並搞懂<strong>房地合一稅 2.0</strong>（2 年內 45%，自住設籍滿 6 年享 400 萬免稅＋10%）。<strong>退休與節稅</strong>必懂台灣綜所稅<strong>累進稅率</strong>（多賺絕不會倒賠稅），比較<strong>勞退自提</strong>的當期稅差、資金限制與請領時課稅，並善用官方 <code>.gov.tw</code> 查詢失業給付與各項政府補助！' }
     ],
     terms: ['w-bookkeeping', 'w-cc-strategy', 'w-bank-digital', 'w-loan-apr', 'w-biz-loan', 'w-ins-6pillars', 'w-real-estate', 'w-house-tax', 'w-tw-retire', 'w-subsidy-safety', 'w-tax-brackets', 'w-learn-order'],
     drillType: 'calc', drillId: 'cd-15'
@@ -6910,8 +6939,8 @@ const FORMULA_GUIDE = {
     calc: '自住設籍滿 6 年後出售房屋，扣除成本與費用後淨獲利 600 萬元：\n1. 扣除自住免稅額 = 6,000,000 − 4,000,000 = 2,000,000 元\n2. 適用優惠稅率 10% → 應納稅額 = 2,000,000 × 10% = 200,000 元\n3. 對照：若未滿 2 年出售（稅率 45%），600 萬獲利稅金高達 6,000,000 × 45% = 2,700,000 元！'
   },
   'w-tw-retire': {
-    formula: '勞退新制自提 6% 當年度節稅額 ＝ 月提繳工資 × 6% × 12 個月 × 個人綜所稅邊際稅率',
-    calc: '月薪 60,000 元、綜所稅邊際稅率 12% 上班族選擇自提 6%：\n1. 年度自提本金 = 60,000 × 6% × 12 = 43,200 元\n2. 當年立刻省下所得稅 = 43,200 × 12% = 5,184 元（相當於資金進帳前先穩拿 12% 節稅收益！）'
+    formula: '全額適用同一邊際稅率時，當年度節稅估計＝全年符合規定的自提額 × 邊際稅率',
+    calc: '假設全年自提 36,000 元，整筆均適用 12% 級距。當期稅額少 36,000 × 12%＝4,320 元。可用現金淨減 31,680 元。'
   },
   'w-subsidy-safety': {
     formula: '台灣就業保險失業給付(月) ＝ 離職退保前 6 個月平均月投保薪資 × 60%（有扶養無工作眷屬每人加給 10%，最高 80%）',
@@ -6922,8 +6951,8 @@ const FORMULA_GUIDE = {
     calc: '月薪稅後 65,000 元，薪轉日先自動轉出 20,000 元至投資與備用帳戶，其餘 45,000 元生活：\n1. 實質儲蓄率 = 20,000 ÷ 65,000 × 100% = 30.8%\n2. 年累積可投資本金 = 20,000 × 12 = 240,000 元（免每天記茶葉蛋細帳也穩穩存下 24 萬！）'
   },
   'w-biz-loan': {
-    formula: '企業償債保障倍數(DSCR) ＝ 年度營業淨現金流(EBITDA) ÷ (年度應還貸款本金 ＋ 年度利息支出)（銀行常要求 ≥ 1.25 倍）',
-    calc: '某中小企業年營業淨現金流 240 萬元，申請企業貸款每年須還本息合計 150 萬元：\n1. DSCR = 240 ÷ 150 = 1.60 倍（> 1.25 倍，現金流健康、核貸機率高）\n2. 若營收下滑至淨現金流 120 萬 → DSCR = 120 ÷ 150 = 0.80 倍（現金流不足償債，具週轉違約風險！）'
+    formula: '企業償債保障倍數(DSCR) ＝ 年度可供償債現金流 ÷ (年度應還貸款本金 ＋ 年度利息支出)（實際口徑依契約而定）',
+    calc: '某中小企業年營業淨現金流 240 萬元，申請企業貸款每年須還本息合計 150 萬元：\n1. DSCR = 240 ÷ 150 = 1.60 倍（當年現金流足以覆蓋本息）\n2. 若營收下滑至淨現金流 120 萬 → DSCR = 120 ÷ 150 = 0.80 倍（現金流不足償債，具週轉違約風險！）'
   },
   'w-tax-brackets': {
     formula: '台灣綜所稅應納稅額 ＝ 綜合所得淨額 × 該級距稅率 − 累進差額（僅超額部分適用高稅率，絕不會多賺反而倒賠）',
@@ -7172,6 +7201,13 @@ const CHECKLIST_TEMPLATES = {
   }
 };
 
+for (const term of STUDY_TERMS) {
+  FORMULA_GUIDE[term.id] = { formula: term.formula, calc: term.example };
+}
+for (const q of STUDY_QUESTIONS) {
+  QUIZ_BANK.push({ ...q, domain: TERM_MAP[q.termId].domain });
+}
+
 /* ==================== PERSISTENT STATE ==================== */
 const STORAGE_KEY = 'tx_macro_fin_encyclopedia_v3';
 const defaultState = {
@@ -7252,6 +7288,7 @@ let checklistChecks = {};
 
 // Quiz runtime state
 let quizQueue = [];
+let quizReadingId = '';
 let quizIndex = 0;
 let quizAnswered = false;
 let quizSessionCorrect = 0;
@@ -7288,8 +7325,12 @@ function toggleTheme() {
 }
 
 function switchView(view) {
+  if (currentView === 'reading' && view !== 'reading' && location.hash.startsWith('#read')) {
+    history.replaceState(null, '', location.pathname + location.search);
+  }
   currentView = view;
-  ['encyclopedia', 'courses', 'db', 'labs', 'sim', 'quiz'].forEach(v => {
+  if (view === 'reading') renderReading();
+  ['encyclopedia', 'reading', 'courses', 'db', 'labs', 'sim', 'quiz'].forEach(v => {
     const viewEl = document.getElementById(`view-${v}`);
     if (viewEl) viewEl.classList.toggle('hidden', v !== view);
     const navBtn = document.getElementById(`nav-${v}`);
@@ -7390,7 +7431,7 @@ function renderFilterControls() {
   const labels = {
     all: `全部領域 (${counts.all})`,
     tx: `模組一：盤面期權與技術籌碼 (${counts.tx})`,
-    macro: `模組二：總體經濟學 (${counts.macro})`,
+    macro: `模組二：個體與總體經濟學 (${counts.macro})`,
     fin: `模組三：財務報表與估值 (${counts.fin})`,
     acct: `模組四：初級會計學 (${counts.acct})`,
     port: `模組五：資產配置、ETF／債券與風控 (${counts.port})`,
@@ -7447,7 +7488,7 @@ function applyFiltersAndRender() {
     if (statusFilter === 'bookmarked' && !bmSet.has(t.id)) return false;
     if (q) {
       const fg = FORMULA_GUIDE[t.id];
-      const hay = `${t.title} ${t.en} ${t.tag} ${t.def} ${t.understand} ${t.example} ${t.pitfall} ${fg ? fg.formula + ' ' + fg.calc : ''}`.toLowerCase();
+      const hay = `${t.source ? (STUDY_SOURCES[t.source] || STUDY_SOURCES[t.source[0]]).label : ''} ${t.title} ${t.en} ${t.tag} ${t.def} ${t.understand} ${t.example} ${t.pitfall} ${fg ? fg.formula + ' ' + fg.calc : ''}`.toLowerCase();
       if (!hay.includes(q)) return false;
     }
     return true;
@@ -7560,6 +7601,11 @@ function openTermModal(termId) {
       <div class="ed-ink leading-relaxed">${term.pitfall}</div>
     </div>
 
+    ${term.source ? `<p class="text-xs ed-muted">延伸閱讀 · ${sourceLink(term.source)}</p>` : ''}
+    <div class="flex flex-wrap gap-2">
+      ${READINGS.filter(a => a.terms.includes(term.id)).map(a => `
+        <a href="#read/${a.id}" onclick="closeTermModal()" class="text-sm font-semibold underline ed-ink">專題 · ${a.title}</a>`).join('')}
+    </div>
     ${relatedHtml ? `
       <div class="space-y-2 pt-1">
         <div class="text-xs font-bold uppercase tracking-wider ed-muted">5. 關聯名詞（點選直接跳轉串聯學習）</div>
@@ -9733,6 +9779,7 @@ function updateQuizStats() {
   if (accEl) accEl.textContent = accStr;
   if (wrongEl) wrongEl.textContent = activeWrong.length;
   if (totalEl) totalEl.textContent = activeBank.length;
+  document.getElementById('quiz-total-all').textContent = activeBank.length + JOURNAL_DRILLS.length + CALC_DRILLS.length + CASE_STUDIES.reduce((n, c) => n + c.questions.length, 0);
   if (wrongBtnCnt) wrongBtnCnt.textContent = activeWrong.length;
   if (qsubMcq) qsubMcq.textContent = `1. 精選選擇題庫（${activeBank.length} 題）`;
 
@@ -9744,7 +9791,7 @@ function renderWeaknessPanel(activeBank) {
   if (!wrap) return;
   const domains = [
     { id: 'tx', name: '模組一：盤面期權與技術籌碼', color: 'var(--ed-accent)' },
-    { id: 'macro', name: '模組二：總體經濟學', color: 'var(--ed-blue)' },
+    { id: 'macro', name: '模組二：個體與總體經濟學', color: 'var(--ed-blue)' },
     { id: 'fin', name: '模組三：財報與估值', color: 'var(--ed-amber)' },
     { id: 'acct', name: '模組四：初級會計學', color: 'var(--ed-green)' },
     { id: 'port', name: '模組五：資產配置、ETF／債券與風控', color: 'var(--ed-indigo)' },
@@ -9862,20 +9909,18 @@ function startCustomQuiz(mode) {
     return;
   }
 
-  quizQueue = pool;
-  quizIndex = 0;
-  quizSessionCorrect = 0;
-  quizAnswered = false;
-  renderQuizQuestion();
+  beginQuiz(pool);
 }
 
 function renderQuizQuestion() {
   const arena = document.getElementById('quiz-arena');
+  const backToArticle = quizReadingId ? `<a class="text-sm underline ed-ink" href="#read/${quizReadingId}">← 回到專題</a>` : '';
   if (quizIndex >= quizQueue.length) {
     const pct = Math.round((quizSessionCorrect / quizQueue.length) * 100);
     arena.innerHTML = `
       <div class="text-center py-8 space-y-4 max-w-lg mx-auto">
-        <span class="ed-pill pill-ok">${quizModeLabel}・作答完成</span>
+        ${backToArticle}
+        <div class="font-bold ed-ink break-words">${quizModeLabel}・作答完成</div>
         <div class="text-4xl font-bold tabular-nums ed-ink">${quizSessionCorrect} / ${quizQueue.length} <span class="text-xl ed-muted">(${pct}%)</span></div>
         <p class="text-sm ed-soft">${pct >= 80 ? '實力非常紮實！答錯的題目已自動存進錯題本，你也可以切到上方「借貸分錄實作 / 數字計算 / 案例診斷」挑戰進階實戰！' : '很好的練習！答錯的題目已全部收錄到錯題本，弱點統計也已更新。'}</p>
         <div class="flex flex-wrap justify-center gap-2.5 pt-2">
@@ -9896,6 +9941,7 @@ function renderQuizQuestion() {
 
   arena.innerHTML = `
     <div class="space-y-5 max-w-3xl mx-auto">
+      ${backToArticle}
       <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
         <div class="flex flex-wrap items-center gap-1.5">
           <span class="ed-pill ${dm.pillClass}">${dm.label}</span>
@@ -9983,6 +10029,123 @@ function submitQuizAnswer(chosenIdx) {
 function nextQuizQuestion() {
   quizIndex++;
   quizAnswered = false;
+  renderQuizQuestion();
+}
+
+/* ==================== 專題閱讀 ==================== */
+function sourceLink(code) {
+  const ref = STUDY_SOURCES[code] || STUDY_SOURCES[code[0]];
+  const num = code.slice(1);
+  const chapter = num && !ref.url ? ` 第 ${num} 章` : '';
+  const label = escapeHtmlText(ref.label + chapter);
+  return ref.url
+    ? `<a class="underline" href="${ref.url}" target="_blank" rel="noopener noreferrer">${label} ↗</a>`
+    : label;
+}
+
+function readingFor(id) {
+  return READINGS.find(a => a.id === id);
+}
+
+function readingQuestions(article) {
+  return getActiveQuizBank().filter(q => article.terms.includes(q.termId));
+}
+
+function readingProgress(article) {
+  const pool = readingQuestions(article);
+  const done = pool.filter(q => appState.answeredMap[q.id]).length;
+  return pool.length ? `已答 ${done} / ${pool.length} 題` : '相關題目已隱藏';
+}
+
+function filterReadings() {
+  const query = document.getElementById('reading-search').value.trim().toLowerCase();
+  const category = document.getElementById('reading-category').value;
+  const list = READINGS.filter(a =>
+    (!category || a.tag === category) &&
+    [a.title, a.tag, ...a.body, ...a.terms.map(id => TERM_MAP[id].title),
+      ...a.refs.map(code => STUDY_SOURCES[code].label)]
+      .join(' ').toLowerCase().includes(query)
+  );
+  document.getElementById('reading-grid').innerHTML = list.map(a => `
+    <a href="#read/${a.id}" class="ed-card rounded-2xl p-5 block space-y-3">
+      <div class="flex gap-2 justify-between items-center">
+        <span class="ed-pill ${DOMAIN_META[TERM_MAP[a.terms[0]].domain].pillClass}">${a.tag}</span>
+        <span class="text-xs ed-muted">${readingProgress(a)}</span>
+      </div>
+      <h2 class="text-lg font-bold ed-ink leading-snug">${a.title}</h2>
+      <p class="text-sm ed-soft leading-relaxed line-clamp-3">${a.body[0]}</p>
+      <span class="inline-block text-sm font-semibold" style="color:var(--ed-accent)">閱讀全文 →</span>
+    </a>`).join('') || '<p class="ed-muted">找不到相關文章，請換個關鍵字或選擇全部主題。</p>';
+}
+
+function renderReading() {
+  const article = readingFor(location.hash.slice(6));
+  const detail = document.getElementById('reading-detail');
+  document.getElementById('reading-index').classList.toggle('hidden', !!article);
+  detail.classList.toggle('hidden', !article);
+  if (!article) {
+    filterReadings();
+    return;
+  }
+  const visible = article.terms.filter(id => !getHiddenSet().has(id));
+  const related = visible.map(id => `<button class="ed-btn-ghost rounded-lg text-sm px-3 py-2 text-left" onclick="openTermModal('${id}')">${TERM_MAP[id].title}</button>`).join('');
+  const body = article.body.map(line => line.startsWith('#')
+    ? `<h2 class="text-xl font-bold ed-ink pt-4">${escapeHtmlText(line.slice(1))}</h2>`
+    : `<p class="ed-soft" style="line-height:2">${escapeHtmlText(line)}</p>`).join('');
+  detail.innerHTML = `
+    <a class="inline-block text-sm ed-soft" href="#read">← 所有專題</a>
+    <div class="flex items-center gap-3 text-xs ed-muted">
+      <span class="ed-pill pill-neutral">${article.tag}</span>
+      <span>約 ${Math.ceil(article.body.join('').length / 330)} 分鐘</span>
+      <span>${readingProgress(article)}</span>
+    </div>
+    <h1 class="text-2xl sm:text-3xl ed-ink font-bold leading-snug">${article.title}</h1>
+    ${body}
+    <div class="border-t ed-border pt-5 flex gap-3 flex-wrap items-center justify-between">
+      <a class="ed-soft text-sm" href="#read">← 所有專題</a>
+      ${readingQuestions(article).length ? `<button id="reading-quiz" class="ed-btn-primary rounded-xl px-4 py-3 font-semibold" onclick="practiceReading('${article.id}')">練習本篇 · ${readingQuestions(article).length} 題 →</button>` : ''}
+    </div>
+    ${related ? `<h2 class="ed-ink font-bold">搭配閱讀的詞條與算例</h2><div class="flex flex-wrap gap-2">${related}</div>` : ''}
+    <div class="ed-subtle rounded-xl p-4 space-y-2 text-sm ed-muted">
+      <h2 class="font-bold ed-ink">參考與延伸閱讀</h2>
+      ${article.refs.map(code => `<div>${sourceLink(code)}</div>`).join('')}
+      <p class="text-xs leading-relaxed">案例及題目為教學設計。費率、稅制與給付資格請依適用年度的官方資料及合約核對。</p>
+    </div>`;
+}
+
+function openReadingRoute() {
+  closeTermModal();
+  if (location.hash === '#read' || location.hash.startsWith('#read/')) {
+    switchView('reading');
+    window.scrollTo(0, 0);
+  } else if (currentView === 'reading') {
+    switchView('encyclopedia');
+  }
+}
+
+document.getElementById('reading-category').innerHTML += [...new Set(READINGS.map(a => a.tag))]
+  .map(tag => `<option>${tag}</option>`).join('');
+window.addEventListener('hashchange', openReadingRoute);
+
+function practiceReading(id) {
+  const article = readingFor(id);
+  const pool = readingQuestions(article);
+  if (!pool.length) return;
+  switchView('quiz');
+  selectQuizSubtab('mcq');
+  quizModeLabel = article.title;
+  beginQuiz(shuffleArr(pool), id);
+  const arena = document.getElementById('quiz-arena');
+  arena.style.scrollMarginTop = (document.querySelector('header').offsetHeight + 12) + 'px';
+  arena.scrollIntoView();
+}
+
+function beginQuiz(pool, readingId = '') {
+  quizQueue = pool;
+  quizIndex = 0;
+  quizSessionCorrect = 0;
+  quizAnswered = false;
+  quizReadingId = readingId;
   renderQuizQuestion();
 }
 
@@ -10556,7 +10719,9 @@ function mergeStates(localSt, remoteSt) {
   for (const [qid, chosen] of Object.entries(mergedAnswered)) {
     const q = quizById[qid];
     if (!q) continue;
-    if (chosen === q.ans) correctCount++;
+    // Older backups can contain an option index instead of the current status string.
+    if (Number.isInteger(chosen)) mergedAnswered[qid] = chosen === q.ans ? 'right' : 'wrong';
+    if (mergedAnswered[qid] === 'right') correctCount++;
     else wrongSet.add(qid);
   }
 
@@ -10593,6 +10758,7 @@ function applyMergedStateToUI(nextState) {
   updateQuizStats();
   renderFilterControls();
   applyFiltersAndRender();
+  if (currentView === 'reading') renderReading();
   if (currentView === 'courses') renderCoursesView();
   if (currentView === 'sim') renderSimView();
   if (currentView === 'db') renderDbView();
@@ -10918,6 +11084,7 @@ applyFiltersAndRender();
 switchView('encyclopedia');
 startCustomQuiz('custom');
 isBootingApp = false;
+if (location.hash.startsWith('#read')) openReadingRoute();
 initSyncAndPwa();
 </script>
 </body>
