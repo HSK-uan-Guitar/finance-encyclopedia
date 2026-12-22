@@ -1,0 +1,32 @@
+{
+  "name": "財經百科 — 投資理財互動學習 App",
+  "short_name": "財經百科",
+  "description": "269 個財經投資名詞、233 組公式算例、30 堂課程、73 檔標的資料庫、10 大計算機、300 題測驗，支援離線與 GitHub Gist 三端同步。",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#120f1c",
+  "theme_color": "#120f1c",
+  "lang": "zh-Hant",
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
