@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>財經百科</title>
-  <meta name="description" content="整合盤面期權籌碼、總體經濟、財報與初級會計、資產配置 ETF、個人理財與 73 檔標的資料庫的 371 詞互動學習 PWA App，含 16 篇專題、335 組公式算例、30 堂課程、10 大計算機、456 題題庫與 GitHub Gist 三端同步。" />
+  <meta name="description" content="整合盤面期權籌碼、總體經濟、財報與初級會計、資產配置 ETF、個人理財與 73 檔標的資料庫的 377 詞互動學習 PWA App，含 52 篇專題、341 組公式算例、30 堂課程、10 大計算機、508 題題庫與 GitHub Gist 三端同步。" />
   <meta name="theme-color" content="#120f1c" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -269,7 +269,7 @@
         <div class="flex items-center gap-2 shrink-0">
           <div class="hidden xl:flex items-center gap-2 px-3 py-1.5 rounded-lg ed-subtle text-xs">
             <span class="ed-muted">已學會</span>
-            <span id="header-progress-text" class="font-semibold tabular-nums ed-ink">0 / 371</span>
+            <span id="header-progress-text" class="font-semibold tabular-nums ed-ink">0 / 377</span>
             <div class="w-16 h-1.5 rounded-full overflow-hidden" style="background: var(--ed-border);">
               <div id="header-progress-bar" class="h-full transition-all duration-300" style="width: 0%; background: var(--ed-accent);"></div>
             </div>
@@ -294,13 +294,22 @@
       <div id="reading-index" class="space-y-5">
         <div class="ed-surface rounded-2xl p-5 space-y-4">
           <h1 class="text-2xl font-bold ed-ink">專題閱讀</h1>
-          <p class="ed-soft text-sm">從一個生活問題讀懂背後的原理。每篇附計算範例、延伸詞條與專屬練習，答錯的題目會收進錯題本。</p>
+          <div class="flex flex-wrap gap-2" role="group" aria-label="閱讀來源">
+          <button id="read-local" onclick="chooseShelf(false)" class="ed-btn-primary text-sm rounded-xl px-4 py-2" aria-pressed="true">站內專題 · 52</button>
+          <button id="read-remote" onclick="chooseShelf(true)" class="ed-btn-ghost text-sm rounded-xl px-4 py-2" aria-pressed="false">市場先生原文 · 2,404</button>
+          </div>
+          <p id="reading-caption" class="ed-soft text-sm">站內文章附算例與練習，可離線閱讀。台灣稅制專題查核至 2026 年 12 月 23 日。</p>
+          <div id="tax-links" class="flex flex-wrap gap-3 text-sm underline">
+          <a href="#read/income">綜所稅</a><a href="#read/nhi">二代健保</a><a href="#read/estate">遺產稅</a><a href="#read/gift">贈與稅</a><a href="#read/holding">房屋稅</a><a href="#read/sale">房地合一</a>
+          </div>
           <div class="flex flex-wrap gap-3">
-            <input id="reading-search" type="search" oninput="filterReadings()" aria-label="搜尋專題全文" placeholder="搜尋文章、詞條或來源" class="ed-subtle ed-ink min-w-0 flex-1 rounded-xl p-3 text-sm border ed-border">
-            <select id="reading-category" onchange="filterReadings()" aria-label="專題分類" class="ed-subtle ed-ink rounded-xl p-3 text-sm border ed-border">
+            <input id="reading-search" type="search" oninput="filterReadings()" aria-label="搜尋專題全文" placeholder="搜尋文章、詞條或來源" class="ed-subtle ed-ink min-w-0 w-full sm:flex-1 rounded-xl p-3 text-sm border ed-border">
+            <select id="reading-category" onchange="filterReadings()" aria-label="專題分類" class="max-w-full ed-subtle ed-ink rounded-xl p-3 text-sm border ed-border">
               <option value="">全部主題</option>
             </select>
           </div>
+        <div id="reading-total" aria-live="polite" class="ed-muted text-sm"></div>
+        <div id="catalog-nav" class="hidden flex flex-wrap gap-2 text-sm items-center"></div>
         </div>
         <div id="reading-grid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4"></div>
       </div>
@@ -318,7 +327,7 @@
               把理財規劃、經濟學、財報會計、資產配置與盤面期權串成一套投資系統
             </h1>
             <p class="text-sm sm:text-base ed-soft leading-relaxed">
-              <a class="font-bold underline" href="#read">讀 16 篇專題，練習案例題 →</a><br>六大領域共 <span id="hero-total-count" class="font-semibold tabular-nums ed-ink">371</span> 個詞條，所有數值與比率均附 <strong class="ed-ink">清楚定義＋公式變數＋一步步計算範例</strong>。不想學的名詞可隨時點下方 <strong class="ed-ink">「自訂詞庫」</strong> 一鍵勾選隱藏（同步排除對應考題）。
+              <a class="font-bold underline" href="#read">讀 52 篇專題，練習案例題 →</a><br>六大領域共 <span id="hero-total-count" class="font-semibold tabular-nums ed-ink">377</span> 個詞條，所有數值與比率均附 <strong class="ed-ink">清楚定義＋公式變數＋一步步計算範例</strong>。不想學的名詞可隨時點下方 <strong class="ed-ink">「自訂詞庫」</strong> 一鍵勾選隱藏（同步排除對應考題）。
             </p>
             <div class="flex flex-wrap items-center gap-2 pt-1 text-xs">
               <span class="ed-pill pill-tx">模組一・盤面期權與技術籌碼</span>
@@ -401,7 +410,7 @@
       <!-- Results Summary & Term Cards Grid -->
       <div class="flex flex-wrap items-center justify-between gap-2 text-xs ed-muted px-1">
         <div class="flex items-center gap-2">
-          <span id="results-count" class="tabular-nums">顯示 371 個詞條</span>
+          <span id="results-count" class="tabular-nums">顯示 377 個詞條</span>
           <span id="hidden-badge" class="hidden ed-pill pill-warn cursor-pointer" onclick="openManageModal()">已隱藏 0 詞（點此管理）</span>
         </div>
         <div class="flex items-center gap-3">
@@ -466,7 +475,7 @@
           <button onclick="selectLab('fire')" id="lab-tab-fire" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium ed-btn-ghost cursor-pointer whitespace-nowrap">7. 複利與 4% FIRE 退休</button>
           <button onclick="selectLab('portfolio')" id="lab-tab-portfolio" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium ed-btn-ghost cursor-pointer whitespace-nowrap">8. 股債配置・夏普與回撤</button>
           <button onclick="selectLab('sizing')" id="lab-tab-sizing" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium ed-btn-ghost cursor-pointer whitespace-nowrap">9. 凱利部位 & 質押斷頭</button>
-          <button onclick="selectLab('taxmortgage')" id="lab-tab-taxmortgage" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium ed-btn-ghost cursor-pointer whitespace-nowrap">10. 台灣股利節稅 & 房貸</button>
+          <button onclick="selectLab('taxmortgage')" id="lab-tab-taxmortgage" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium ed-btn-ghost cursor-pointer whitespace-nowrap">10. 股利、健保、房貸與遺贈稅</button>
         </div>
       </div>
 
@@ -509,7 +518,7 @@
           <div>
             <h2 class="text-xl sm:text-2xl font-bold ed-ink">全方位實戰測驗與動手練習中心</h2>
             <p class="text-sm ed-soft mt-1">
-              共 <span id="quiz-total-active" class="font-semibold tabular-nums ed-ink">412</span> 題選擇題庫 ＋ <strong>8 題借貸分錄實作</strong> ＋ <strong>18 題數字計算填答</strong> ＋ <strong>6 大綜合情境案例（18 小題）</strong>（合計 <span id="quiz-total-all">456</span> 題練習）。
+              共 <span id="quiz-total-active" class="font-semibold tabular-nums ed-ink">464</span> 題選擇題庫 ＋ <strong>8 題借貸分錄實作</strong> ＋ <strong>18 題數字計算填答</strong> ＋ <strong>6 大綜合情境案例（18 小題）</strong>（合計 <span id="quiz-total-all">508</span> 題練習）。
             </p>
           </div>
           <div class="flex items-center gap-2.5 text-xs shrink-0">
@@ -530,7 +539,7 @@
 
         <!-- 4 Practice Format Tabs -->
         <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-2 pt-3 border-t ed-border">
-          <button onclick="selectQuizSubtab('mcq')" id="qsub-mcq" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold ed-btn-ghost cursor-pointer text-left sm:text-center">1. 精選選擇題庫（412 題）</button>
+          <button onclick="selectQuizSubtab('mcq')" id="qsub-mcq" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold ed-btn-ghost cursor-pointer text-left sm:text-center">1. 精選選擇題庫（464 題）</button>
           <button onclick="selectQuizSubtab('journal')" id="qsub-journal" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold ed-btn-ghost cursor-pointer text-left sm:text-center">2. 初會借貸分錄實作（8 題）</button>
           <button onclick="selectQuizSubtab('calc')" id="qsub-calc" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold ed-btn-ghost cursor-pointer text-left sm:text-center">3. 實戰數字計算填答（18 題）</button>
           <button onclick="selectQuizSubtab('cases')" id="qsub-cases" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold ed-btn-ghost cursor-pointer text-left sm:text-center">4. 微型綜合情境診斷（6 案）</button>
@@ -849,7 +858,9 @@
     <button onclick="applyPwaUpdate()" class="px-3 py-1.5 rounded-lg text-xs font-semibold ed-btn-primary cursor-pointer shrink-0">更新</button>
   </div>
 
-<script src="./study-v2.js"></script>
+<script src="./study-v3.js"></script>
+<script src="./tax.js"></script>
+<script src="./rich-index.js"></script>
 <script>
 const CHAPTERS = [
   { id: 'tx-futures', domain: 'tx', name: '1.1 期貨合約與量價' },
@@ -1959,7 +1970,7 @@ const TERMS_PART_3 = [
   {
     id: 'fin-payout', domain: 'fin', chapter: 'fin-cashflow', title: '配息率與現金殖利率', en: 'Payout Ratio & Dividend Yield', tag: '存股核心',
     def: '配息率（盈餘分配率）= 每股現金股利 ÷ EPS（賺 10 元分幾元給股東）；現金殖利率 = 每股現金股利 ÷ 目前股價 × 100%。',
-    understand: '殖利率就像把股票當房租算投報率。但要記住一個鐵律：<strong>除息當天股價會直接扣掉配息金額！</strong>只有日後股價漲回除息前價格（填息），你才真正把股息賺進口袋，否則只是左手換右手。',
+    understand: "純除息參考價會扣除現金股利，實際成交價仍由市場決定。持有期間報酬應合併股息與價差，再計入稅費。",
     example: 'EPS 10 元、配息 6 元 → 配息率 60%；若股價 120 元 → 現金殖利率 = 6 ÷ 120 = 5%。',
     pitfall: '「高殖利率陷阱」：景氣循環股（航運、鋼鐵）在最高點賺大錢配超多息，看起來殖利率 15%，但隔年獲利腰斬股價直接跌掉 50%（賺了股息、賠了巨額價差）。',
     related: ['fin-re', 'fin-fcf', 'fin-buyback']
@@ -2489,7 +2500,7 @@ const TERMS_PART_5 = [
   {
     id: 'port-cap-vs-div', domain: 'port', chapter: 'port-etfbond', title: '市值型 ETF vs 高股息 ETF（總報酬思維）', en: 'Market-Cap vs High-Dividend ETFs (Total Return)', tag: 'ETF 實戰',
     def: '市值型 ETF（如 0050／006208／VOO／VT）按公司規模持股並自動汰弱留強；高股息 ETF 專挑殖利率高的成分股發放現金流，但領息等於左手換右手（除息會扣股價）。',
-    understand: '配息不是銀行定存利息！100 元股票配息 8 元，隔天股價變 92 元，總資產仍是 100 元，唯有「填息」才算真賺。資產累積期（20–50 歲）追求總報酬（價差＋股息）極大化，歷史上市值型長期遠勝高股息，且省下股利稅與二代健保。',
+    understand: "除息前股價 100 元、配 8 元，若除息後股價 95 元，含息資產為 103 元，未填息也有正報酬。比較策略時納入價格變化、再投資、稅費與風險。",
     example: '高股息領 8% 息但股價跌 5% → 總報酬僅 +3%；市值型配 2% 息但股價漲 9% → 總報酬 +11%（還省稅）。',
     pitfall: '切忌被「年化配息率 10%」沖昏頭，若配息大量來自「收益平準金（自己本金）」或不斷貼息，只是拿本金發給自己還繳內扣費。',
     related: ['w-tw-exdiv', 'w-tw-divtax', 'port-etf-ter']
@@ -2698,59 +2709,59 @@ const TERMS_PART_6 = [
 
   // --- 6.2 台灣與海外投資稅務成本 (7 詞) ---
   {
-    id: 'w-tw-fee', domain: 'wealth', chapter: 'wealth-tax', title: '台股交易成本（手續費折讓與證交稅）', en: 'Taiwan Stock Trading Fees & Transaction Tax', tag: '台灣稅務',
-    def: '台股買賣皆收公定 0.1425% 手續費（券商電子下單常打 2–6 折）；賣出時再課徵證券交易稅（一般個股 0.3%、現股當沖減半 0.15%、股票 ETF 0.1%、債券 ETF 免徵至法定期限）。',
-    understand: '台股沒有「資本利得稅」（賺價差免所得稅！），這是台灣投資人超級大的稅務優勢；但頻繁短線進出每次一買一賣光是證交稅＋手續費就要 0.38%–0.58%，一年周轉 50 次光交易磨損就蒸發 20% 以上本金！',
+    id: 'w-tw-fee', domain: 'wealth', chapter: 'wealth-tax', title: '台股交易成本（手續費折讓與證交稅）', en: 'Taiwan Stock Trading Fees & Transaction Tax', tag: '台灣稅務', source: 'trade',
+    def: "券商手續費依契約、通路及最低費用計收。賣出一般上市櫃股票證交稅為成交額的 3‰，符合法定條件的現股當沖減徵期間為 1.5‰，一般股票 ETF 為 1‰。",
+    understand: "台灣境內居住個人出售一般上市櫃股票，證券交易所得目前停徵所得稅。未上市櫃股票等另須留意基本所得額。每次周轉仍會支付交易成本。",
     example: '買賣 1 張 100 元個股（10 萬元），手續費 3 折：買進費 43 元＋賣出費 43 元＋證交稅 300 元 = 386 元（損益兩平需漲 0.39%）。',
     pitfall: '注意多數券商單筆手續費有「最低消費 20 元」（零股多降為 1 元），小額零股頻繁買賣前先確認最低手續費才不會變相被收 2%！',
     related: ['tx-daytrade', 'port-etf-ter', 'w-tw-divtax']
   },
   {
-    id: 'w-tw-divtax', domain: 'wealth', chapter: 'wealth-tax', title: '台灣股利所得稅：8.5% 合併計稅 vs 28% 分離課稅', en: 'Taiwan Dividend Tax: 8.5% Credit vs 28% Flat Tax', tag: '台灣稅務',
-    def: '台灣股利報稅採二擇一：① 合併計稅：併入綜合所得稅，可享股利 8.5% 抵減稅額（每戶上限 8 萬元，對應約 94.1 萬股利）；② 分離課稅：直接按單一稅率 28% 課徵。',
-    understand: '小資族大福利！如果你綜所稅級距在 5%（甚至免稅），選合併計稅「繳 5% 卻倒退你 8.5%」，領股利反而能倒賺 3.5% 退稅！但當你的所得稅級距爬上 **30% 或 40%** 時，選 28% 分離課稅才划算——高所得族更該改抱少配息的市值型 ETF 或賺免稅價差！',
-    example: '稅率 5%、全年領股利 20 萬：應增稅 1 萬 − 抵減 1.7 萬(20萬×8.5%) = 淨退稅 7,000 元！若稅率 40%、領 100 萬股利，改選 28% 分離課稅可省下近 4 萬元。',
-    pitfall: '只看高股息「表面殖利率 8%」，稅率 30% 的高薪工程師被課 28% 股利稅＋2.11% 二代健保，實領殖利率直接打 7 折變 5.6%！',
+    id: 'w-tw-divtax', domain: 'wealth', chapter: 'wealth-tax', title: '台灣股利所得稅：8.5% 合併計稅 vs 28% 分離課稅', en: 'Taiwan Dividend Tax: 8.5% Credit vs 28% Flat Tax', tag: '台灣稅務', source: 'taxlaw',
+    def: "境內居住者以申報戶就全年符合規定的國內股利及盈餘擇一。併入綜所稅可抵減股利的 8.5%，每戶最多 8 萬元。分開計稅按 28% 計算，再合併報繳。",
+    understand: "以同一戶分別計算加股利前後的累進稅額，扣掉抵減額，再與分開計稅比較。選擇分開計稅可能影響長照、租金扣除資格，還須檢查基本稅額。",
+    example: "115 年度原淨額 55 萬，加股利 20 萬。新增稅額為 6 萬×5%＋14 萬×12%＝19,800 元。減去 17,000 元後增稅 2,800 元，分開計稅則增 56,000 元。",
+    pitfall: "稅差為負代表降低全年稅負，最後退補要看預扣款等。ETF 配息請先辨認所得組成，境外股息另計。",
     related: ['w-tw-nhi', 'port-cap-vs-div', 'w-tw-exdiv']
   },
   {
-    id: 'w-tw-nhi', domain: 'wealth', chapter: 'wealth-tax', title: '二代健保補充保費（2.11% 與單筆 2 萬元門檻）', en: 'NHI Supplementary Premium (2.11%)', tag: '台灣稅務',
-    def: '在台灣領取國內股利（含現金股利＋股票股利按面額 10 元計算），只要「單家公司單次發放」金額 ≥ NT$20,000，就會直接由股務代理代扣 2.11% 二代健保補充保費（單筆上限 1,000 萬元）。',
-    understand: '注意門檻是看「單一標的、單次配息」是否達到 2 萬元！因此把高股息拆成「季配／月配 ETF」或分散在 2–3 檔不同標的，只要單次股利控制在 19,999 元以下即可合法免扣；此外，配息中屬於「54C 以外的資本利得（76 財產交易所得）或收益平準金」也不課二代健保！',
-    example: '單次領到國內股利（54C）50,000 元 → 直接代扣 50,000 × 2.11% = NT$1,055；若分成 3 檔各領 16,666 元 → 補充保費 = 0 元！',
-    pitfall: '買海外 ETF（如美股掛牌或台灣掛牌之純海外資產 ETF，配息屬海外所得）免課台灣二代健保補充保費！',
+    id: 'w-tw-nhi', domain: 'wealth', chapter: 'wealth-tax', title: '二代健保補充保費（六類收入與 2.11% 計費規則）', en: 'NHI Supplementary Premium (2.11%)', tag: '台灣稅務', source: 'nhirule',
+    def: "一般非雇主、非自營業主且無免扣資格的保險對象，單次給付股利所得達 2 萬元，按計費所得全額乘 2.11%，單次計費上限 1,000 萬元。",
+    understand: "利息、租金、執行業務收入一般也有單次 2 萬門檻。兼職薪資看每月最低工資標準，高額獎金看全年累積與當月投保金額四倍。不同身分另有例外。",
+    example: "單次應計股利 19,999 元免扣，20,000 元扣 422 元，50,000 元扣 1,055 元。這筆費用與所得稅分開。",
+    pitfall: "先核對給付明細、身分及免扣證明。雇主或自營業主須處理已列入投保金額的部分。ETF 配息總額不等於應計股利，勿僅按入帳筆數推斷。",
     related: ['w-tw-divtax', 'w-tw-exdiv', 'w-overseas-tax']
   },
   {
     id: 'w-tw-exdiv', domain: 'wealth', chapter: 'wealth-tax', title: '除權息參考價、填息與貼息真相', en: 'Ex-Dividend Price, Fill-the-Gap & Dividend Trap', tag: '台灣稅務',
-    def: '除息日當天開盤參考價會直接扣除發放的現金股利；股價重新漲回除息前價格稱「填息」（才算真的賺到錢），遲遲漲不回甚至越跌越低稱「貼息」（賺了股息賠了價差）。',
-    understand: '公司發股息就像從公司金庫搬錢到你口袋——公司本身價值等額減少，所以股價同步扣減。除權息本身不創造任何財富，只有當公司後續繼續賺錢、市場把股價推回原價（填息），這筆股息才真正轉化為淨報酬！',
+    def: "純現金除息的參考價為除息前收盤價減現金股利。價格回到除息前收盤價稱填息，實際報酬仍取決於買價與股息。",
+    understand: "持有成本 100 元，配 6 元後賣 97 元，稅費前仍賺 3 元。除息本身不增加財富，填息也不是獲利的必要條件。",
     example: '除息前收 100 元、配發現金股利 6 元 → 除息參考價 = 100 − 6 = 94 元；若股價漲回 100 元即「完成填息」，若跌到 88 元則為「貼息」。',
     pitfall: '高稅率投資人常在除息前賣出、除息後買回（「棄權息」節稅），但須評估是否錯過跳空填息行情與來回交易稅費。',
     related: ['port-cap-vs-div', 'acct-equity', 'w-tw-divtax']
   },
   {
-    id: 'w-us-wht', domain: 'wealth', chapter: 'wealth-tax', title: '美股 30% 股息預扣稅 vs 愛爾蘭註冊 ETF（15%）', en: 'US 30% Dividend Withholding Tax vs Irish-Domiciled UCITS (15%)', tag: '海外稅務',
-    def: '台灣投資人買美國註冊股票／ETF（如 VOO、VT）雖免資本利得稅，但現金股息會被美國政府直接預扣 30%；若改買在英國倫敦掛牌的愛爾蘭註冊 ETF（如 VWRA、CSPX），受美愛稅務協定保護，預扣稅減半至 15% 且可選累積型自動再投資。',
-    understand: '舉個具體數字：VOO 殖利率約 1.5%，30% 稅大約每年吃掉 0.45% 報酬；換成愛爾蘭註冊的 CSPX（15% 稅），每年立刻省回 0.225% 稅負，還沒有美國遺產稅（非美籍 6 萬美元免稅額上限）的潛在風險！',
-    example: '投資美股高息股領息 10,000 美元：美股直接預扣 3,000 美元（實拿 7,000）；愛爾蘭 ETF 僅扣 1,500 美元（實拿 8,500，多拿 1,500 美元）。',
-    pitfall: '美國公債利息（如直接買美國國庫券或經認定屬 Qualified Interest 的純美債 ETF 如 SGOV/TLT）在多數海外券商可享免稅或次年自動退稅，跟股票股息 30% 不同！',
+    id: 'w-us-wht', domain: 'wealth', chapter: 'wealth-tax', title: '美股 30% 股息預扣稅 vs 愛爾蘭註冊 ETF（15%）', en: 'US 30% Dividend Withholding Tax vs Irish-Domiciled UCITS (15%)', tag: '海外稅務', source: 'irsa',
+    def: "未享協定待遇的非美國稅務居民領一般美國來源股息，通常預扣 30%。符合美愛協定的愛爾蘭基金收到美股一般股息，基金層可能適用 15%。",
+    understand: "先比較相同指數、相同股利來源。累積型把稅後股息留在基金再投資，不會直接匯到個人帳戶。",
+    example: "美股部位產生股息 1 萬美元。假設直接持有扣 30%，個人收 7,000 美元。若基金端扣 15%，基金留 8,500 美元，還須比較費用及後續課稅。",
+    pitfall: "美國遺產稅須看身分與資產所在地。就非美國公民且在美無住所的被繼承人，美國境內遺產總額連同法定調整項目超過 6 萬美元通常須報 706-NA，另查協定。",
     related: ['w-overseas-tax', 'w-subbroker-vs-us', 'port-etf-ter']
   },
   {
-    id: 'w-overseas-tax', domain: 'wealth', chapter: 'wealth-tax', title: '台灣海外所得稅與基本稅額（750 萬免稅額）', en: 'Taiwan Overseas Income Tax (AMT Threshold)', tag: '海外稅務',
-    def: '台灣個人海外投資（美股、複委託、海外基金）的資本利得與股息合計「全戶全年達 NT$100 萬以上」須申報，但納入基本所得額享有 **NT$750 萬元免稅額**，超過部分才按 20% 計算基本稅額並與一般綜所稅取高者繳納。',
-    understand: '白話結論：對絕大多數投資人而言，只要「國內所得＋海外已實現獲利」合計未超過 750 萬元，投資美股賺價差在台灣 **實質完全免稅**！且海外所得是按「賣出實現年度」計算，分散不同年份獲利了結就能優雅避稅。',
-    example: '全年國內所得 180 萬、海外已實現獲利 320 萬 → 合計 500 萬 < 750 萬免稅額，海外所得實質加繳稅額 = 0 元！',
-    pitfall: '若某年一次大筆獲利了結海外部位 800 萬，超過 750 萬免稅額就可能觸發 20% 基本稅額，提早分年度賣出即可合法大幅節稅。',
+    id: 'w-overseas-tax', domain: 'wealth', chapter: 'wealth-tax', title: '台灣海外所得稅與基本稅額（750 萬扣除門檻）', en: 'Taiwan Overseas Income Tax (AMT Threshold)', tag: '海外稅務', source: 'basiclaw',
+    def: "115、116 年度境內居住個人按申報戶計算。全年海外所得含港澳達 100 萬元，全額納入基本所得額。基本所得額超過 750 萬元部分按 20% 算基本稅額。",
+    understand: "從綜合所得淨額出發，加回分開計稅股利、應計海外所得及其他法定項目。基本稅額高於一般所得稅額才算差額，再檢查限額內的海外已納所得稅扣抵。",
+    example: "綜合所得淨額 180 萬元、海外所得 320 萬，無其他加計項目。基本所得額為 500 萬，基本稅額為零。",
+    pitfall: "保留交割明細、成本、匯率及納稅證明。資金匯回金額不能直接當成海外所得。大陸地區來源所得另有規則。",
     related: ['w-us-wht', 'w-subbroker-vs-us', 'w-tw-divtax']
   },
   {
     id: 'w-subbroker-vs-us', domain: 'wealth', chapter: 'wealth-tax', title: '複委託 vs 海外券商（成本、便利與繼承比較）', en: 'Taiwan Sub-Brokerage vs US Online Brokers', tag: '海外實戰',
     def: '複委託是透過台灣券商下單美股（資金留在台灣銀行、有中文客服、繼承依台灣程序且近年多推定期定額低手續費）；海外券商（如 IB、Firstrade）免交易佣金且可買愛爾蘭 ETF，但須自行國際電匯與處理跨國繼承。',
-    understand: '不是海外券商一定最好，要看你的資金量與需求：<br>• <strong>小額定期定額美股 ETF</strong>：台灣複委託（單筆手續費常僅 0.1% 或 NT$1–3 美元）最省心省電匯費。<br>• <strong>大額資產配置＋想省稅（買愛爾蘭 ETF 如 VWRA/CSPX）</strong>：盈透證券（IBKR）能大幅降低股息稅與避開美國遺產稅。',
+    understand: "比較兩種開戶方式時，以實際下單金額估算手續費、最低收費、匯費及保管成本，另查可選市場與繼承手續。",
     example: '單次匯出 10 萬台幣去海外券商光電匯費就約 800–1,200 元（成本約 1%）；但單次匯 100 萬台幣以上電匯占比就降到 0.1% 以下。',
-    pitfall: '使用海外券商買美國註冊資產超過 6 萬美元時，務必了解非美籍遺產稅風險，或優先考慮愛爾蘭註冊 ETF（UCITS）。',
+    pitfall: "美國遺產稅須看身分與資產所在地。就非美國公民且在美無住所的被繼承人，美國境內遺產總額連同法定調整項目超過 6 萬美元通常須報 706-NA，另查協定。",
     related: ['w-us-wht', 'w-overseas-tax', 'port-etf-ter']
   },
 
@@ -2858,8 +2869,8 @@ const TERMS_PART_RICH01 = [
   {
     id: 'port-mmf', domain: 'port', chapter: 'port-etfbond', title: '貨幣市場基金（MMF）與短期資金停泊工具', en: 'Money Market Fund (MMF)', tag: '現金管理',
     def: '專門投資極短期（通常 < 90 天）、超高信用評等之國庫券、商業本票與銀行大額存單的基金，幾乎沒有價格波動，是比活存利率高且流動性極佳的現金停泊港。',
-    understand: '在美股券商（如嘉信、IB）閒置美元可買美元貨幣市場基金或 0–3 個月超短美債 ETF（如 SGOV／IB01）賺取貼近聯準會基準利率的無風險收益；在台灣則有台幣貨幣市場基金可當大額資金過渡（且資本利得免稅、免二代健保！）。',
-    example: '500 萬台幣暫存 6 個月等買房頭期款：放活存約 0.6% 利息 1.5 萬；放台幣貨幣市場基金約 1.5% 可多領約 2.25 萬且免課利息所得稅。',
+    understand: "貨幣市場基金及短債 ETF 仍有利率、信用、流動性與匯率風險。確認贖回交割日、費用與收益性質，另留隨時可用的現金。",
+    example: "500 萬元暫存半年，假設活存年息 0.6%，利息約 1.5 萬。若貨幣市場基金年化報酬 1.5%，半年約 3.75 萬，未扣稅費且收益不保證。",
     pitfall: '貨幣市場基金雖極低風險但「並非銀行存款、不受存保保障」，仍需挑規模大、以政府國庫券為主的標的。',
     related: ['port-bond-types', 'w-emergency', 'w-deposit-modes']
   },
@@ -2868,7 +2879,7 @@ const TERMS_PART_RICH01 = [
     def: '將商辦、商場、物流倉儲、資料中心或醫療院所等不動產證券化上市的信託基金；法規規定必須將絕大多數（美國為 90%+）應稅盈餘配息給股東，讓小資族幾千元就能當全球包租公。',
     understand: 'REITs 兼具「抗通膨租金調漲」與「高現金流」兩大特性，但請注意它本質跟長債一樣高度<strong>利率敏感</strong>（升息時融資成本變貴、估值下修）！評估 REITs 不能看一般 EPS（因巨額折舊失真），要改看 **FFO（營運現金流量）**。',
     example: '透過美國 REITs ETF（如 VNQ）一次分散持有上百家商辦、通訊電塔與物流地產，免去自己買房管理房客與高頭期款的困擾。',
-    pitfall: '非美籍投資美國掛牌 REITs 的股息同樣面臨 30% 預扣稅，且單一商辦型 REITs 在遠距辦公趨勢下可能有結構性空置風險。',
+    pitfall: "美國掛牌 REITs 分配須按收入性質和投資人身分判斷預扣，另須檢查借款及空置風險。",
     related: ['port-classic-models', 'port-duration', 'w-us-wht']
   },
   {
@@ -2922,9 +2933,9 @@ const TERMS_PART_RICH01 = [
   {
     id: 'w-deposit-modes', domain: 'wealth', chapter: 'wealth-plan', title: '定存三種計息方式與「固定 vs 機動利率」選擇', en: 'Time Deposit Modes & Fixed vs Floating Rates', tag: '銀行理財',
     def: '台灣銀行 1 年期以上「定期儲蓄存款」分三種：整存整付（一次存、到期本息複利一起領，利息最多）、零存整付（每月固定存、適合強迫儲蓄）、存本取息（一次存、每月領單利利息）；利率則可選固定或機動。',
-    understand: '選固定還是機動利率看央行方向：<br>• 預期未來進入<strong>降息循環</strong> → 選<strong>固定利率</strong>先把現在的高利率鎖死！<br>• 預期未來進入<strong>升息循環</strong> → 選<strong>機動利率</strong>跟著央行調升加薪。<br>另外大額定存善用「拆單（例如 100 萬拆成 5 筆 20 萬）」：臨時解約只損 1 張的利息，還能避開單筆利息 ≥ 2 萬的二代健保！',
-    example: '100 萬存 1 年期 1.8% 整存整付（月複利）約領息 18,148 元；若存 200 萬一次領息逾 3.6 萬會被扣 2.11% 二代健保，拆成 2 張 100 萬定存即可合法省下 760 元！',
-    pitfall: '定存未滿期提前解約會「利息打 8 折」，因此緊急預備金建議拆成 3–6 張小額定存或放高利數位活存，兼顧利息與彈性。',
+    understand: "固定利率可鎖住合約利率，機動利率會隨牌告調整。先看起始利差、計息頻率與可能動用日。",
+    example: "100 萬元以 1.8% 年利率、月複利存一年，利息約 18,149 元。一般保險對象若一次領取應計利息 36,000 元，補充保費約 760 元。",
+    pitfall: "提前解約按契約重算利息。分筆到期能增加調度彈性，補充保費按法定給付判定。",
     related: ['w-emergency', 'w-tw-nhi', 'port-mmf']
   },
   {
@@ -2975,7 +2986,7 @@ const TERMS_PART_RICH02 = [
   {
     id: 'port-etf-db', domain: 'port', chapter: 'port-etfbond', title: '美／台／歐核心代表 ETF 資料庫速查（寬基・科技・債券）', en: 'Core ETF Reference Map (US / Taiwan / Europe UCITS)', tag: 'ETF 資料庫',
     def: '整理全球三大主流市場最具代表性、流動性最高且內扣低廉的核心指數 ETF，幫你快速對照用途，不用再大海撈針。',
-    understand: '• <strong>美股掛牌（美元・內扣極低・股息稅 30%）</strong>：VT（全球股市 0.07%）、VOO／VTI（美國大盤 0.03%）、QQQ／QQQM（那斯達克 100）、TLT／IEF／SGOV（長／中／超短美債）。<br>• <strong>歐洲愛爾蘭 UCITS（倫敦掛牌・累積免再投・股息稅 15%）</strong>：VWRA（全球股累積）、CSPX（S&P500 累積）、IB01（0–1Y 超短美債累積）。<br>• <strong>台股掛牌（台幣・免換匯）</strong>：0050／006208（台灣 50 市值型）、0056／00878／00713（高股息／低波動）。',
+    understand: "同樣是股票 ETF，可分別查指數（例如全球或美國）、掛牌交易所、註冊地、實物或合成複製、配息政策及總成本。比較債券還要對齊存續期間與信用風險。",
     example: '極簡全球二檔配置：70% VWRA（或 VT）＋ 30% IEF（或 BNDW／IB01），兩檔就涵蓋全球超過 9,000 家企業與數千檔公債！',
     pitfall: '切忌同時買進成分股高度重疊的 5–6 檔 ETF（例如同時買 VOO＋IVV＋SPY＋VTI），那只是增加管理麻煩並沒增加分散效果。',
     related: ['port-etf-ter', 'w-us-wht', 'port-cap-vs-div']
@@ -3070,11 +3081,11 @@ const TERMS_PART_RICH02 = [
     related: ['w-house-tax', 'w-mortgage-eq', 'port-reit-house-cmp']
   },
   {
-    id: 'w-house-tax', domain: 'wealth', chapter: 'wealth-life', title: '台灣房地合一稅 2.0（持有年限稅率與 400 萬自住免稅額）', en: 'Taiwan Consolidated Housing & Land Tax 2.0', tag: '房產稅務',
-    def: '台灣賣出 2016 年後取得之不動產，依「持有年限」對賣房淨獲利課徵重稅：2 年內 45%、2–5 年 35%、5–10 年 20%、超過 10 年 15%；但若符合「自住滿 6 年」條件，享有 **400 萬元免稅額**且超過部分僅課 10%！',
-    understand: '買賣房產前一定要看懂這張稅率階梯！短期 2 年內賣出獲利近半直接充公（45%）；若設籍實際自住滿 6 年無出租營業，賺 400 萬以內直接 **0 稅金**，且換屋符合條件還可申請「重購退稅」（小換大退全額、大換小按比例退）。',
-    example: '買房 1,200 萬、持有 3 年以 1,500 萬賣出（扣費用淨賺 240 萬）：適用 35% 稅率 → 繳稅 240 萬 × 35% = 84 萬元！若設籍自住滿 6 年才賣 → 免稅額 400 萬 → 繳稅 = 0 元！',
-    pitfall: '自住 6 年免稅與重購退稅均嚴格查核「本人、配偶或未成年子女設籍且無出租營業」，切忌一時貪租把房子出租而喪失數百萬節稅資格！',
+    id: 'w-house-tax', domain: 'wealth', chapter: 'wealth-life', title: '台灣房地合一稅 2.0（持有年限稅率與 400 萬自住免稅額）', en: 'Taiwan Consolidated Housing & Land Tax 2.0', tag: '房產稅務', source: 'selfhouse',
+    def: "境內居住個人適用房地合一 2.0 的一般交易，持有 2 年以內 45%，超過 2 年至 5 年 35%，超過 5 年至 10 年 20%，超過 10 年 15%。",
+    understand: "本人、配偶或未成年子女符合設籍、持有並實際居住連續滿 6 年，交易前 6 年無出租、營業或執行業務使用，且本人、配偶及未成年子女前 6 年均未用過此優惠，課稅所得 400 萬元內免稅，超額按 10%。",
+    example: "課稅所得 600 萬元，持有 7 年未符合優惠，按 20% 計 120 萬元。符合自住優惠時，超額 200 萬元按 10% 計 20 萬元。",
+    pitfall: "原則上 105 年起取得、110 年 7 月起出售適用新制 2.0。一般買賣應自完成移轉登記次日起 30 日內申報，即使免稅或損失也要申報。重購另有條件。",
     related: ['w-real-estate', 'w-mortgage-eq', 'w-tw-divtax']
   },
   {
@@ -3086,11 +3097,11 @@ const TERMS_PART_RICH02 = [
     related: ['pension', 'voluntary', 'w-fire4', 'w-tw-divtax', 'w-savings-rate']
   },
   {
-    id: 'w-subsidy-safety', domain: 'wealth', chapter: 'wealth-life', title: '個人理財安全網：政府補助、勞保失業給付與節流三原則', en: 'Financial Safety Net: Unemployment Benefits, Subsidies & Smart Frugality', tag: '理財實務',
-    def: '除了存錢與投資，熟知自身法定權益（如非自願離職可領勞保 6 個月「失業給付」＝平均月投保薪資 60%、育兒／租屋／節能補助）並抓大放小做「無痛省錢」，能在人生低谷大幅減輕現金流壓力。',
-    understand: '省錢也要講究 CP 值！每天少喝一杯 50 元飲料一年只省 1.8 萬卻很痛苦；把心力放在<strong>三大固定大項</strong>（房租／房貸利率談判、檢視冗餘保險與訂閱、買車前先算清楚養車年成本 10–15 萬），一年輕鬆無痛省下 10–20 萬元直接轉成複利本金！',
-    example: '月投保薪資 45,800 元遇非自願離職：勞保失業給付每月可領 45,800 × 60% = 27,480 元（最長 6 個月，有扶養眷屬最高加給至 80%！）。',
-    pitfall: '若公司要求簽署「自願離職書」將直接喪失法定資遣費與勞保失業給付資格，遇職場變動務必維護合法權益！',
+    id: 'w-subsidy-safety', domain: 'wealth', chapter: 'wealth-life', title: '個人理財安全網：政府補助、就業保險失業給付與節流三原則', en: 'Financial Safety Net: Unemployment Benefits, Subsidies & Smart Frugality', tag: '理財實務', source: 'employlaw',
+    def: "就業保險失業給付一般要求非自願離職，退保前 3 年內保險年資合計滿 1 年，有工作能力及意願，向公立就業服務機構辦理求職登記後 14 日內仍無法推介就業或安排職訓。",
+    understand: "按退保前 6 個月平均月投保薪資的 60% 計，一般最長 6 個月，離職退保時已滿 45 歲或領有身心障礙證明者最長 9 個月。",
+    example: "平均月投保薪資 45,800 元，未計眷屬加給，每月 27,480 元。仍須依規定辦理失業再認定。",
+    pitfall: "留存離職文件並確認離職原因。給付有審查期，家庭現金預算應預留等待時間。",
     related: ['w-emergency', 'w-savings-rate', 'w-tw-retire']
   },
   {
@@ -3110,11 +3121,11 @@ const TERMS_PART_RICH02 = [
     related: ['w-loan-apr', 'w-debt-ratio-pers', 'fin-icr']
   },
   {
-    id: 'w-tax-brackets', domain: 'wealth', chapter: 'wealth-tax', title: '台灣綜合所得稅累進級距與「邊際稅率 vs 有效稅率」', en: 'Taiwan Progressive Income Tax: Marginal vs Effective Rate', tag: '台灣稅務',
-    def: '台灣綜所稅採五級超額累進（5%、12%、20%、30%、40%）；所謂「跨到 20% 級距」並不是全部所得都課 20%，而是只有「超過門檻的那一小塊」才課 20%！',
-    understand: '搞懂「邊際稅率」超重要，因為它直接決定你做<strong>股利報稅二擇一</strong>與<strong>勞退自提 6% 節稅</strong>能省多少錢！每多自提 1 元進勞退，省下的稅就是乘上你的「邊際稅率」（而不是平均有效稅率）。',
-    example: '綜合所得淨額 150 萬（跨入 20% 級距，累進差額 14 萬）：實際應納稅 = 150萬×20% − 14萬 = 16 萬 → 實質有效稅率僅 10.7%，但新增 1 元收入或節稅扣除的邊際稅率是 20%！',
-    pitfall: '不要以為加薪跨過 12% 變 20% 會害實拿薪水變少——累進稅率永遠只針對超額部分加稅，加薪後實拿一定變多！',
+    id: 'w-tax-brackets', domain: 'wealth', chapter: 'wealth-tax', title: '台灣綜合所得稅累進級距與「邊際稅率 vs 有效稅率」', en: 'Taiwan Progressive Income Tax: Marginal vs Effective Rate', tag: '台灣稅務', source: 'quick',
+    def: "115、116 年度綜合所得淨額依序以 61、138、277、519 萬元為分界，稅率 5%、12%、20%、30%、40%，累進差額依序為 0、42,700、153,100、430,100、949,100 元。",
+    understand: "先求淨額再查級距。增加或減少一筆所得若跨級距，可重算兩次再相減。",
+    example: "淨額 150 萬元，稅額＝150 萬×20%－153,100＝146,900 元，約占淨額 9.79%。",
+    pitfall: "115 年度所得於 116 年申報。申報日與所得年度不同，累進差額及免稅額都要核對年度。",
     related: ['w-tw-divtax', 'w-tw-retire', 'w-overseas-tax']
   },
   {
@@ -4230,7 +4241,7 @@ const QUIZ_BANK = [
     q: '某公司今年本業虧損（EPS 為負），卻宣布「拿資本公積配發每股 5 元現金」，看起來殖利率高達 8%。這對股東代表什麼？',
     options: ['公司藏了很多未公開的暴利', '本質上是「挖老本／把股東當初溢價增資出的錢退還給你」，並非靠今年賺錢配息', '代表公司明年 EPS 一定超過 10 元', '代表公司沒有任何負債'],
     ans: 1,
-    explain: '資本公積多來自過去股本溢價增資，拿資本公積配息雖可暫時免課所得稅（算返還投入資本），但不代表企業有真實獲利能力。'
+    explain: "資本公積可能來自股本溢價等不同來源。核對公司公告、發放來源及稅務憑單，不能由配發金額推斷當年獲利或一律免稅。"
   },
   {
     id: 'q-fin-26', domain: 'fin', type: '計算題', termId: 'fin-icr',
@@ -4258,7 +4269,7 @@ const QUIZ_BANK = [
     q: '某存股標的今年 EPS 為 8 元、宣布配發現金股利 6 元，目前股價為 120 元。請問「配息率」與「現金殖利率」分別是多少？',
     options: ['配息率 75%、殖利率 5.0%', '配息率 50%、殖利率 6.7%', '配息率 60%、殖利率 8.0%', '配息率 75%、殖利率 6.7%'],
     ans: 0,
-    explain: '配息率 = 6 ÷ 8 = 75%；現金殖利率 = 6 ÷ 120 = 5.0%。（記得除息當天股價會扣 6 元，須填息才算真正賺到！）'
+    explain: "配息率＝6÷8＝75%，現金殖利率＝6÷120＝5%。除息後須看含息總報酬。"
   },
   {
     id: 'q-fin-30', domain: 'fin', type: '觀念題', termId: 'fin-buyback',
@@ -4786,7 +4797,7 @@ const QUIZ_BANK = [
   {
     id: 'q-port-10', domain: 'port', type: '觀念題', termId: 'port-cap-vs-div',
     q: '對於 30 歲、正處於長期資產累積期的上班族而言，為何多數財務學術研究建議以「市值型 ETF」作為核心而非全押高股息 ETF？',
-    options: ['因為市值型 ETF 永遠不會下跌', '除息本身是左手換右手不創造財富；市值型更能保留成長動能追求總報酬極大化，且大幅減少股利稅與二代健保拖累', '因為高股息 ETF 不能在台股交易', '因為市值型 ETF 每年保證配息 15%'],
+    options: ["因為市值型 ETF 永遠不會下跌", "除息本身不創造財富，應比較含息總報酬、分散度與個人稅費", "因為高股息 ETF 不能在台股交易", "因為市值型 ETF 每年保證配息 15%"],
     ans: 1,
     explain: '投資看的是「總報酬（資本利得＋股息）」，成長期把資金鎖在能高速複利再投資的龍頭企業，長期資產終值通常遠勝高配息標的。'
   },
@@ -4940,45 +4951,45 @@ const QUIZ_BANK = [
   },
   {
     id: 'q-w-8', domain: 'wealth', type: '計算題', termId: 'w-tw-fee',
-    q: '在台股買進並賣出 1 張 100 元的「一般個股」（金額 10 萬），手續費打 3 折（公定 0.1425% × 0.3 ≈ 0.04275%）、一般賣出證交稅 0.3%。請問一買一賣總交易成本約多少元？',
+    q: '在台股買進並賣出 1 張 100 元的「一般個股」（金額 10 萬），手續費打 3 折（假設 0.1425% × 0.3 ≈ 0.04275%）、一般賣出證交稅 0.3%。請問一買一賣總交易成本約多少元？',
     options: ['約 86 元', '約 386 元（約 0.386%）', '約 1,500 元', '約 150 元'],
     ans: 1,
     explain: '買手續費 100,000 × 0.04275% ≈ 43 元 + 賣手續費 43 元 + 賣證交稅 100,000 × 0.3% = 300 元 → 合計約 386 元。'
   },
   {
     id: 'q-w-9', domain: 'wealth', type: '計算題', termId: 'w-tw-divtax',
-    q: '小資族綜合所得稅適用稅率 5%，全年領取台灣國內股利 20 萬元，選擇「合併計稅（享 8.5% 抵減稅額，上限 8 萬）」。這筆股利最後讓他多繳稅還是退稅？',
-    options: ['多繳稅 10,000 元', '反而倒賺退稅 7,000 元！（抵減 17,000 − 應增稅 10,000）', '剛好 0 元', '多繳稅 56,000 元'],
+    q: "全戶國內股利 20 萬，併入後這 20 萬全落在 5% 級距，其他條件不變。合併計稅使本戶全年稅負改變多少？",
+    options: ["多繳稅 10,000 元", "減少 7,000 元", "剛好 0 元", "多繳稅 56,000 元"],
     ans: 1,
-    explain: '5% 級距多算稅額 = 20 萬 × 5% = 10,000 元；可抵減稅額 = 20 萬 × 8.5% = 17,000 元 → 淨退稅 7,000 元！'
+    explain: "增加 10,000 元，抵減 17,000 元，稅負降低 7,000 元。實際退補還要核對預扣款。"
   },
   {
     id: 'q-w-10', domain: 'wealth', type: '情境判讀', termId: 'w-tw-divtax',
-    q: '高薪科技業主管綜合所得稅率高達 40%，全年領到 100 萬元台灣高股息 ETF 股利（54C）。他報稅選哪一種方式比較省稅？且長期策略上該怎麼調整？',
-    options: ['選合併計稅最划算，能退稅 8 萬元', '選 28% 分離課稅較省（28 萬 vs 合併 32 萬）；且長期應減少高配息部位、轉向少配息的市值型 ETF 賺免稅資本利得', '台股股利完全免課所得稅', '只要改買月配息就免繳股利所得稅'],
+    q: "全戶國內股利 100 萬，併入後全數落在 40% 級距，其他條件固定，哪種計稅方式較省？",
+    options: ["選合併計稅最划算，能退稅 8 萬元", "分開計稅 28 萬，合併增加 32 萬", "台股股利完全免課所得稅", "只要改買月配息就免繳股利所得稅"],
     ans: 1,
-    explain: '40% 級距合併計稅 = 100萬×40% − 上限8萬 = 32 萬；28% 分離課稅 = 28 萬（省 4 萬）。更高段做法是直接賺免所得稅的價差！'
+    explain: "合併增加 40 萬，抵減上限 8 萬，淨增 32 萬，比 28 萬多 4 萬。"
   },
   {
     id: 'q-w-11', domain: 'wealth', type: '計算題', termId: 'w-tw-nhi',
-    q: '投資人單次領到某檔台灣國內股票發放的現金股利（54C）40,000 元，請問會被直接代扣多少「二代健保補充保費（2.11%）」？',
+    q: '一般受僱投保且無免扣資格，投資人單次領到某檔台灣國內股票發放的現金股利（54C）40,000 元，請問會被直接代扣多少「二代健保補充保費（2.11%）」？',
     options: ['0 元（未達門檻）', '422 元（僅超過 2 萬部分扣 2.11%）', '844 元（達 2 萬元門檻即「全額」乘 2.11%）', '2,000 元'],
     ans: 2,
-    explain: '注意陷阱！二代健保只要單次達 NT$20,000 是「全額」課徵 2.11%：40,000 × 2.11% = NT$844（不是只課超過 2 萬的部分）。'
+    explain: "本例已達股利門檻，40,000 × 2.11%＝844 元。"
   },
   {
     id: 'q-w-12', domain: 'wealth', type: '觀念題', termId: 'w-us-wht',
-    q: '台灣人買美國掛牌的 VOO／VT 與在倫敦掛牌的愛爾蘭註冊 ETF（如 CSPX／VWRA），在稅務上最大的差別是？',
-    options: ['美股 ETF 股息預扣稅 30% 且有美國遺產稅顧慮；愛爾蘭註冊 UCITS ETF 股息預扣稅減半至 15%、可選累積型且避開美國遺產稅', '愛爾蘭 ETF 預扣稅高達 45%', '美股 ETF 要繳台灣二代健保 2.11%', '兩者稅務規定完全一致'],
+    q: "比較直接領取美國公司股利與透過愛爾蘭基金投資美股，哪個說法合理？",
+    options: ["應分清個人領取與基金收到股利時各自的預扣待遇", "愛爾蘭 ETF 預扣稅高達 45%", "美股 ETF 要繳台灣二代健保 2.11%", "兩者稅務規定完全一致"],
     ans: 0,
-    explain: '受美愛稅務協定優惠，愛爾蘭註冊 ETF 領美股股息只扣 15%（比台灣人直接買美股省一半稅）且無美國遺產稅風險。'
+    explain: "未享協定待遇的非美國稅務居民領一般美國來源股息，通常預扣 30%。符合美愛協定的愛爾蘭基金收到美股一般股息，基金層可能適用 15%。"
   },
   {
     id: 'q-w-13', domain: 'wealth', type: '計算題', termId: 'w-overseas-tax',
-    q: '小美今年台灣國內所得淨額 150 萬元，賣出美股 ETF 實現海外資本利得 400 萬元（全戶無其他免稅額項目）。依台灣海外所得與基本稅額（750 萬免稅額）規定，她這 400 萬美股獲利需額外加繳多少台灣所得稅？',
-    options: ['80 萬元（400 萬 × 20%）', '0 元（國內＋海外基本所得額合計 550 萬，未超過 750 萬免稅額）', '40 萬元', '112 萬元'],
+    q: "115 年度居住者全戶綜合所得淨額 150 萬元，海外所得 400 萬元，無其他加計項目。基本稅額造成的額外稅負為何？",
+    options: ['80 萬元（400 萬 × 20%）', '0 元（國內＋海外基本所得額合計 550 萬，未超過 750 萬扣除門檻）', '40 萬元', '112 萬元'],
     ans: 1,
-    explain: '海外所得達 100 萬須「申報」，但計入基本所得額（150 + 400 = 550 萬）< 750 萬免稅額，實際加繳稅額為 0 元！'
+    explain: "海外所得全數計入，基本所得額為 550 萬元，未超過 750 萬元。"
   },
   {
     id: 'q-w-14', domain: 'wealth', type: '觀念題', termId: 'w-loss-aversion',
@@ -5116,10 +5127,10 @@ const QUIZ_BANK = [
   },
   {
     id: 'q-r01-13', domain: 'wealth', type: '觀念題', termId: 'w-deposit-modes',
-    q: '當市場普遍預期央行未來一年將進入「降息循環」時，存 1 年期銀行定存應該選「固定利率」還是「機動利率」？又大額定存為何常建議「拆單」？',
-    options: ['選「固定利率」先鎖住高利；拆單可在急用錢解約時只損失單張利息，且能控制單筆利息 < 2 萬元避開二代健保補充保費', '選「機動利率」才能領更多；絕對不要拆單', '固定與機動利率在降息時完全一樣', '定存利息永遠不用繳二代健保'],
+    q: "兩種定存起始利率相同，預期降息且可能臨時動用部分資金，何者合理？",
+    options: ["固定利率能鎖住約定利率，分筆存放可只解約部分定存", "選「機動利率」才能領更多；絕對不要拆單", "固定與機動利率在降息時完全一樣", "定存利息永遠不用繳二代健保"],
     ans: 0,
-    explain: '預期降息鎖固定、預期升息選機動；拆單則是兼顧提前解約彈性與合法避開單筆利息 ≥ 2 萬二代健保的實用技巧。'
+    explain: "分筆增加調度彈性。提前解約利率及補充保費分別按契約和給付規則確認。"
   },
   {
     id: 'q-r01-14', domain: 'wealth', type: '情境判讀', termId: 'w-horizon-cf',
@@ -5166,10 +5177,10 @@ const QUIZ_BANK = [
   },
   {
     id: 'q-r02-4', domain: 'port', type: '觀念題', termId: 'port-etf-db',
-    q: '台灣投資人比較「美國註冊 ETF（如 VT／VOO）」與「愛爾蘭註冊歐洲 UCITS ETF（如 VWRA／CSPX）」時，愛爾蘭 ETF 最關鍵的稅務優勢為何？',
-    options: ['受美愛租稅協定保護，美股股息預扣稅由 30% 降至 15%，且非美籍人士不計入美國 6 萬美元遺產稅門檻', '完全免除任何管理費與交易手續費', '台灣人買愛爾蘭 ETF 保證年化 15% 不會虧損', '愛爾蘭 ETF 只能用新台幣在台股券商直接下單'],
+    q: "僅知道 ETF 在倫敦掛牌，可以確認哪些事？",
+    options: ["只能確認交易市場，還須查註冊地、法律形式與投資人身分", "完全免除任何管理費與交易手續費", "台灣人買愛爾蘭 ETF 保證年化 15% 不會虧損", "愛爾蘭 ETF 只能用新台幣在台股券商直接下單"],
     ans: 0,
-    explain: '愛爾蘭註冊且採累積配息（Acc）的 UCITS ETF 享 15% 美股股息稅優惠（省一半）並規避美國遺產稅，但需留意英股券商手續費與流動性。'
+    explain: "美國遺產稅須看身分與資產所在地。就非美國公民且在美無住所的被繼承人，美國境內遺產總額連同法定調整項目超過 6 萬美元通常須報 706-NA，另查協定。"
   },
   {
     id: 'q-r02-5', domain: 'port', type: '觀念題', termId: 'port-masters',
@@ -5250,24 +5261,24 @@ const QUIZ_BANK = [
   },
   {
     id: 'q-r02-16', domain: 'wealth', type: '觀念題', termId: 'w-house-tax',
-    q: '依台灣「房地合一稅 2.0」規定，個人出售 2016 年後取得之不動產，若持有未滿 2 年即轉售，其獲利適用的稅率為多少？而符合自住設籍滿 6 年條件又有何優惠？',
-    options: ['持有 2 年內稅率高達 45%；符合自住設籍滿 6 年者，獲利 400 萬元以內免稅，超過部分按 10% 課稅', '不論持有幾年一律課 10%', '持有越短稅率越低，滿 6 年反而課 45%', '房地合一稅是按房屋總價課稅，即使虧錢也要繳 45%'],
+    q: "境內居住者出售適用房地合一 2.0 的一般房地，無其他特例。哪組稅率及優惠敘述正確？",
+    options: ["持有整 2 年適用 45%。另案若符合全部自住條件，課稅所得超過 400 萬元部分按 10%", "不論持有幾年一律課 10%", "持有越短稅率越低，滿 6 年反而課 45%", "房地合一稅是按房屋總價課稅，即使虧錢也要繳 45%"],
     ans: 0,
-    explain: '房地合一稅 2.0 針對「交易獲利」課重稅抑止短期炒房：2 年內 45%、2～5 年 35%、5～10 年 20%、10 年以上 15%；自住滿 6 年享 400 萬免稅額＋超額 10%。'
+    explain: "境內居住個人適用房地合一 2.0 的一般交易，持有 2 年以內 45%，超過 2 年至 5 年 35%，超過 5 年至 10 年 20%，超過 10 年 15%。本人、配偶或未成年子女符合設籍、持有並實際居住連續滿 6 年，交易前 6 年無出租、營業或執行業務使用，且本人、配偶及未成年子女前 6 年均未用過此優惠，課稅所得 400 萬元內免稅，超額按 10%。"
   },
   {
     id: 'q-r02-17', domain: 'wealth', type: '計算題', termId: 'w-tw-retire',
     q: '某勞工全年自提 43,200 元，假設全額適用 12% 邊際稅率且其他條件不變，當年少繳多少所得稅？',
-    options: ['5,184 元（相當於自提金額立刻鎖定 12% 節稅回報，外加政府 2 年期定存最低收益保證）', '432 元', '0 元（自提不能抵稅）', '21,600 元'],
+    options: ["5,184 元", "432 元", "0 元（自提不能抵稅）", "21,600 元"],
     ans: 0,
     explain: '43,200 × 12%＝5,184 元。這是當期所得稅差額，實際跨級距時需分段計算。'
   },
   {
     id: 'q-r02-18', domain: 'wealth', type: '觀念題', termId: 'w-subsidy-safety',
-    q: '關於台灣勞保「失業給付」與政府各項補貼（租金補貼、育兒津貼等），下列哪個觀念最正確？',
-    options: ['非自願離職且投保年資滿 1 年以上者可申請就業保險失業給付（平均月投保薪資 60%，最長 6 個月），且申請政府補助務必以官方 .gov.tw 網站為準', '自己主動提離職也可以無限期領取失業給付', '收到簡訊附短網址通知「領取萬元補助」應立刻輸入銀行帳密', '所有政府補助都不需要確認當年度資格與申請期限'],
+    q: '關於台灣就業保險「失業給付」與政府各項補貼（租金補貼、育兒津貼等），下列哪個觀念最正確？',
+    options: ["非自願離職須另核對就保年資、求職登記及失業認定等條件", "自己主動提離職也可以無限期領取失業給付", "收到簡訊附短網址通知「領取萬元補助」應立刻輸入銀行帳密", "所有政府補助都不需要確認當年度資格與申請期限"],
     ans: 0,
-    explain: '失業給付須屬「非自願離職」（如資遣／關廠）並向公立就服機構辦理求職登記；任何補助務必認明政府 `.gov.tw` 網域防範釣魚詐騙。'
+    explain: "就業保險失業給付一般要求非自願離職，退保前 3 年內保險年資合計滿 1 年，有工作能力及意願，向公立就業服務機構辦理求職登記後 14 日內仍無法推介就業或安排職訓。"
   },
   {
     id: 'q-r02-19', domain: 'wealth', type: '觀念題', termId: 'w-bookkeeping',
@@ -5278,10 +5289,10 @@ const QUIZ_BANK = [
   },
   {
     id: 'q-r02-20', domain: 'wealth', type: '計算題', termId: 'w-tax-brackets',
-    q: '台灣綜所稅採「累進稅率」（5% → 12% → 20%...）。若單身者綜合所得淨額剛好超過 5% 級距上限（假設 59 萬元）多賺了 1 萬元（淨額變 60 萬元），他的稅金會怎麼變化？',
-    options: ['只有多出來的那 1 萬元按 12% 課稅（多繳 1,200 元），前面的 59 萬元依然按 5% 計算，絕不會「多賺 1 萬反而倒賠稅」', '全部 60 萬元通通改按 12% 課稅，導致多賺 1 萬反而多繳 4 萬多稅', '全部 60 萬元都免稅', '稅率直接跳到 40%'],
+    q: "115 年度綜合所得淨額從 61 萬元增加到 62 萬元，扣除額等條件不變，增加多少稅？",
+    options: ["1,200 元", "500 元", "7,440 元", "0 元"],
     ans: 0,
-    explain: '累進稅率僅對「超過門檻的邊際所得」適用較高稅率（公式：所得淨額 × 稅率 − 累進差額），永遠不會因為加薪跨級距而讓稅後實領變少！'
+    explain: "61 萬元以下適用 5%，新增的 1 萬適用 12%，多繳 1,200 元。"
   }
 ];
 
@@ -5431,14 +5442,14 @@ const CALC_DRILLS = [
     steps: 'FIRE 目標資產 = 全年生活費 ÷ 4% = 全年生活費 × 25\n60 萬元 × 25 = 1,500 萬元'
   },
   {
-    id: 'cd-15', domain: 'wealth', title: '台灣 5% 稅率領股利「淨退稅額」試算', termId: 'w-tw-divtax', unit: '元',
-    prompt: '小資族綜合所得稅率 5%，全年領取台灣國內股利 30 萬元，採合併計稅（享 8.5% 抵減稅額，上限 8 萬）。請問這筆股利最後可倒賺「淨退稅」多少元？',
+    id: 'cd-15', domain: 'wealth', title: '台灣 5% 稅率領股利「稅負減少額」試算', termId: 'w-tw-divtax', unit: '元',
+    prompt: "全戶全年國內股利 30 萬元，合併計稅後全落在 5% 級距，其他條件相同。相較未領股利，稅負降低多少元？",
     answer: 10500, tol: 10,
-    steps: '1. 併入 5% 稅率增加應納稅額 = 300,000 × 5% = 15,000 元\n2. 股利 8.5% 可抵減稅額 = 300,000 × 8.5% = 25,500 元\n3. 淨退稅金額 = 25,500 − 15,000 = 10,500 元！'
+    steps: '1. 併入 5% 稅率增加應納稅額 = 300,000 × 5% = 15,000 元\n2. 股利 8.5% 可抵減稅額 = 300,000 × 8.5% = 25,500 元\n3. 稅負降低 = 25,500 − 15,000 = 10,500 元！'
   },
   {
     id: 'cd-16', domain: 'wealth', title: '二代健保補充保費（2.11%）計算', termId: 'w-tw-nhi', unit: '元',
-    prompt: '你單次領到某檔台灣上市股票發放的現金股利（54C）共 50,000 元，請問會被代扣多少元「二代健保補充保費（2.11%）」？',
+    prompt: '一般受僱投保且無免扣資格，你單次領到某檔台灣上市股票發放的現金股利（54C）共 50,000 元，請問會被代扣多少元「二代健保補充保費（2.11%）」？',
     answer: 1055, tol: 2,
     steps: '單次國內股利 ≥ NT$20,000 時，「全額」課徵 2.11%：\n50,000 × 2.11% = 1,055 元'
   },
@@ -5604,7 +5615,7 @@ const CASE_STUDIES = [
     questions: [
       {
         q: '1. 該投資人最致命的三個結構隱憂是什麼？',
-        options: ['買太多現金導致報酬率太低', '① 沒留緊急預備金、② 30% 高稅率領高額股息被重課 28%＋二代健保且高內扣拖累複利、③ 質押維持率僅 178%（遇 27% 回檔就逼近 130% 追繳線！）', '因為 35 歲不可以買美債'],
+        options: ['買太多現金導致報酬率太低', '① 沒留緊急預備金、② 未核對股利稅制與補充保費且高內扣拖累複利、③ 質押維持率僅 178%（遇 27% 回檔就逼近 130% 追繳線！）', '因為 35 歲不可以買美債'],
         ans: 1,
         explain: '高稅率累積期全押高股息＋沒預備金＋維持率過低，是最容易在股災同時遭遇斷頭與稅負雙殺的組合！'
       },
@@ -5616,7 +5627,7 @@ const CASE_STUDIES = [
       },
       {
         q: '3. 若想把這套 500 萬資產重整為「高夏普、低稅負、扛得住股災」的健康架構，最合理的調整順序是？',
-        options: ['立刻再多質押 100 萬攤平', '先留 6–12 個月生活費作緊急預備金並降低質押把維持率拉高至 250%+（或歸零）；核心轉為低內扣全球／台股市值型 ETF（賺免稅價差）＋短中債緩衝，並每年定期再平衡', '全部換成單一熱門 AI 飆股衝高報酬'],
+        options: ['立刻再多質押 100 萬攤平', '先留 6–12 個月生活費作緊急預備金並降低質押把維持率拉高至 250%+（或歸零）；核心轉為低內扣全球／台股市值型 ETF（依註冊地與所得來源核對稅負）＋短中債緩衝，並每年定期再平衡', '全部換成單一熱門 AI 飆股衝高報酬'],
         ans: 1,
         explain: '先穩地基（預備金＋去高風險槓桿），再換低內扣高總報酬核心，才符合 35 歲高所得族的長期最優解。'
       }
@@ -5636,10 +5647,10 @@ const CASE_STUDIES = [
     `,
     questions: [
       {
-        q: '1. 稅率 12% 的小安領到全年 36,000 元國內股利，報稅選「合併計稅（8.5% 抵減）」還是「28% 分離課稅」比較省稅？又會被扣多少二代健保？',
+        q: "小安全戶全年股利僅這一次國內給付 36,000 元，全落在 12% 級距，為一般受僱者且無免扣情形。固定其他條件，哪種較省？",
         options: ['選 28% 分離課稅最省，且免扣二代健保', '選「合併計稅」最省（實質稅率僅 12% − 8.5% = 3.5%，遠低於 28%）；但因單筆 36,000 ≥ 2 萬，會被扣 36,000 × 2.11% = 760 元二代健保', '兩種報稅方式繳的稅完全一樣'],
         ans: 1,
-        explain: '稅率 ≤ 20% 幾乎都是合併計稅（享 8.5% 抵減）大勝 28% 分離；單筆 ≥ 2 萬國內股利須全額扣 2.11% 補充保費。'
+        explain: "合併增稅 4,320－3,060＝1,260 元，分開計稅 10,080 元。補充保費獨立計，約 760 元。"
       },
       {
         q: '2. 小安想把強勢 A 股賣掉鎖利、卻死抱論點已毀的 B 股，這同時踩中了哪兩大行為財務偏誤？',
@@ -5940,23 +5951,23 @@ const COURSES = [
     drillType: 'calc', drillId: 'cd-14'
   },
   {
-    id: 'c-wealth-2', track: 'wealth', num: '第 2 課', title: '台灣投資人必懂節稅攻略：8.5% 合併 vs 28% 分離、二代健保與房貸策略',
+    id: 'c-wealth-2', track: 'wealth', num: '第 2 課', title: '台灣投資人必懂節稅攻略：合併抵減 8.5% vs 28% 分離、二代健保與房貸策略',
     goal: '精通台灣報稅實務與交易成本，依自己的所得稅級距做出最省稅的股利與房貸現金流決策。',
-    story: '同樣領 50 萬股利，懂稅的人合法退稅又省二代健保，不懂稅的高薪族每年白白多繳十幾萬稅金！',
+    story: "同樣領 50 萬股利，併入前的所得和各次給付金額會如何影響結果？",
     blocks: [
-      { h: '台灣股利報稅與二代健保關鍵數字', code: '• 合併計稅：併入綜所稅，享股利 × 8.5% 抵減（每戶上限 8 萬，約對應 94.1 萬股利）\n  → 適用稅率 5% 者反而「倒賺 3.5% 退稅」！稅率 12%–20% 幾乎都是合併較省。\n• 分離課稅：一律按 28% 單一課稅 → 稅率 30%–40% 且股利高者較划算（更建議改抱市值型賺免稅價差！）。\n• 二代健保：單檔單次國內股利(54C) ≥ NT$20,000「全額」扣 2.11%（拆季配／多檔或海外息可合法避開）。' },
+      {  "h": "股利與補充保費分兩張表",  "p": "境內居住者以申報戶就全年符合規定的國內股利及盈餘擇一。併入綜所稅可抵減股利的 8.5%，每戶最多 8 萬元。分開計稅按 28% 計算，再合併報繳。以同一戶分別計算加股利前後的累進稅額，扣掉抵減額，再與分開計稅比較。選擇分開計稅可能影響長照、租金扣除資格，還須檢查基本稅額。一般非雇主、非自營業主且無免扣資格的保險對象，單次給付股利所得達 2 萬元，按計費所得全額乘 2.11%，單次計費上限 1,000 萬元。"},
       { h: '房貸本息均攤 vs 本金均攤與寬限期警訊', p: '低利房貸（2%–2.5%）是少數無追繳風險的好債，月總負債比宜控在家庭月收 35% 以下；本金均攤總利息最省，本息均攤月付平穩，切記先算清楚「寬限期結束後的真實月付金」再簽約！' }
     ],
     terms: ['w-tw-fee', 'w-tw-divtax', 'w-tw-nhi', 'w-tw-exdiv', 'w-mortgage-eq'],
     drillType: 'calc', drillId: 'cd-15'
   },
   {
-    id: 'c-wealth-3', track: 'wealth', num: '第 3 課', title: '走向全球配置：美股 30% vs 愛爾蘭 15%、750 萬海外免稅額與券商選擇',
-    goal: '學會把視野從台股擴展到全球市場，搞懂複委託、海外券商與愛爾蘭註冊 ETF 的成本與稅務優化。',
+    id: 'c-wealth-3', track: 'wealth', num: '第 3 課', title: '走向全球配置：預扣稅、基本所得額與券商選擇',
+    goal: '比較複委託與海外券商，區分基金註冊地、預扣稅與海外所得。',
     story: '台灣僅佔全球股市市值約 2%，把 100% 身家與薪水都綁在台灣單一經濟體，其實承擔了極高的區域集中風險！',
     blocks: [
-      { h: '海外投資三大稅務關鍵', code: '1. 美國股息預扣稅：買美股 ETF（VOO/VT）股息先扣 30%；改買倫敦掛牌愛爾蘭註冊 ETF（CSPX/VWRA）預扣稅減半至 15%，且免除美國非美籍遺產稅（6 萬美元上限）風險！\n2. 台灣海外所得（AMT）：全戶海外實現所得 ≥ 100 萬須申報，但「國內＋海外」合計享 750 萬免稅額，多數人賣美股賺價差實質免稅！\n3. 美國純公債利息／美債 ETF 合規債息多享免預扣或退稅，與股息 30% 不同。' },
-      { h: '複委託 vs 海外券商怎麼選？', p: '小額定期定額美股優先用台灣券商「複委託低手續費方案」（省電匯費、繼承單純）；大額長期資產想進一步省股息稅買愛爾蘭 UCITS 累積型 ETF，可開盈透（IBKR）一次大額電匯攤薄匯費。' }
+      {  "h": "海外投資的三個稅務層次",  "p": "未享協定待遇的非美國稅務居民領一般美國來源股息，通常預扣 30%。符合美愛協定的愛爾蘭基金收到美股一般股息，基金層可能適用 15%。美國遺產稅須看身分與資產所在地。就非美國公民且在美無住所的被繼承人，美國境內遺產總額連同法定調整項目超過 6 萬美元通常須報 706-NA，另查協定。115、116 年度境內居住個人按申報戶計算。全年海外所得含港澳達 100 萬元，全額納入基本所得額。基本所得額超過 750 萬元部分按 20% 算基本稅額。"},
+      {  "h": "券商開戶方式",  "p": "同一檔基金在不同券商的交易成本、最低費用、換匯與繼承流程可能不同。先取得自己的費率表，再核對法律持有架構與扣繳資料。"}
     ],
     terms: ['w-us-wht', 'w-overseas-tax', 'w-subbroker-vs-us'],
     drillType: 'calc', drillId: 'cd-16'
@@ -5989,7 +6000,7 @@ const COURSES = [
     story: '為什麼有人很努力存錢研究股票卻還是滾不大？通常卡在三個盲點：用儲蓄險誤當高利、把短期買房錢丟進股市、或本金太小卻花千小時盯盤！',
     blocks: [
       { h: '算清兩筆關鍵帳：「總資產分母」與「主動投資時薪」', code: '1. 總資產分母真相：手上有 300 萬，只投 20 萬賺 6 萬（看似 +30%），但整體資產其實只成長 6 ÷ 300 = +2.0%！\n2. 主動投資時薪：本金 40 萬花 500 小時多賺 4%（1.6 萬）→ 時薪僅 32 元！\n   → 小資金階段最划算順序：先用低成本被動 ETF 穩拿 70 分，把精力拿去衝本業收入與儲蓄本金！' },
-      { h: 'IRR 破解儲蓄險 ＋ 定存拆單 ＋ 投資期限三紅線', p: '任何分期繳費保單一律用 <strong>IRR／XIRR</strong> 驗出真實年化（別信宣告利率）。銀行定存「預期降息選固定、升息選機動」，大額拆單可兼顧提前解約彈性與避開單筆 2 萬利息二代健保。最後嚴守期限紅線：<strong>3 年內要用的錢（買房／學費）絕不進股市</strong>，海外匯款務必填對 <strong>SWIFT Code、Routing Number 與附言券商帳號</strong>！' }
+      { h: 'IRR 破解儲蓄險 ＋ 定存拆單 ＋ 投資期限三紅線', p: '任何分期繳費保單一律用 <strong>IRR／XIRR</strong> 驗出真實年化（別信宣告利率）。銀行定存「預期降息選固定、升息選機動」，大額拆單可兼顧提前解約彈性，另查實際給付與補充保費。最後嚴守期限紅線：<strong>3 年內要用的錢（買房／學費）絕不進股市</strong>，海外匯款務必填對 <strong>SWIFT Code、Routing Number 與附言券商帳號</strong>！' }
     ],
     terms: ['w-irr-xirr', 'w-deposit-modes', 'w-horizon-cf', 'w-swift-routing', 'port-active-passive', 'tx-orders-oddlot'],
     drillType: 'calc', drillId: 'cd-18'
@@ -5999,7 +6010,7 @@ const COURSES = [
     goal: '完整掌握股票與債券之外的衛星資產工具（外匯、黃金原物料、加密貨幣）、美台歐 ETF 選品稅務差異、投資大師底層心法、量化回測防雷與平台監管查核。',
     story: '當你的核心股債 ETF 已經自動運轉，接下來常會聽到外匯點差、黃金避險、比特幣冷錢包、愛爾蘭 UCITS ETF、甚至程式交易回測。這堂課幫你一次建立正確邊界：哪些值得配置、哪些是高槓桿雷區！',
     blocks: [
-      { h: '跨資產工具地圖：美台歐 ETF 稅務 × 外匯／黃金／加密貨幣定位', code: '1. ETF 全球三強比較：\n   • 美股 ETF（VT/VOO）：流動性最強、費率最低，但非美籍股息預扣 30%＋美國遺產稅 6 萬美元門檻\n   • 愛爾蘭 UCITS（VWRA/CSPX）：美愛協定股息稅砍半至 15%＋無美國遺產稅，累積型(Acc)自動滾存\n   • 台股 ETF（0050/006208）：無匯率煩惱、配息可享 8.5% 抵減稅額，但單一國家集中度高\n2. 衛星工具安全邊界：\n   • 黃金／原物料：不生息避險衛星（0～10%），留意期貨型 ETF 的正價差（Contango）轉倉損耗\n   • 外匯保證金（Pip／點差／隔夜息）：槓桿極高，新手嚴格控制實質槓桿 ≤ 3 倍\n   • 加密貨幣：高波動衛星（0～5%），大額資產務必冷錢包自託管（Not your keys, not your coins）' },
+      { h: '跨資產工具地圖：美台歐 ETF 稅務 × 外匯／黃金／加密貨幣定位', code: '1. 未享協定待遇的非美國稅務居民領一般美國來源股息，通常預扣 30%。符合美愛協定的愛爾蘭基金收到美股一般股息，基金層可能適用 15%。台股 ETF 配息請核對所得分類。\n2. 衛星工具安全邊界：\n   • 黃金／原物料：不生息避險衛星（0～10%），留意期貨型 ETF 的正價差（Contango）轉倉損耗\n   • 外匯保證金（Pip／點差／隔夜息）：槓桿極高，新手嚴格控制實質槓桿 ≤ 3 倍\n   • 加密貨幣：高波動衛星（0～5%），大額資產務必冷錢包自託管（Not your keys, not your coins）' },
       { h: '投資大師共通心法 × 量化程式交易 × 平台安全防詐', p: '無論巴菲特（護城河）、葛拉漢（安全邊際）、約翰柏格（低費指數）或霍華馬克斯（週期），全都反對高成本與過度自信。若進階玩<strong>量化回測與程式交易</strong>，最忌<strong>過度擬合（Overfitting）</strong>與忽略滑價手續費；選擇<strong>理財機器人</strong>要精算 0.5%～1% 平台費是否吃掉報酬；開任何海內外券商／交易所，務必親自上 <strong>FINRA／FCA／金管會</strong>官網反查牌照編號！' }
     ],
     terms: ['port-forex-pip', 'port-gold-comm', 'port-crypto-base', 'port-etf-db', 'port-masters', 'port-quant-algo', 'port-robo', 'port-platform-safe', 'port-stock-db', 'port-reit-house-cmp'],
@@ -6011,7 +6022,7 @@ const COURSES = [
     story: '一家人準備買房、繳保費並安排退休儲蓄。把各項費用與未來可以領取的資金放回時間表，每個月還剩多少可動用現金？',
     blocks: [
       { h: '日常現金流防漏四大支柱：記帳分流 × 數位帳戶 × 信用卡 × 貸款 APR', code: '1. 先存後花＋帳戶分流：薪轉日自動撥出投資／儲蓄款，每月只追蹤「淨資產變化」\n2. 數位帳戶高利活存：算清「限額內高利＋超額牌告」的加權平均實質利率，別被標題騙\n3. 信用卡黃金法則：全額繳清絕不動循環息（15%）；海外消費 淨回饋 = 回饋% − 1.5% 國外手續費\n4. 個人信貸／企業貸款：永遠只比「總費用年百分率（APR）」，且留意綁約違約金與好壞債分界' },
-      { h: '人生三大重頭戲：六大保險 × 買房與房地合一稅 2.0 × 勞退自提 6% 與稅制', p: '<strong>保險</strong>嚴守「保大不保小、先定期後終身、雙十原則」，優先配置實支實付醫療、意外、重大傷病、癌症一次金與定期壽險。<strong>買房</strong>現金除 2 成頭期外須再預留 10%～15% 稅費裝潢，並搞懂<strong>房地合一稅 2.0</strong>（2 年內 45%，自住設籍滿 6 年享 400 萬免稅＋10%）。<strong>退休與節稅</strong>必懂台灣綜所稅<strong>累進稅率</strong>（多賺絕不會倒賠稅），比較<strong>勞退自提</strong>的當期稅差、資金限制與請領時課稅，並善用官方 <code>.gov.tw</code> 查詢失業給付與各項政府補助！' }
+      { h: '人生三大重頭戲：六大保險 × 買房與房地合一稅 2.0 × 勞退自提 6% 與稅制', p: '<strong>保險</strong>嚴守「保大不保小、先定期後終身、雙十原則」，優先配置實支實付醫療、意外、重大傷病、癌症一次金與定期壽險。<strong>買房</strong>現金除 2 成頭期外須再預留 10%～15% 稅費裝潢，並搞懂<strong>房地合一稅 2.0</strong>（境內居住個人適用房地合一 2.0 的一般交易，持有 2 年以內 45%，超過 2 年至 5 年 35%，超過 5 年至 10 年 20%，超過 10 年 15%。本人、配偶或未成年子女符合設籍、持有並實際居住連續滿 6 年，交易前 6 年無出租、營業或執行業務使用，且本人、配偶及未成年子女前 6 年均未用過此優惠，課稅所得 400 萬元內免稅，超額按 10%。）。<strong>退休與節稅</strong>必懂台灣綜所稅<strong>累進稅率</strong>（多賺絕不會倒賠稅），比較<strong>勞退自提</strong>的當期稅差、資金限制與請領時課稅，並善用官方 <code>.gov.tw</code> 查詢失業給付與各項政府補助！' }
     ],
     terms: ['w-bookkeeping', 'w-cc-strategy', 'w-bank-digital', 'w-loan-apr', 'w-biz-loan', 'w-ins-6pillars', 'w-real-estate', 'w-house-tax', 'w-tw-retire', 'w-subsidy-safety', 'w-tax-brackets', 'w-learn-order'],
     drillType: 'calc', drillId: 'cd-15'
@@ -6785,28 +6796,28 @@ const FORMULA_GUIDE = {
     calc: '月薪 80,000 元，每月繳房貸 24,000 元＋信貸 8,000 元：\nDTI = (24,000 + 8,000) ÷ 80,000 × 100% = 40.0%（超過 35% 警戒線，應先還清高利信貸再擴大投資）'
   },
   'w-tw-fee': {
-    formula: '買進手續費 ＝ 成交金額 × 0.1425% × 券商折數（多數單筆最低 20 元）\n賣出總費用 ＝ 成交金額 × (0.1425% × 折數 ＋ 證交稅率)\n（一般個股稅 0.3%、當沖 0.15%、股票 ETF 0.1%）',
+    formula: "手續費依券商契約與最低收費計，下例假設基準 0.1425% 再打折。一般股票賣出證交稅 3‰，一般股票 ETF 1‰。",
     calc: '以 3 折手續費買賣 1 張 100 元個股（10 萬元）：\n1. 買進手續費 = 100,000 × 0.1425% × 0.3 = 43 元\n2. 賣出手續費 43 元 + 證交稅 (100,000 × 0.3% = 300 元) = 343 元\n3. 合計來回成本 = 43 + 343 = 386 元（股價需漲 0.39% 才打平；若是 ETF 稅 0.1% 則僅 186 元）'
   },
   'w-tw-divtax': {
-    formula: '方案 A（合併計稅淨稅負）＝ 股利 × 邊際綜所稅率 − min(股利 × 8.5%, 80,000)\n方案 B（分離課稅稅負）＝ 股利 × 28%（取 A、B 較低者申報！）',
-    calc: '情境 1（小資 5% 稅率，領股利 20 萬）：\n方案 A = 20萬×5% − 20萬×8.5% = 10,000 − 17,000 = −7,000 元（退稅 7,000 元！）\n情境 2（高薪 40% 稅率，領股利 100 萬）：\n方案 A = 40萬 − 8萬(上限) = 32 萬；方案 B = 100萬×28% = 28 萬 → 選 B 省稅 4 萬元！'
+    formula: "固定其他扣除額，合併增稅＝含股利累進稅額－原稅額－min(全戶股利×8.5%, 8 萬元)。分開增稅＝全戶股利×28%。",
+    calc: "115 年度原淨額 55 萬，加股利 20 萬。新增稅額為 6 萬×5%＋14 萬×12%＝19,800 元。減去 17,000 元後增稅 2,800 元，分開計稅則增 56,000 元。"
   },
   'w-tw-nhi': {
-    formula: '單次國內股利（現金＋股票股利面額 10 元）≥ NT$20,000 時：\n二代健保補充保費 ＝ 該次股利總額 × 2.11%（單次未滿 2 萬則為 0 元）',
-    calc: '1. 單檔單次領國內股利 30,000 元：因 ≥ 2 萬，全額課徵 = 30,000 × 2.11% = 633 元\n2. 若改買季配息 ETF，每次各領 7,500 元（4 次共 30,000）：每次皆 < 2 萬 → 補充保費 = 0 元！'
+    formula: "一般非雇主、非自營業主且無免扣資格的保險對象，單次給付股利所得達 2 萬元，按計費所得全額乘 2.11%，單次計費上限 1,000 萬元。",
+    calc: "單次應計股利 19,999 元免扣，20,000 元扣 422 元，50,000 元扣 1,055 元。這筆費用與所得稅分開。"
   },
   'w-tw-exdiv': {
     formula: '純除息參考價 ＝ 除息前一日收盤價 − 每股現金股利\n填息所需漲幅(%) ＝ 現金股利 ÷ 除息參考價 × 100%',
     calc: '股票除息前收 100 元，配發現金股利 5 元：\n1. 除息參考價 = 100 − 5 = 95 元\n2. 漲回 100 元完成填息需漲 = 5 ÷ 95 × 100% = +5.26%'
   },
   'w-us-wht': {
-    formula: '海外股息實領金額 ＝ 稅前股息 × (1 − 預扣稅率)\n（台灣人買美國註冊 ETF 預扣 30%；買愛爾蘭註冊 UCITS ETF 預扣 15%）',
-    calc: '持有 100 萬美元 S&P 500 指數（殖利率 1.5%，年稅前股息 = 1,000,000 × 1.5% = 15,000 美元）：\n1. 美股 VOO（30% 稅）：實領 = 15,000 × (1 − 30%) = 10,500 美元（扣稅 4,500）\n2. 愛爾蘭 CSPX（15% 稅）：實領 = 15,000 × (1 − 15%) = 12,750 美元（每年多省 12,750 − 10,500 = 2,250 美元！）'
+    formula: "未享協定待遇的非美國稅務居民領一般美國來源股息，通常預扣 30%。符合美愛協定的愛爾蘭基金收到美股一般股息，基金層可能適用 15%。",
+    calc: "美股部位產生股息 1 萬美元。假設直接持有扣 30%，個人收 7,000 美元。若基金端扣 15%，基金留 8,500 美元，還須比較費用及後續課稅。"
   },
   'w-overseas-tax': {
-    formula: '基本所得額 ＝ 國內綜合所得淨額 ＋ 全戶海外所得（滿 100 萬計入）＋ 其他特定項目\n基本稅額 ＝ max(0, 基本所得額 − 750 萬免稅額) × 20%\n（僅當「基本稅額 > 一般綜所稅應納稅額」時，補繳兩者差額）',
-    calc: '國內所得淨額 200 萬（一般稅約 25 萬），今年賣美股實現獲利 600 萬：\n1. 基本所得額 = 200 + 600 = 800 萬元\n2. 基本稅額 = (800 − 750) × 20% = 10 萬元 < 一般稅 25 萬 → 實質加繳海外所得稅 = 0 元！'
+    formula: "115、116 年度境內居住個人按申報戶計算。全年海外所得含港澳達 100 萬元，全額納入基本所得額。基本所得額超過 750 萬元部分按 20% 算基本稅額。從綜合所得淨額出發，加回分開計稅股利、應計海外所得及其他法定項目。基本稅額高於一般所得稅額才算差額，再檢查限額內的海外已納所得稅扣抵。",
+    calc: "115 年度淨額 200 萬元，另有海外所得 600 萬元。假設無其他調整，一般稅額 246,900 元，高於基本稅額 10 萬元，沒有差額。"
   },
   'w-subbroker-vs-us': {
     formula: '海外電匯費用佔比(%) ＝ 單次電匯手續費＋郵電費＋中轉行費（約 NT$800–1,200）÷ 單次匯出台幣金額 × 100%',
@@ -6831,7 +6842,7 @@ const FORMULA_GUIDE = {
   },
   'port-mmf': {
     formula: '短期資金停泊淨收益 ＝ 本金 × 年化殖利率 × (停泊天數 ÷ 365)',
-    calc: '300 萬買房頭期款預計 180 天後動用：\n1. 放一般活存 0.5%：利息 = 300 萬 × 0.5% × (180 ÷ 365) ≈ 7,397 元\n2. 放台幣貨幣市場基金 1.5%：收益 = 300 萬 × 1.5% × (180 ÷ 365) ≈ 22,192 元（多賺 14,795 元且免所得稅與二代健保！）'
+    calc: '300 萬買房頭期款預計 180 天後動用：\n1. 放一般活存 0.5%：利息 = 300 萬 × 0.5% × (180 ÷ 365) ≈ 7,397 元\n2. 放台幣貨幣市場基金 1.5%：收益 = 300 萬 × 1.5% × (180 ÷ 365) ≈ 22,192 元（多賺 14,795 元，未計稅費與贖回時間）'
   },
   'port-reits': {
     formula: 'FFO（營運現金流量）＝ 稅後淨利 ＋ 不動產折舊與攤銷 − 處分不動產一次性利得\nP/FFO 倍數 ＝ REITs 股價 ÷ 每股 FFO（相當於 REITs 專屬本益比）',
@@ -6862,8 +6873,8 @@ const FORMULA_GUIDE = {
     calc: '儲蓄險連續 6 年每年初繳 10 萬（共繳 60 萬），第 6 年底解約領回 65 萬元：\n1. 表面獲利比 = (65 − 60) ÷ 60 = +8.33%\n2. 代入現金流 [−10, −10, −10, −10, −10, −10, +65] 求解 NPV = 0 → 真實年化 IRR = 2.26%（遠低於話術宣稱的 3.5%！）'
   },
   'w-deposit-modes': {
-    formula: '整存整付（月複利）期末本息 ＝ 本金 × (1 ＋ 年利率 ÷ 12)^月數\n單筆免二代健保定存上限 ≈ 20,000 ÷ 年利率（單次領息 < 2 萬元免扣 2.11%）',
-    calc: '假設 1 年期定存利率 1.8%：\n1. 免扣二代健保單筆本金上限 ≈ 20,000 ÷ 0.018 ≈ 111 萬元（存 100 萬領息 18,148 元 → 補充保費 = 0 元！）\n2. 若一次存 200 萬（領息 36,296 元 ≥ 2 萬）→ 被扣 36,296 × 2.11% = 766 元；拆成 2 張 100 萬立刻省回 766 元！'
+    formula: "月複利期末本息＝本金×(1＋年利率÷12)^月數",
+    calc: "100 萬元以 1.8% 年利率、月複利存一年，利息約 18,149 元。一般保險對象若一次領取應計利息 36,000 元，補充保費約 760 元。"
   },
   'w-horizon-cf': {
     formula: '每月自由現金流 ＝ 每月持續性收入 − 每月持續性支出\n財務自由進度(%) ＝ 每月被動收入 ÷ 每月常態生活支出 × 100%',
@@ -6887,8 +6898,8 @@ const FORMULA_GUIDE = {
     calc: '總投資資產 300 萬元，嚴守 3% 加密貨幣衛星上限：\n1. 最大投入 = 3,000,000 × 3% = 90,000 元\n2. 即使遭遇 -70% 熊市回撤，虧損 = 90,000 × 70% = 63,000 元 → 僅佔總資產 63,000 ÷ 3,000,000 = 2.1%，絕不影響生活！'
   },
   'port-etf-db': {
-    formula: '美股股息實質稅率比較：美國註冊 ETF(30% 預扣) vs 愛爾蘭 UCITS ETF(15% 預扣)；每年稅負差 ＝ 部位 × 殖利率 × (30% − 15%)',
-    calc: '持有 300 萬元等值標普 500 ETF（假設年殖利率 1.5%，年配息 45,000 元）：\n1. 美國註冊 VOO 股息稅 = 45,000 × 30% = 13,500 元/年\n2. 愛爾蘭註冊 CSPX(Acc) 股息稅 = 45,000 × 15% = 6,750 元/年\n3. 每年光稅負就省下 = 13,500 − 6,750 = 6,750 元（且避開美國 6 萬美元遺產稅門檻）'
+    formula: "未享協定待遇的非美國稅務居民領一般美國來源股息，通常預扣 30%。符合美愛協定的愛爾蘭基金收到美股一般股息，基金層可能適用 15%。",
+    calc: "美股部位產生股息 1 萬美元。假設直接持有扣 30%，個人收 7,000 美元。若基金端扣 15%，基金留 8,500 美元，還須比較費用及後續課稅。"
   },
   'port-masters': {
     formula: '安全邊際(Margin of Safety) ＝ (估算內在價值 − 市場買進價) ÷ 估算內在價值 × 100%',
@@ -6935,15 +6946,15 @@ const FORMULA_GUIDE = {
     calc: '購買 1,500 萬房屋（貸款 8 成＝1,200 萬、30 年、利率 2.2%，月付約 45,564 元）：\n1. 頭期自備 = 1,500 × 20% = 300 萬\n2. 加上仲介費/契稅/裝潢約 120 萬 → 初期現金總需求 = 300 + 120 = 420 萬元\n3. 建議家庭月收門檻 = 45,564 ÷ 0.33 ≈ 138,073 元/月'
   },
   'w-house-tax': {
-    formula: '房地合一稅 2.0 應納稅額 ＝ (出售價 − 取得成本 − 可列舉費用 − 土地漲價總數額 − 自住免稅額 400 萬) × 持有期間稅率',
-    calc: '自住設籍滿 6 年後出售房屋，扣除成本與費用後淨獲利 600 萬元：\n1. 扣除自住免稅額 = 6,000,000 − 4,000,000 = 2,000,000 元\n2. 適用優惠稅率 10% → 應納稅額 = 2,000,000 × 10% = 200,000 元\n3. 對照：若未滿 2 年出售（稅率 45%），600 萬獲利稅金高達 6,000,000 × 45% = 2,700,000 元！'
+    formula: "一般買賣課稅所得由成交價減取得成本、可認列費用及法定土地漲價總數額等求得。境內居住個人適用房地合一 2.0 的一般交易，持有 2 年以內 45%，超過 2 年至 5 年 35%，超過 5 年至 10 年 20%，超過 10 年 15%。本人、配偶或未成年子女符合設籍、持有並實際居住連續滿 6 年，交易前 6 年無出租、營業或執行業務使用，且本人、配偶及未成年子女前 6 年均未用過此優惠，課稅所得 400 萬元內免稅，超額按 10%。",
+    calc: "課稅所得 600 萬元，持有 7 年未符合優惠，按 20% 計 120 萬元。符合自住優惠時，超額 200 萬元按 10% 計 20 萬元。"
   },
   'w-tw-retire': {
     formula: '全額適用同一邊際稅率時，當年度節稅估計＝全年符合規定的自提額 × 邊際稅率',
     calc: '假設全年自提 36,000 元，整筆均適用 12% 級距。當期稅額少 36,000 × 12%＝4,320 元。可用現金淨減 31,680 元。'
   },
   'w-subsidy-safety': {
-    formula: '台灣就業保險失業給付(月) ＝ 離職退保前 6 個月平均月投保薪資 × 60%（有扶養無工作眷屬每人加給 10%，最高 80%）',
+    formula: '台灣就業保險失業給付(月) ＝ 離職退保前 6 個月平均月投保薪資 × 60%（扶養符合法定條件的無工作眷屬每人加給 10%，最高 80%）',
     calc: '非自願離職前 6 個月平均月投保薪資 45,800 元（扶養 1 名未成年子女）：\n1. 給付比例 = 60% + 10% = 70%\n2. 每月可領失業給付 = 45,800 × 70% = 32,060 元（一般最長可領 6 個月 = 192,360 元緩衝生活費）'
   },
   'w-bookkeeping': {
@@ -6955,8 +6966,8 @@ const FORMULA_GUIDE = {
     calc: '某中小企業年營業淨現金流 240 萬元，申請企業貸款每年須還本息合計 150 萬元：\n1. DSCR = 240 ÷ 150 = 1.60 倍（當年現金流足以覆蓋本息）\n2. 若營收下滑至淨現金流 120 萬 → DSCR = 120 ÷ 150 = 0.80 倍（現金流不足償債，具週轉違約風險！）'
   },
   'w-tax-brackets': {
-    formula: '台灣綜所稅應納稅額 ＝ 綜合所得淨額 × 該級距稅率 − 累進差額（僅超額部分適用高稅率，絕不會多賺反而倒賠）',
-    calc: '假設 5% 級距上限為 59 萬元（12% 級距累進差額 = 59萬 × 7% = 41,300 元），某人淨額從 59 萬增至 60 萬：\n1. 淨額 59 萬稅額 = 590,000 × 5% = 29,500 元\n2. 淨額 60 萬稅額 = 600,000 × 12% − 41,300 = 72,000 − 41,300 = 30,700 元\n3. 僅多繳稅 = 30,700 − 29,500 = 1,200 元（即多賺的 1 萬元 × 12%），稅後仍多拿 8,800 元！'
+    formula: "淨額×適用稅率－累進差額。115、116 年度綜合所得淨額依序以 61、138、277、519 萬元為分界，稅率 5%、12%、20%、30%、40%，累進差額依序為 0、42,700、153,100、430,100、949,100 元。",
+    calc: "115 年度淨額 61 萬元稅額 30,500 元，62 萬元稅額為 620,000×12%－42,700＝31,700 元，差額 1,200 元。"
   },
   'w-learn-order': {
     formula: '理財進階四步檢核順序：1. 6 個月預備金 → 2. 純定期基礎保險 → 3. 消滅高利壞債(>5%) → 4. 全球/台美低成本指數 ETF 長期複利',
@@ -7078,7 +7089,7 @@ const SCENARIO_SIMS = [
     id: 'sim-dividend',
     badge: 'ETF 與台灣節稅',
     title: '劇本四：高股息 10% 迷思與台灣節稅配置（起始資金 100 萬）',
-    subtitle: '你年薪 180 萬（綜所稅率 20%→30% 邊緣），剛領年終 100 萬想長期滾存 15 年，面對高股息熱潮該怎麼選？',
+    subtitle: '你年薪 180 萬，剛領年終 100 萬想長期滾存 15 年，面對高股息熱潮該怎麼選？',
     domain: 'wealth',
     rounds: [
       {
@@ -7086,15 +7097,15 @@ const SCENARIO_SIMS = [
         context: '廣告狂推某檔月配高股息 ETF 號稱「年化配息率 10%」，細查公開說明書發現：總內扣費 1.05%、盤中溢價 +2.5%、配息來源 60% 是收益平準金與短期價差；另一檔市值型 ETF 內扣 0.15%、無溢價、殖利率約 2.5%。',
         choices: [
           { label: '立刻在溢價 +2.5% 時全押 10% 高股息，心想 10 年本金就靠配息翻倍', navMult: 0.94, mddHit: -12, score: 25, bias: '股息幻覺 ＋ 忽略溢價與高內扣', feedback: '還沒開始投資就先白送 2.5% 溢價！且收益平準金只是拿自己的本金配給自己，高內扣＋除息扣股價讓總報酬遠不如預期。' },
-          { label: '看穿「總報酬思維」：累積期將 80% 投入低內扣、無溢價的全球／台股市值型 ETF，20% 搭短中債作緩衝', navMult: 1.12, mddHit: -5, score: 95, bias: '零偏誤・總報酬與低成本紀律', feedback: '高段選擇！省下內扣費、避開溢價，還讓絕大多數報酬以「台灣免所得稅的資本利得」形式複利滾存。' },
+          { label: '看穿「總報酬思維」：累積期將 80% 投入低內扣、無溢價的全球／台股市值型 ETF，20% 搭短中債作緩衝', navMult: 1.12, mddHit: -5, score: 95, bias: '零偏誤・總報酬與低成本紀律', feedback: '高段選擇！省下內扣費、避開溢價，仍應按商品註冊地及所得來源核對稅務。' },
           { label: '花 100 萬買 6 年期外幣儲蓄險，業務員說宣告利率 3.6% 很穩', navMult: 1.02, mddHit: 0, score: 40, bias: '保本迷思（忽略真實 IRR 與通膨）', feedback: '扣掉首年高額附加費用後，實質 IRR 僅約 1.8%–2.2%，幾乎跟通膨打平，白白浪費了 15 年黃金複利期。' }
         ]
       },
       {
         stage: '第 2 回合・報稅季與二代健保實戰',
-        context: '假設你手中原本的台股個股今年合計配發 18 萬國內股利（其中單檔一次發放 4.5 萬），你的綜所稅邊際稅率為 20%。報稅時系統問你要選「合併計稅」還是「28% 分離課稅」？',
+        context: '假設你手中原本的台股個股今年合計配發 18 萬國內股利（其中單檔一次發放 4.5 萬），假設無免扣資格且股利全落在 20% 級距，其他條件固定。報稅時系統問你要選「合併計稅」還是「28% 分離課稅」？',
         choices: [
-          { label: '選「合併計稅（享 8.5% 抵減）」：實質股利稅率僅 20% − 8.5% = 11.5%，比 28% 分離大省近 3 萬元！同時檢視單筆 4.5 萬已被扣 950 元二代健保，未來可適度分散或改抱市值型', navMult: 1.05, mddHit: 0, score: 95, bias: '零偏誤・台灣稅務精算達人', feedback: '精準滿分！在 20% 級距下合併計稅遠優於 28% 分離（20%−8.5%=11.5% < 28%），直到級距跨上 30%–40% 才需要比較分離課稅！' },
+          { label: '合併增稅 20,700 元，另核對單筆 4.5 萬元的補充保費約 950 元。', navMult: 1.05, mddHit: 0, score: 95, bias: '零偏誤・台灣稅務精算達人', feedback: '本例分開計稅多 29,700 元。跨級距要分段重算。' },
           { label: '直接選 28% 分離課稅，以為分離課稅一定比較省', navMult: 0.97, mddHit: -3, score: 30, bias: '稅務直覺誤區', feedback: '18 萬股利選 28% 要繳 50,400 元；選合併計稅只要繳 18萬×(20%−8.5%) = 20,700 元，你白白多繳了近 3 萬元冤枉稅！' },
           { label: '覺得台灣股利不用報稅，直接把股利欄位刪掉不申報', navMult: 0.94, mddHit: -6, score: 10, bias: '法規盲區（逃漏稅補罰）', feedback: '台灣國內股利皆由股務機構直接通報國稅局，漏報不只補稅還會吃上罰鍰！' }
         ]
@@ -7103,7 +7114,7 @@ const SCENARIO_SIMS = [
         stage: '第 3 回合・資產擴張至海外配置',
         context: '你的投資總資產滾到 500 萬，想把其中 200 萬投入全球或美股指數分散台灣單一區域風險，請問怎麼執行最省成本與稅負？',
         choices: [
-          { label: '大額一次電匯（攤薄電匯費至 0.05%）投入愛爾蘭註冊 UCITS 累積型 ETF（如 VWRA/CSPX），股息預扣稅直接從 30% 砍半到 15% 且避開美國遺產稅', navMult: 1.10, mddHit: -2, score: 95, bias: '零偏誤・全球稅務與成本優化', feedback: '大戶級配置心法！且賣出實現海外獲利只要國內＋海外基本所得額低於 750 萬免稅額，在台灣實質 0 所得稅！' },
+          { label: '先比對匯費、交易成本、註冊地及基金端預扣，再決定是否集中匯款買累積型基金。', navMult: 1.10, mddHit: -2, score: 95, bias: '零偏誤・全球稅務與成本優化', feedback: '未享協定待遇的非美國稅務居民領一般美國來源股息，通常預扣 30%。符合美愛協定的愛爾蘭基金收到美股一般股息，基金層可能適用 15%。美國遺產稅須看身分與資產所在地。就非美國公民且在美無住所的被繼承人，美國境內遺產總額連同法定調整項目超過 6 萬美元通常須報 706-NA，另查協定。' },
           { label: '每個月都分次電匯 3 萬台幣去海外券商買美股高股息股', navMult: 0.93, mddHit: -7, score: 25, bias: '摩擦成本＋雙重稅負失血', feedback: '每次匯 3 萬光電匯費 1,000 元就被扒掉 3.3%，加上美股高息股直接預扣 30% 股息稅，複利嚴重失血！小額定期定額應改用台灣複委託。' },
           { label: '只買台灣本土單一產業個股，認為海外投資太麻煩', navMult: 1.01, mddHit: -9, score: 55, bias: '本土偏誤（Home Bias）', feedback: '薪水、房產與股市全綁在單一經濟體風險偏高，適度加入全球核心 ETF 能大幅提升夏普比率。' }
         ]
@@ -7180,7 +7191,7 @@ const CHECKLIST_TEMPLATES = {
       { id: 'etf-4', cat: '即時折溢價', text: '下單前已確認投信官網即時預估淨值（NAV），盤中溢價未超過 1%，絕不當溢價冤大頭。', weight: 12 },
       { id: 'etf-5', cat: '總報酬思維', text: '未盲目追逐高表面配息率，了解除息會扣股價且留意收益平準金佔比，核心優先追求總報酬。', weight: 12 },
       { id: 'etf-6', cat: '區域與資產分散', text: '未把 100% 資產壓在單一主題或單一產業，具備合理的全球／跨資產分散效果。', weight: 12 },
-      { id: 'etf-7', cat: '稅務與二代健保', text: '已依個人所得稅級距評估合併 8.5% vs 28% 分離、二代健保 2 萬門檻，以及海外美股 30% vs 愛爾蘭 15% 稅差。', weight: 12 },
+      { id: 'etf-7', cat: '稅務與二代健保', text: '已比較股利合併與分開計稅、逐筆核對補充保費，並確認海外所得、預扣與資產所在地。', weight: 12 },
       { id: 'etf-8', cat: '自動紀律', text: '已設定好每月定期定額與每年（或偏離 ±5%）再平衡規則，承諾遇到大跌絕不停扣。', weight: 11 }
     ]
   },
@@ -8901,33 +8912,43 @@ function updateLabSizing() {
 }
 
 // Lab 10: Taiwan Dividend Tax (8.5% vs 28% + NHI 2.11%) & Mortgage Comparator
+function openTaxLab(topic) {
+  currentLab = 'taxmortgage';
+  switchView('labs');
+  if (topic === 'gift') {
+    document.getElementById('tx-kind').value = 'gift';
+    document.getElementById('tx-gross').value = 3000000;
+  } else if (topic === 'estate') {
+    document.getElementById('tx-deduct').value = 8030000;
+  }
+  updateLabTaxMortgage();
+  const id = ['estate','gift'].includes(topic) ? 'tx-kind' : topic === 'refinance' ? 'mg-amt' : 'tx-base';
+  document.getElementById(id).scrollIntoView({ block: 'center' });
+}
+
 function renderLabTaxMortgage(stage) {
   stage.innerHTML = `
     <div class="space-y-5">
       <div>
-        <h3 class="text-lg font-bold ed-ink">實驗室 10：台灣股利節稅（8.5% vs 28%＋二代健保）& 房貸精算器</h3>
-        <p class="text-xs sm:text-sm ed-soft mt-1">左側輸入你的綜所稅級距與股利立刻算出省稅最優解；右側比較房貸「本息均攤 vs 本金均攤」月付金與總利息差額。</p>
+        <h3 class="text-lg font-bold ed-ink">實驗室 10｜台灣股利、補充保費、房貸與遺贈稅</h3>
+        <p class="text-sm ed-soft">採 115、116 年度公告資料。試算為一般情境估計，適用條件與資料來源見各專題。</p>
       </div>
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
         <!-- Left: Taiwan Dividend Tax + NHI -->
         <div class="p-4 sm:p-5 rounded-xl ed-subtle space-y-3.5 text-xs">
-          <div class="font-bold text-sm ed-ink">A. 台灣股利報稅二擇一 & 二代健保試算</div>
-          <div class="grid grid-cols-2 gap-2.5">
-            <label class="space-y-1">
-              <span class="ed-muted block">綜所稅邊際稅率</span>
-              <select id="tx-rate" onchange="updateLabTaxMortgage()" class="w-full px-2.5 py-1.5 rounded-lg cursor-pointer" style="background:var(--ed-surface);border:1px solid var(--ed-border);color:var(--ed-ink);">
-                <option value="0">0%（免稅族）</option>
-                <option value="5">5%</option>
-                <option value="12" selected>12%</option>
-                <option value="20">20%</option>
-                <option value="30">30%</option>
-                <option value="40">40%</option>
-              </select>
-            </label>
-            <label class="space-y-1"><span class="ed-muted block">全年國內股利總額（萬元）</span><input id="tx-div" type="number" step="1" value="30" oninput="updateLabTaxMortgage()" class="w-full px-2.5 py-1.5 rounded-lg tabular-nums" style="background:var(--ed-surface);border:1px solid var(--ed-border);color:var(--ed-ink);" /></label>
-            <label class="space-y-1 col-span-2"><span class="ed-muted block">單檔單次最高國內股利(54C)（元・檢測 2 萬二代健保門檻）</span><input id="tx-single" type="number" step="1000" value="35000" oninput="updateLabTaxMortgage()" class="w-full px-2.5 py-1.5 rounded-lg tabular-nums" style="background:var(--ed-surface);border:1px solid var(--ed-border);color:var(--ed-ink);" /></label>
+          <div class="font-bold text-sm ed-ink">A. 國內股利與健保補充保費</div>
+          <div class="space-y-3">
+          <label class="block">115、116 年度加股利前全戶所得淨額（元）
+          <input class="block mt-1 w-full min-w-0 px-3 py-2 ed-surface ed-ink rounded-lg border ed-border" oninput="updateLabTaxMortgage()" id="tx-base" type="number" value="550000" step="1" /></label>
+          <p>若扣除額還有剩餘，以負數輸入。請勿填入稅前年薪。</p>
+          <label class="block">全年全戶適用的國內股利（元）
+          <input class="block mt-1 w-full min-w-0 px-3 py-2 ed-surface ed-ink rounded-lg border ed-border" oninput="updateLabTaxMortgage()" id="tx-div" type="number" min="0" value="200000" step="1" /></label>
+          <label class="block">個人各次應計股利（元，空格分隔）
+          <input class="block mt-1 w-full min-w-0 px-3 py-2 ed-surface ed-ink rounded-lg border ed-border" oninput="updateLabTaxMortgage()" id="tx-single" type="text" value="50000 150000" /></label>
+          <p>補充保費只試算上列給付，一般受僱者且無免扣身分適用。請依給付明細填寫，金額勿加千分位。</p>
           </div>
-          <div id="tx-out" class="p-3.5 rounded-xl space-y-1.5 tabular-nums" style="background:var(--ed-surface);border:1px solid var(--ed-border);"></div>
+
+          <div id="tx-out" aria-live="polite" class="p-3.5 rounded-xl space-y-1.5 tabular-nums" style="background:var(--ed-surface);border:1px solid var(--ed-border);"></div>
         </div>
 
         <!-- Right: Mortgage Equal P&I vs Equal Principal -->
@@ -8941,29 +8962,51 @@ function renderLabTaxMortgage(stage) {
           <div id="mg-out" class="p-3.5 rounded-xl space-y-1.5 tabular-nums" style="background:var(--ed-surface);border:1px solid var(--ed-border);"></div>
         </div>
       </div>
+          <div class="p-4 sm:p-5 rounded-xl ed-subtle text-sm space-y-3">
+          <h3 class="font-bold ed-ink">C. 遺產稅與贈與稅試算</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <label>案件類型<select class="block mt-1 w-full min-w-0 px-3 py-2 ed-surface ed-ink rounded-lg border ed-border" onchange="document.getElementById('tx-gross').value=''; document.getElementById('tx-deduct').value=0; updateLabTaxMortgage()" id="tx-kind" ><option value="estate">遺產稅</option><option value="gift">贈與稅</option></select></label>
+          <label>死亡或贈與年度<select class="block mt-1 w-full min-w-0 px-3 py-2 ed-surface ed-ink rounded-lg border ed-border" oninput="updateLabTaxMortgage()" id="tx-year"><option value="115">115 年（2026）</option><option value="116">116 年（2027）</option></select></label>
+          <label><span id="tx-gross-label"></span>（元）<input class="block mt-1 w-full min-w-0 px-3 py-2 ed-surface ed-ink rounded-lg border ed-border" oninput="updateLabTaxMortgage()" id="tx-gross" type="number" value="30000000" min="0" /></label>
+          <label>已確認適用的扣除額合計（元，不含免稅額）<input class="block mt-1 w-full min-w-0 px-3 py-2 ed-surface ed-ink rounded-lg border ed-border" oninput="updateLabTaxMortgage()" id="tx-deduct" type="number" value="0" min="0" /></label>
+          </div>
+          <div id="tx-family" class="ed-surface rounded-xl p-3 leading-loose" aria-live="polite"></div>
+          <p class="ed-muted text-xs">以經常居住境內國民的一般案件估算。請先排除不計入項目，並依法估價及加計。贈與按同一贈與人全年累計，結果尚未減除前次應納稅額及其他可扣抵稅額。切換案件類型會清空金額。</p>
+          <a class="underline" href="#read/estate">遺產扣除額與時限</a> · <a class="underline" href="#read/gift">贈與合併案例</a>
+          </div>
     </div>
   `;
   updateLabTaxMortgage();
 }
 
 function updateLabTaxMortgage() {
-  const rate = (+document.getElementById('tx-rate').value || 0) / 100;
-  const div = Math.max(0, +document.getElementById('tx-div').value || 0) * 10000;
-  const single = Math.max(0, +document.getElementById('tx-single').value || 0);
-
-  const credit = Math.min(div * 0.085, 80000);
-  const taxMerge = div * rate - credit;
-  const taxFlat = div * 0.28;
-  const bestIsMerge = taxMerge <= taxFlat;
-  const diff = Math.abs(taxFlat - taxMerge);
-  const nhi = single >= 20000 ? Math.round(Math.min(single, 10000000) * 0.0211) : 0;
-
-  document.getElementById('tx-out').innerHTML = `
-    <div class="flex justify-between"><span class="ed-muted">方案 A：合併計稅（享 8.5% 抵減 ${Math.round(credit).toLocaleString()}）</span><strong style="color:${taxMerge < 0 ? 'var(--ed-green)' : 'var(--ed-ink)'};">${taxMerge < 0 ? '倒賺退稅 ' + Math.round(-taxMerge).toLocaleString() : '繳稅 ' + Math.round(taxMerge).toLocaleString()} 元</strong></div>
-    <div class="flex justify-between"><span class="ed-muted">方案 B：28% 分離課稅</span><strong class="ed-ink">繳稅 ${Math.round(taxFlat).toLocaleString()} 元</strong></div>
-    <div class="flex justify-between pt-1 border-t ed-border"><span class="font-bold ed-ink">最佳報稅建議</span><strong style="color:var(--ed-green);">選「${bestIsMerge ? '合併計稅' : '28% 分離課稅'}」（省 ${Math.round(diff).toLocaleString()} 元）</strong></div>
-    <div class="flex justify-between"><span class="ed-muted">單筆 ${single.toLocaleString()} 元之二代健保 (2.11%)</span><strong style="color:${nhi > 0 ? 'var(--ed-amber)' : 'var(--ed-green)'};">${nhi > 0 ? '代扣 ' + nhi.toLocaleString() + ' 元（≥2萬全額課）' : '0 元（未達 2 萬免扣！）'}</strong></div>
-  `;
+  const field = name => document.getElementById('tx-' + name);
+  const amount = name => field(name).valueAsNumber;
+  const fmt = n => n.toLocaleString('zh-TW') + ' 元';
+  const valid = n => Number.isSafeInteger(n) && n >= 0 && n <= 1e13;
+  const before = amount('base'), total = amount('div');
+  const payments = field('single').value.trim().split(/\s+/).filter(Boolean);
+  const lines = [];
+  if (valid(Math.abs(before)) && valid(total)) {
+    const {increase, credit, combined, separate} = TaiwanTax.dividends(before, total);
+    lines.push('合併增稅 ' + fmt(increase) + '，抵減 ' + fmt(credit) + '，淨變動 ' + fmt(combined),
+      '分開計稅增加 ' + fmt(separate),
+      combined === separate ? '兩者相同' : (combined < separate ? '合併' : '分開') + '計稅少 ' + fmt(Math.abs(combined-separate)));
+  } else lines.push('請填寫有效的整數金額，股利不可為負。');
+  if (!payments.length) lines.push('尚未輸入個人給付明細。');
+  else if (payments.every(p => /^\d+$/.test(p) && valid(Number(p)))) {
+    const fees = payments.map(p => TaiwanTax.premium(Number(p)));
+    lines.push('所列 ' + fees.length + ' 筆中有 ' + fees.filter(Boolean).length + ' 筆計費，補充保費合計 ' + fmt(fees.reduce((a,b) => a+b,0)));
+    if (payments.reduce((sum,p) => sum+Number(p),0) > total) lines.push('個人明細超過全戶股利，請核對年度與所得類別。');
+  } else lines.push('給付請填非負整數，以空格分隔。');
+  field('out').innerHTML = lines.map(x => '<div>' + x + '</div>').join('') +
+    '<p class="ed-muted">按同一份級距表估算稅差，負數表示減稅。未重算夫妻分算、租金及長照排富、基本稅額或扣繳款。<a class="underline" href="#read/dividend">看跨級距案例</a></p>';
+  const kind = field('kind').value;
+  field('gross-label').textContent = kind === 'gift' ? '贈與人本年累計贈與總額' : '遺產總額';
+  if ([amount('gross'),amount('deduct')].every(valid)) {
+    const {exempt,net,tax} = TaiwanTax.transfer(field('year').value,kind,amount('gross'),amount('deduct'));
+    field('family').textContent = '免稅額 ' + fmt(exempt) + '　課稅淨額 ' + fmt(net) + '　累計稅額（抵減前）' + fmt(tax);
+  } else field('family').textContent = '請輸入總額與扣除額，無扣除額請填 0。';
 
   const P = Math.max(10, +document.getElementById('mg-amt').value || 1000) * 10000;
   const rAnn = Math.max(0.1, +document.getElementById('mg-rate').value || 2.2) / 100;
@@ -9716,7 +9759,7 @@ function renderCalcDrillsPanel() {
     <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b ed-border">
       <div>
         <h3 class="text-lg font-bold ed-ink">六大領域：${CALC_DRILLS.length} 道實戰數字計算填答</h3>
-        <p class="text-xs sm:text-sm ed-soft mt-0.5">涵蓋期權、實質利率、ADR、FCF、ROE、EV、折舊、OCF、夏普比、1% 部位規模、質押追繳、4% FIRE、8.5% 退稅與二代健保。已完成 <strong class="ed-ink">${doneCnt} / ${CALC_DRILLS.length}</strong> 題。</p>
+        <p class="text-xs sm:text-sm ed-soft mt-0.5">涵蓋期權、實質利率、ADR、FCF、ROE、EV、折舊、OCF、夏普比、1% 部位規模、質押追繳、4% FIRE、8.5% 股利抵減與二代健保。已完成 <strong class="ed-ink">${doneCnt} / ${CALC_DRILLS.length}</strong> 題。</p>
       </div>
     </div>
     <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">${CALC_DRILLS.map(d => buildCalcCardHtml(d, 'tab-')).join('')}</div>
@@ -10048,7 +10091,7 @@ function readingFor(id) {
 }
 
 function readingQuestions(article) {
-  return getActiveQuizBank().filter(q => article.terms.includes(q.termId));
+  return getActiveQuizBank().filter(q => article.terms.includes(q.termId) && (!q.reading || q.reading === article.id));
 }
 
 function readingProgress(article) {
@@ -10057,15 +10100,98 @@ function readingProgress(article) {
   return pool.length ? `已答 ${done} / ${pool.length} 題` : '相關題目已隱藏';
 }
 
+let remoteShelf = false;
+let catalogMatches = [];
+const readingInput = document.getElementById('reading-search');
+const readingCategory = document.getElementById('reading-category');
+const caption = document.getElementById('reading-caption');
+const localCaption = caption.textContent;
+function chooseShelf(external, syncRoute = true) {
+  if (syncRoute) history.replaceState(null, '', external ? '#read/rich01' : '#read');
+  remoteShelf = external;
+  for (const id of ['read-local','read-remote']) {
+    const button = document.getElementById(id);
+    const selected = (id === 'read-remote') === external;
+    button.classList.toggle('ed-btn-primary',selected);
+    button.classList.toggle('ed-btn-ghost',!selected);
+    button.setAttribute('aria-pressed',String(selected));
+  }
+  caption.textContent = external
+    ? '市場先生公開索引，整理於 2026 年 12 月 23 日。可離線搜尋標題與分類，點選後連線前往原站。舊文的制度與優惠請核對適用日期。'
+    : localCaption;
+  document.getElementById('tax-links').classList.toggle('hidden',external);
+  readingInput.placeholder = external ? '搜尋原文標題或分類' : '搜尋文章、詞條或來源';
+  readingInput.setAttribute('aria-label', readingInput.placeholder);
+  const categories = external ? [...new Set(RICH_INDEX.flatMap(a => a[2]))].sort((a,b) => a.localeCompare(b,'zh-TW'))
+    : [...new Set(READINGS.map(a => a.tag))];
+  readingCategory.replaceChildren(new Option('全部主題',''), ...categories.map(tag => new Option(tag,tag)));
+  filterReadings();
+}
+function showCatalogPage(page) {
+  const size = 24;
+  const count = catalogMatches.length;
+  const grid = document.getElementById('reading-grid');
+  const nav = document.getElementById('catalog-nav');
+  grid.replaceChildren();
+  for (const [url,title,tags] of catalogMatches.slice(page*size,(page+1)*size)) {
+    const card = document.createElement('a');
+    card.href = url;
+    card.className = 'ed-card rounded-xl p-4 space-y-2 min-w-0';
+    card.target = '_blank';
+    card.rel = 'noopener noreferrer';
+    const topic = document.createElement('div');
+    topic.className = 'text-xs ed-muted';
+    topic.textContent = tags.join(' · ') + ' ↗';
+    const heading = document.createElement('h2');
+    heading.className = 'font-bold ed-ink leading-relaxed break-words';
+    heading.textContent = title;
+    card.append(topic,heading);
+    grid.append(card);
+  }
+  if (!count) grid.textContent = '沒有符合的原文，請調整搜尋或分類。';
+  nav.replaceChildren();
+  if (!count) return;
+  const pages = Math.ceil(count/size);
+  const move = target => {
+    showCatalogPage(target);
+    nav.scrollIntoView({block:'center'});
+  };
+  const button = (label,target) => {
+    const el = document.createElement('button');
+    el.textContent = label;
+    el.className = 'ed-btn-ghost rounded-lg px-3 py-2 disabled:opacity-40';
+    el.disabled = target < 0 || target >= pages;
+    el.onclick = () => move(target);
+    return el;
+  };
+  const jump = document.createElement('select');
+  jump.className = 'ed-surface ed-ink p-2 rounded-lg';
+  jump.setAttribute('aria-label','原文頁碼');
+  for(let i=0;i<pages;i++) jump.add(new Option((i+1)+' / '+pages,String(i)));
+  jump.value = String(page);
+  jump.onchange = () => move(Number(jump.value));
+  nav.append(button('上一頁',page-1),jump,button('下一頁',page+1));
+}
+
 function filterReadings() {
   const query = document.getElementById('reading-search').value.trim().toLowerCase();
   const category = document.getElementById('reading-category').value;
+  document.getElementById('catalog-nav').classList.toggle('hidden', !remoteShelf);
+  const total = document.getElementById('reading-total');
+  if (remoteShelf) {
+    catalogMatches = RICH_INDEX.filter(([,title,tags]) => (!category || tags.includes(category))
+      && [title,...tags].join(' ').toLowerCase().includes(query));
+    total.textContent = catalogMatches.length.toLocaleString() + ' 篇原文';
+    showCatalogPage(0);
+    return;
+  }
   const list = READINGS.filter(a =>
     (!category || a.tag === category) &&
     [a.title, a.tag, ...a.body, ...a.terms.map(id => TERM_MAP[id].title),
       ...a.refs.map(code => STUDY_SOURCES[code].label)]
       .join(' ').toLowerCase().includes(query)
   );
+  total.textContent = list.length + ' 篇站內專題';
   document.getElementById('reading-grid').innerHTML = list.map(a => `
     <a href="#read/${a.id}" class="ed-card rounded-2xl p-5 block space-y-3">
       <div class="flex gap-2 justify-between items-center">
@@ -10084,7 +10210,9 @@ function renderReading() {
   document.getElementById('reading-index').classList.toggle('hidden', !!article);
   detail.classList.toggle('hidden', !article);
   if (!article) {
-    filterReadings();
+    const external = location.hash === '#read/rich01';
+    if (remoteShelf !== external) chooseShelf(external, false);
+    else filterReadings();
     return;
   }
   const visible = article.terms.filter(id => !getHiddenSet().has(id));
@@ -10094,13 +10222,16 @@ function renderReading() {
     : `<p class="ed-soft" style="line-height:2">${escapeHtmlText(line)}</p>`).join('');
   detail.innerHTML = `
     <a class="inline-block text-sm ed-soft" href="#read">← 所有專題</a>
-    <div class="flex items-center gap-3 text-xs ed-muted">
+    <div class="flex flex-wrap items-center gap-3 text-xs ed-muted">
       <span class="ed-pill pill-neutral">${article.tag}</span>
       <span>約 ${Math.ceil(article.body.join('').length / 330)} 分鐘</span>
       <span>${readingProgress(article)}</span>
     </div>
     <h1 class="text-2xl sm:text-3xl ed-ink font-bold leading-snug">${article.title}</h1>
+    ${article.checked ? '<p class="text-xs ed-muted">制度查核日 ' + article.checked + ' · 文末附主管機關資料，請按適用年度核對。</p>' : ''}
     ${body}
+    ${['dividend','nhi','gift','estate','refinance','income'].includes(article.id)
+      ? `<button class="ed-btn-ghost rounded-xl p-3 text-sm" onclick="openTaxLab('${article.id}')">到實驗室試算${({estate:'遺產稅',gift:'贈與稅',refinance:'房貸',nhi:'股利補充保費'})[article.id] || '股利稅差'} →</button>` : ''}
     <div class="border-t ed-border pt-5 flex gap-3 flex-wrap items-center justify-between">
       <a class="ed-soft text-sm" href="#read">← 所有專題</a>
       ${readingQuestions(article).length ? `<button id="reading-quiz" class="ed-btn-primary rounded-xl px-4 py-3 font-semibold" onclick="practiceReading('${article.id}')">練習本篇 · ${readingQuestions(article).length} 題 →</button>` : ''}
@@ -10117,14 +10248,14 @@ function openReadingRoute() {
   closeTermModal();
   if (location.hash === '#read' || location.hash.startsWith('#read/')) {
     switchView('reading');
-    window.scrollTo(0, 0);
+    window.scrollTo({top:0, behavior:'instant'});
   } else if (currentView === 'reading') {
     switchView('encyclopedia');
   }
 }
 
-document.getElementById('reading-category').innerHTML += [...new Set(READINGS.map(a => a.tag))]
-  .map(tag => `<option>${tag}</option>`).join('');
+chooseShelf(false, false);
+
 window.addEventListener('hashchange', openReadingRoute);
 
 function practiceReading(id) {
@@ -10174,46 +10305,46 @@ document.addEventListener('keydown', (e) => {
 const ASSET_DB = {
   etfs: [
     // ---------- 🇺🇸 美國註冊 ETF (16 檔) ----------
-    { ticker: 'VT', name: 'Vanguard 全世界股票 ETF', market: 'US', cat: '大盤寬基', index: 'FTSE Global All Cap（全球約 9,800 檔）', er: '0.07%', tax: '美股息預扣 30%（非美地區較低）；受美國 6 萬美元遺產稅規範', dist: '季配息', fit: '懶人一檔買下全世界（美股約 60%＋已開發＋新興市場）', tip: '想省股息稅與避開美國遺產稅，可對照愛爾蘭版 VWRA。', termId: 'port-etf-db' },
-    { ticker: 'VOO', name: 'Vanguard 標普 500 ETF', market: 'US', cat: '大盤寬基', index: 'S&P 500（美國 500 大企業）', er: '0.03%', tax: '股息預扣 30%；受美國遺產稅規範', dist: '季配息', fit: '巴菲特點名推薦，極低費用參與美國核心大型企業', tip: '與 IVV、SPLG 同指數；SPY 費用較高（0.09%）適合期權短線交易。', termId: 'port-etf-ter' },
-    { ticker: 'VTI', name: 'Vanguard 美國全市場 ETF', market: 'US', cat: '大盤寬基', index: 'CRSP US Total Market（大中小型約 3,700 檔）', er: '0.03%', tax: '股息預扣 30%；受美國遺產稅規範', dist: '季配息', fit: '比 VOO 多涵蓋美國中小型股，走勢高度相近但分散更廣', tip: '美股長期核心首選之一，換手率極低。', termId: 'port-etf-ter' },
-    { ticker: 'VXUS', name: 'Vanguard 美國以外全球股票 ETF', market: 'US', cat: '大盤寬基', index: 'FTSE Global All Cap ex US（歐洲＋日本＋台灣等）', er: '0.07%', tax: '視各國稅率，約 10%～15% 預扣', dist: '季配息', fit: '搭配 VTI/VOO 自訂美股 vs 非美股比例（例如 70/30）', tip: 'VTI + VXUS 組合可自由微調比例，內扣費略低於單買 VT。', termId: 'port-etf-db' },
-    { ticker: 'QQQ', name: 'Invesco 那斯達克 100 ETF', market: 'US', cat: '科技／半導體', index: 'Nasdaq-100（剔除金融股的 100 大創新科技龍頭）', er: '0.20%', tax: '股息預扣 30%（殖利率低約 0.6%）', dist: '季配息', fit: '高成長科技股代表，長期報酬高但熊市回撤常達 30%～50%', tip: '長期持有可改買同指數但費率更低的 QQQM（0.15%）。', termId: 'port-etf-ter' },
-    { ticker: 'QQQM', name: 'Invesco 那斯達克 100 迷你 ETF', market: 'US', cat: '科技／半導體', index: 'Nasdaq-100（與 QQQ 完全相同成分）', er: '0.15%', tax: '股息預扣 30%', dist: '季配息', fit: '長期定投那斯達克 100 的低費用首選', tip: '單價較低、內扣比 QQQ 省 0.05%，適合存股族。', termId: 'port-etf-ter' },
-    { ticker: 'SOXX', name: 'iShares 半導體 ETF', market: 'US', cat: '科技／半導體', index: 'ICE 半導體指數（NVDA、AVGO、AMD、TSM 等）', er: '0.35%', tax: '股息預扣 30%', dist: '季配息', fit: 'AI 與晶片循環高彈性衛星部位（建議控管權重）', tip: '景氣循環極強，SMH（0.35%）則對龍頭集中度更高。', termId: 'port-stock-db' },
-    { ticker: 'SCHD', name: 'Schwab 美國股息股票 ETF', market: 'US', cat: '高股息／價值', index: '道瓊美國股利 100 指數（重視 ROE 與連續配息）', er: '0.06%', tax: '股息預扣 30%（台灣人領息稅損較明顯！）', dist: '季配息', fit: '偏好價值股、低波動與穩健股利成長的美股投資人', tip: '台灣非美籍投資人須注意：殖利率越高，30% 股息預扣稅拖累越大。', termId: 'w-us-wht' },
-    { ticker: 'BRK.B', name: '波克夏海瑟威 B 股（類主動 ETF）', market: 'US', cat: '高股息／價值', index: '巴菲特控股集團（保險＋鐵路＋能源＋蘋果等股權）', er: '0.00%', tax: '完全不配息 → 0% 股息預扣稅！', dist: '不配息', fit: '重視安全邊際、想 0 內扣費且避開美股 30% 股息稅者', tip: '雖是單一公司股票，但旗下實質分散數十家大型實體企業。', termId: 'port-masters' },
-    { ticker: 'BND', name: 'Vanguard 美國總體債券 ETF', market: 'US', cat: '債券', index: 'Bloomberg 美國綜合債券（公債＋MBS＋投等公司債）', er: '0.03%', tax: '美債利息多符合 QI 免預扣或隔年自動退稅', dist: '月配息', fit: '60/40 股債配置的經典防禦基石（平均存續期約 6 年）', tip: '與 AGG 幾乎相同；若要純無信用風險可選 IEF（7-10年公債）。', termId: 'port-bond-vs-etf' },
-    { ticker: 'BNDW', name: 'Vanguard 全世界債券 ETF', market: 'US', cat: '債券', index: '美國總債 BND ＋ 國際避險債 BNDX', er: '0.05%', tax: '美債部分享退稅／低稅負特性', dist: '月配息', fit: 'VT 全球股的最佳防禦搭檔，一檔分散全球投資等級債', tip: '已做美元匯率避險，降低非美債匯率波動。', termId: 'port-bond-types' },
-    { ticker: 'SGOV', name: 'iShares 0-3 個月美國短債 ETF', market: 'US', cat: '債券', index: '超短期美國國庫券（T-Bills）', er: '0.09%', tax: '純美國公債利息，海外券商多自動免扣或退稅', dist: '月配息', fit: '美元閒置資金停泊神器（近似類定存，利率風險極低）', tip: '存續期僅約 0.1 年，幾乎不怕升息跌價；同類有 BIL。', termId: 'port-mmf' },
-    { ticker: 'IEF', name: 'iShares 7-10 年期美國公債 ETF', market: 'US', cat: '債券', index: 'ICE 7-10 年期美國公債', er: '0.15%', tax: '純美債利息享退稅優勢', dist: '月配息', fit: '平衡波動與降息資本利得的中期公債配置主力', tip: '比 TLT 溫和得多，股災時避險效果穩定。', termId: 'port-bond-vs-etf' },
-    { ticker: 'TLT', name: 'iShares 20 年以上美國公債 ETF', market: 'US', cat: '債券', index: 'ICE 20+ 年期長天期美國公債（存續期約 16～17 年）', er: '0.15%', tax: '純美債利息享退稅優勢', dist: '月配息', fit: '博弈降息循環或極端股災避險的高波動長債工具', tip: '千萬別當定存！殖利率上升 1%，價格就會下跌約 16%～17%。', termId: 'port-bond-vs-etf' },
-    { ticker: 'VNQ', name: 'Vanguard 美國房地產 REITs ETF', market: 'US', cat: 'REITs & 原物料', index: 'MSCI 美國 REITs（資料中心、倉儲、商場、通訊塔）', er: '0.13%', tax: '股息預扣 30%（REITs 強制配出 90%+ 盈餘）', dist: '季配息', fit: '小額分散投資全美商用不動產，抗通膨收租概念', tip: '對利率極度敏感，升息期估值承壓大。', termId: 'port-reits' },
-    { ticker: 'GLDM', name: 'SPDR 迷你黃金現貨 ETF', market: 'US', cat: 'REITs & 原物料', index: '實體黃金現貨價格（每單位代表較小克數）', er: '0.10%', tax: '無配息 → 0% 股息稅', dist: '不配息', fit: '地緣風險／低實質利率避險衛星（建議 0%～10%）', tip: '長期持有比 GLD（0.40%）每年省下 0.30% 內扣費；IAU 為 0.25%。', termId: 'port-gold-comm' },
+    { ticker: 'VT', name: 'Vanguard 全世界股票 ETF', market: 'US', cat: '大盤寬基', index: 'FTSE Global All Cap（全球約 9,800 檔）', er: '0.07%', tax: '一般美國來源股息未享協定的非居民通常預扣 30%，另查美國遺產稅', dist: '季配息', fit: '懶人一檔買下全世界（美股約 60%＋已開發＋新興市場）', tip: '比較時請另查公開說明書的法律形式與收益分配方式。', termId: 'port-etf-db' },
+    { ticker: 'VOO', name: 'Vanguard 標普 500 ETF', market: 'US', cat: '大盤寬基', index: 'S&P 500（美國 500 大企業）', er: '0.03%', tax: '一般美國來源股息未享協定的非居民通常預扣 30%，另查美國遺產稅', dist: '季配息', fit: '巴菲特點名推薦，極低費用參與美國核心大型企業', tip: '比較時請另查公開說明書的法律形式與收益分配方式。', termId: 'port-etf-ter' },
+    { ticker: 'VTI', name: 'Vanguard 美國全市場 ETF', market: 'US', cat: '大盤寬基', index: 'CRSP US Total Market（大中小型約 3,700 檔）', er: '0.03%', tax: '一般美國來源股息未享協定的非居民通常預扣 30%，另查美國遺產稅', dist: '季配息', fit: '比 VOO 多涵蓋美國中小型股，走勢高度相近但分散更廣', tip: '比較時請另查公開說明書的法律形式與收益分配方式。', termId: 'port-etf-ter' },
+    { ticker: 'VXUS', name: 'Vanguard 美國以外全球股票 ETF', market: 'US', cat: '大盤寬基', index: 'FTSE Global All Cap ex US（歐洲＋日本＋台灣等）', er: '0.07%', tax: '一般美國來源股息未享協定的非居民通常預扣 30%，另查美國遺產稅', dist: '季配息', fit: '搭配 VTI/VOO 自訂美股 vs 非美股比例（例如 70/30）', tip: '比較時請另查公開說明書的法律形式與收益分配方式。', termId: 'port-etf-db' },
+    { ticker: 'QQQ', name: 'Invesco 那斯達克 100 ETF', market: 'US', cat: '科技／半導體', index: 'Nasdaq-100（剔除金融股的 100 大創新科技龍頭）', er: '0.20%', tax: '一般美國來源股息未享協定的非居民通常預扣 30%，另查美國遺產稅', dist: '季配息', fit: '高成長科技股代表，長期報酬高但熊市回撤常達 30%～50%', tip: '比較時請另查公開說明書的法律形式與收益分配方式。', termId: 'port-etf-ter' },
+    { ticker: 'QQQM', name: 'Invesco 那斯達克 100 迷你 ETF', market: 'US', cat: '科技／半導體', index: 'Nasdaq-100（與 QQQ 完全相同成分）', er: '0.15%', tax: '一般美國來源股息未享協定的非居民通常預扣 30%，另查美國遺產稅', dist: '季配息', fit: '長期定投那斯達克 100 的低費用首選', tip: '比較時請另查公開說明書的法律形式與收益分配方式。', termId: 'port-etf-ter' },
+    { ticker: 'SOXX', name: 'iShares 半導體 ETF', market: 'US', cat: '科技／半導體', index: 'ICE 半導體指數（NVDA、AVGO、AMD、TSM 等）', er: '0.35%', tax: '一般美國來源股息未享協定的非居民通常預扣 30%，另查美國遺產稅', dist: '季配息', fit: 'AI 與晶片循環高彈性衛星部位（建議控管權重）', tip: '比較時請另查公開說明書的法律形式與收益分配方式。', termId: 'port-stock-db' },
+    { ticker: 'SCHD', name: 'Schwab 美國股息股票 ETF', market: 'US', cat: '高股息／價值', index: '道瓊美國股利 100 指數（重視 ROE 與連續配息）', er: '0.06%', tax: '一般美國來源股息未享協定的非居民通常預扣 30%，另查美國遺產稅', dist: '季配息', fit: '偏好價值股、低波動與穩健股利成長的美股投資人', tip: '比較時請另查公開說明書的法律形式與收益分配方式。', termId: 'w-us-wht' },
+    { ticker: 'BRK.B', name: '波克夏海瑟威 B 股（類主動 ETF）', market: 'US', cat: '高股息／價值', index: '巴菲特控股集團（保險＋鐵路＋能源＋蘋果等股權）', er: '0.00%', tax: '一般美國來源股息未享協定的非居民通常預扣 30%，另查美國遺產稅', dist: '不配息', fit: '重視安全邊際、想 0 內扣費且避開美股 30% 股息稅者', tip: '比較時請另查公開說明書的法律形式與收益分配方式。', termId: 'port-masters' },
+    { ticker: 'BND', name: 'Vanguard 美國總體債券 ETF', market: 'US', cat: '債券', index: 'Bloomberg 美國綜合債券（公債＋MBS＋投等公司債）', er: '0.03%', tax: '利息相關分配依基金公告及身分判斷預扣，另查遺產稅', dist: '月配息', fit: '60/40 股債配置的經典防禦基石（平均存續期約 6 年）', tip: '比較時請另查公開說明書的法律形式與收益分配方式。', termId: 'port-bond-vs-etf' },
+    { ticker: 'BNDW', name: 'Vanguard 全世界債券 ETF', market: 'US', cat: '債券', index: '美國總債 BND ＋ 國際避險債 BNDX', er: '0.05%', tax: '利息相關分配依基金公告及身分判斷預扣，另查遺產稅', dist: '月配息', fit: 'VT 全球股的最佳防禦搭檔，一檔分散全球投資等級債', tip: '比較時請另查公開說明書的法律形式與收益分配方式。', termId: 'port-bond-types' },
+    { ticker: 'SGOV', name: 'iShares 0-3 個月美國短債 ETF', market: 'US', cat: '債券', index: '超短期美國國庫券（T-Bills）', er: '0.09%', tax: '利息相關分配依基金公告及身分判斷預扣，另查遺產稅', dist: '月配息', fit: '美元閒置資金停泊神器（近似類定存，利率風險極低）', tip: '比較時請另查公開說明書的法律形式與收益分配方式。', termId: 'port-mmf' },
+    { ticker: 'IEF', name: 'iShares 7-10 年期美國公債 ETF', market: 'US', cat: '債券', index: 'ICE 7-10 年期美國公債', er: '0.15%', tax: '利息相關分配依基金公告及身分判斷預扣，另查遺產稅', dist: '月配息', fit: '平衡波動與降息資本利得的中期公債配置主力', tip: '比較時請另查公開說明書的法律形式與收益分配方式。', termId: 'port-bond-vs-etf' },
+    { ticker: 'TLT', name: 'iShares 20 年以上美國公債 ETF', market: 'US', cat: '債券', index: 'ICE 20+ 年期長天期美國公債（存續期約 16～17 年）', er: '0.15%', tax: '利息相關分配依基金公告及身分判斷預扣，另查遺產稅', dist: '月配息', fit: '博弈降息循環或極端股災避險的高波動長債工具', tip: '比較時請另查公開說明書的法律形式與收益分配方式。', termId: 'port-bond-vs-etf' },
+    { ticker: 'VNQ', name: 'Vanguard 美國房地產 REITs ETF', market: 'US', cat: 'REITs & 原物料', index: 'MSCI 美國 REITs（資料中心、倉儲、商場、通訊塔）', er: '0.13%', tax: '依法律形式、分配性質及身分核對預扣與遺產稅', dist: '季配息', fit: '小額分散投資全美商用不動產，抗通膨收租概念', tip: '比較時請另查公開說明書的法律形式與收益分配方式。', termId: 'port-reits' },
+    { ticker: 'GLDM', name: 'SPDR 迷你黃金現貨 ETF', market: 'US', cat: 'REITs & 原物料', index: '實體黃金現貨價格（每單位代表較小克數）', er: '0.10%', tax: '依法律形式、分配性質及身分核對預扣與遺產稅', dist: '不配息', fit: '地緣風險／低實質利率避險衛星（建議 0%～10%）', tip: '比較時請另查公開說明書的法律形式與收益分配方式。', termId: 'port-gold-comm' },
 
     // ---------- 🇹🇼 台灣掛牌 ETF (12 檔) ----------
-    { ticker: '0050', name: '元大台灣 50', market: 'TW', cat: '大盤寬基', index: '臺灣 50 指數（台股市值前 50 大企業）', er: '約 0.43%', tax: '台股免證所稅；股利享 8.5% 抵減稅額（上限 8 萬）；單筆配息 ≥2 萬課 2.11% 二代健保', dist: '半年配', fit: '台股最具代表性市值型 ETF，流動性最強', tip: '台積電權重超過 50%，單一公司集中度高，建議搭配全球 ETF。', termId: 'port-etf-db' },
-    { ticker: '006208', name: '富邦台 50', market: 'TW', cat: '大盤寬基', index: '臺灣 50 指數（與 0050 完全相同成分）', er: '約 0.24%', tax: '同台股 ETF（8.5% 抵減稅額＋二代健保規則）', dist: '半年配', fit: '長期定期定額台股 50 大的低費用首選', tip: '追蹤指數與 0050 相同，但總內扣費率長期較低。', termId: 'port-etf-db' },
-    { ticker: '00646', name: '元大 S&P500', market: 'TW', cat: '大盤寬基', index: 'S&P 500（新台幣計價追蹤美股）', er: '約 0.45%', tax: '屬海外所得（計入基本所得額，基本門檻高）；不配息無股息稅煩惱', dist: '不配息', fit: '不想開海外券商或複委託、直接用台股帳戶買美股大盤', tip: '內扣費比直接買美股 VOO（0.03%）高，長期大資金建議比較複委託／海外券商。', termId: 'port-etf-db' },
-    { ticker: '00757', name: '統一 FANG+', market: 'TW', cat: '科技／半導體', index: 'NYSE FANG+（等權重聚焦 10 檔美股科技巨頭）', er: '約 1.0%+（含經理保管）', tax: '不配息，屬海外資本利得特性', dist: '不配息', fit: '極度看重美股前 10 大 AI／科技巨頭的進取型衛星', tip: '僅 10 檔成分股、波動極大且內扣較高，切忌當成唯一核心。', termId: 'port-stock-db' },
-    { ticker: '0052', name: '富邦科技', market: 'TW', cat: '科技／半導體', index: '臺灣資訊科技指數（台積電權重常達 60%+）', er: '約 0.25%', tax: '台股股利課稅規則', dist: '年配息', fit: '想重押台灣科技與半導體供應鏈、又不想單壓一檔個股者', tip: '俗稱「小台積電」，波動大於 0050。', termId: 'port-stock-db' },
-    { ticker: '00631L', name: '元大台灣 50 正 2', market: 'TW', cat: '科技／半導體', index: '臺灣 50 單日正向 2 倍（期貨槓桿）', er: '約 1.15%', tax: '不配息（節省股利稅與二代健保）', dist: '不配息', fit: '熟悉槓桿風險、能承受 -50% 以上回撤的進階策略配置', tip: '具盤整波動耗損（Volatility Drag），新手切勿盲目歐印！', termId: 'port-lev-inv-etf' },
-    { ticker: '0056', name: '元大高股息', market: 'TW', cat: '高股息／價值', index: '臺灣高股息指數（預測未來一年殖利率前 50 檔）', er: '約 0.7%～0.8%', tax: '台股股利課稅（含平準金部分免稅）', dist: '季配息', fit: '台灣歷史最久的高股息 ETF，退休現金流熱門標的', tip: '領息後需「填息」才算真賺錢；長期總報酬通常落後市值型 0050。', termId: 'w-tw-divtax' },
-    { ticker: '00878', name: '國泰永續高股息', market: 'TW', cat: '高股息／價值', index: 'MSCI 臺灣 ESG 永續高股息精選 30（看過去殖利率）', er: '約 0.45%', tax: '台股股利課稅（含收益平準金機制）', dist: '季配息', fit: '偏好金融＋電腦周邊、波動較溫和的季配息族群', tip: '內扣與換股週轉率相對同業低，但同樣須留意高息不等於高總報酬。', termId: 'w-tw-divtax' },
-    { ticker: '00713', name: '元大台灣高息低波', market: 'TW', cat: '高股息／價值', index: '臺灣高息低波指數（加入低波動與獲利穩定因子）', er: '約 0.5%～0.6%', tax: '台股股利課稅', dist: '季配息', fit: '重視防禦與夏普值、希望空頭年抗跌的穩健存股族', tip: '屬於 Smart Beta（低波＋價值）因子策略，換股時會自動高出低進。', termId: 'port-etf-db' },
-    { ticker: '00679B', name: '元大美債 20 年', market: 'TW', cat: '債券', index: 'ICE 20+ 年期美國公債（台幣計價）', er: '約 0.2%～0.25%', tax: '債息屬海外所得，免二代健保且享海外所得高免稅門檻！', dist: '季配息', fit: '直接用台股帳戶配置長天期美債，免開海外券商', tip: '台股債券 ETF 須特別注意「溢價率」（溢價超過 1% 切忌追高）與美元匯率波動。', termId: 'port-bond-vs-etf' },
-    { ticker: '00687B', name: '國泰 20 年美債', market: 'TW', cat: '債券', index: '彭博 20 年期以上美國公債（台幣計價）', er: '約 0.2%～0.25%', tax: '海外所得免二代健保', dist: '季配息', fit: '與 00679B 高度相近的長天期美債替代選擇', tip: '買進前比較兩者折溢價與流動性即可，本質風險完全相同。', termId: 'port-bond-vs-etf' },
-    { ticker: '00712', name: '復華富時不動產', market: 'TW', cat: 'REITs & 原物料', index: 'FTSE NAREIT 抵押權型 REITs（mREITs）', er: '約 0.9%', tax: '海外所得特性', dist: '季配息', fit: '高配息高風險題材（非一般收租房產！）', tip: '高度警告：mREITs 是借短貸長買房貸債權，升息期淨值腰斬風險極高，別誤當定存！', termId: 'port-reits' },
+    { ticker: '0050', name: '元大台灣 50', market: 'TW', cat: '大盤寬基', index: '臺灣 50 指數（台股市值前 50 大企業）', er: '約 0.43%', tax: '合格國內股利合併抵減 8.5%（每戶上限 8 萬）或按 28% 分開計稅，另查補充保費', dist: '半年配', fit: '台股最具代表性市值型 ETF，流動性最強', tip: '台積電權重超過 50%，單一公司集中度高，建議搭配全球 ETF。', termId: 'port-etf-db' },
+    { ticker: '006208', name: '富邦台 50', market: 'TW', cat: '大盤寬基', index: '臺灣 50 指數（與 0050 完全相同成分）', er: '約 0.24%', tax: '合格國內股利合併抵減 8.5%（每戶上限 8 萬）或按 28% 分開計稅，另查補充保費', dist: '半年配', fit: '長期定期定額台股 50 大的低費用首選', tip: '追蹤指數與 0050 相同，但總內扣費率長期較低。', termId: 'port-etf-db' },
+    { ticker: '00646', name: '元大 S&P500', market: 'TW', cat: '大盤寬基', index: 'S&P 500（新台幣計價追蹤美股）', er: '約 0.45%', tax: '按分配通知拆分境內股利、海外所得及其他項目，分別判斷稅費', dist: '不配息', fit: '不想開海外券商或複委託、直接用台股帳戶買美股大盤', tip: '內扣費比直接買美股 VOO（0.03%）高，長期大資金建議比較複委託／海外券商。', termId: 'port-etf-db' },
+    { ticker: '00757', name: '統一 FANG+', market: 'TW', cat: '科技／半導體', index: 'NYSE FANG+（等權重聚焦 10 檔美股科技巨頭）', er: '約 1.0%+（含經理保管）', tax: '按分配通知拆分境內股利、海外所得及其他項目，分別判斷稅費', dist: '不配息', fit: '極度看重美股前 10 大 AI／科技巨頭的進取型衛星', tip: '僅 10 檔成分股、波動極大且內扣較高，切忌當成唯一核心。', termId: 'port-stock-db' },
+    { ticker: '0052', name: '富邦科技', market: 'TW', cat: '科技／半導體', index: '臺灣資訊科技指數（台積電權重常達 60%+）', er: '約 0.25%', tax: '合格國內股利合併抵減 8.5%（每戶上限 8 萬）或按 28% 分開計稅，另查補充保費', dist: '年配息', fit: '想重押台灣科技與半導體供應鏈、又不想單壓一檔個股者', tip: '俗稱「小台積電」，波動大於 0050。', termId: 'port-stock-db' },
+    { ticker: '00631L', name: '元大台灣 50 正 2', market: 'TW', cat: '科技／半導體', index: '臺灣 50 單日正向 2 倍（期貨槓桿）', er: '約 1.15%', tax: '按分配通知拆分境內股利、海外所得及其他項目，分別判斷稅費', dist: '不配息', fit: '熟悉槓桿風險、能承受 -50% 以上回撤的進階策略配置', tip: '具盤整波動耗損（Volatility Drag），新手切勿盲目歐印！', termId: 'port-lev-inv-etf' },
+    { ticker: '0056', name: '元大高股息', market: 'TW', cat: '高股息／價值', index: '臺灣高股息指數（預測未來一年殖利率前 50 檔）', er: '約 0.7%～0.8%', tax: '合格國內股利合併抵減 8.5%（每戶上限 8 萬）或按 28% 分開計稅，另查補充保費', dist: '季配息', fit: '台灣歷史最久的高股息 ETF，退休現金流熱門標的', tip: '比較含息報酬、配息組成及產業集中度。', termId: 'w-tw-divtax' },
+    { ticker: '00878', name: '國泰永續高股息', market: 'TW', cat: '高股息／價值', index: 'MSCI 臺灣 ESG 永續高股息精選 30（看過去殖利率）', er: '約 0.45%', tax: '合格國內股利合併抵減 8.5%（每戶上限 8 萬）或按 28% 分開計稅，另查補充保費', dist: '季配息', fit: '偏好金融＋電腦周邊、波動較溫和的季配息族群', tip: '內扣與換股週轉率相對同業低，但同樣須留意高息不等於高總報酬。', termId: 'w-tw-divtax' },
+    { ticker: '00713', name: '元大台灣高息低波', market: 'TW', cat: '高股息／價值', index: '臺灣高息低波指數（加入低波動與獲利穩定因子）', er: '約 0.5%～0.6%', tax: '合格國內股利合併抵減 8.5%（每戶上限 8 萬）或按 28% 分開計稅，另查補充保費', dist: '季配息', fit: '重視防禦與夏普值、希望空頭年抗跌的穩健存股族', tip: '屬於 Smart Beta（低波＋價值）因子策略，換股時會自動高出低進。', termId: 'port-etf-db' },
+    { ticker: '00679B', name: '元大美債 20 年', market: 'TW', cat: '債券', index: 'ICE 20+ 年期美國公債（台幣計價）', er: '約 0.2%～0.25%', tax: '按分配通知拆分境內股利、海外所得及其他項目，分別判斷稅費', dist: '季配息', fit: '直接用台股帳戶配置長天期美債，免開海外券商', tip: '台股債券 ETF 須特別注意「溢價率」（溢價超過 1% 切忌追高）與美元匯率波動。', termId: 'port-bond-vs-etf' },
+    { ticker: '00687B', name: '國泰 20 年美債', market: 'TW', cat: '債券', index: '彭博 20 年期以上美國公債（台幣計價）', er: '約 0.2%～0.25%', tax: '按分配通知拆分境內股利、海外所得及其他項目，分別判斷稅費', dist: '季配息', fit: '與 00679B 高度相近的長天期美債替代選擇', tip: '買進前比較兩者折溢價與流動性即可，本質風險完全相同。', termId: 'port-bond-vs-etf' },
+    { ticker: '00712', name: '復華富時不動產', market: 'TW', cat: 'REITs & 原物料', index: 'FTSE NAREIT 抵押權型 REITs（mREITs）', er: '約 0.9%', tax: '按分配通知拆分境內股利、海外所得及其他項目，分別判斷稅費', dist: '季配息', fit: '高配息高風險題材（非一般收租房產！）', tip: '高度警告：mREITs 是借短貸長買房貸債權，升息期淨值腰斬風險極高，別誤當定存！', termId: 'port-reits' },
 
     // ---------- 🇪🇺 愛爾蘭註冊歐洲 UCITS ETF（英股倫敦證交所，8 檔） ----------
-    { ticker: 'VWRA', name: 'Vanguard 全世界股票 UCITS（累積型）', market: 'EU', cat: '大盤寬基', index: 'FTSE All-World（同 VT，美元計價、倫敦掛牌）', er: '0.22%', tax: '美股股息預扣降至 15%（省一半）＋無美國遺產稅！', dist: '累積型(Acc)', fit: '台灣長期投資人「一檔買全球」的終極稅務優化王牌', tip: '自動將股息再投入免手動操作；可透過 IB 盈透或台灣支援英股的複委託買進。', termId: 'port-etf-db' },
-    { ticker: 'IWDA', name: 'iShares 全球已開發市場 UCITS（累積）', market: 'EU', cat: '大盤寬基', index: 'MSCI World（23 個已開發國家，不含新興市場）', er: '0.20%', tax: '美股息 15%＋無美國遺產稅', dist: '累積型(Acc)', fit: '想買全球已開發市場、自行決定是否加配新興市場（EIMI）者', tip: '規模龐大、流動性極佳的歐洲核心大盤 ETF。', termId: 'port-etf-db' },
-    { ticker: 'CSPX', name: 'iShares 標普 500 UCITS（累積型）', market: 'EU', cat: '大盤寬基', index: 'S&P 500（歐洲愛爾蘭版 VOO）', er: '0.07%', tax: '美股息 15%＋無美國遺產稅', dist: '累積型(Acc)', fit: '重壓美股 S&P 500 且想省一半股息稅＋免美國遺產稅者', tip: '單股價格較高；若想低單價買入，同指數可選 VUAA（0.07%）。', termId: 'port-etf-db' },
-    { ticker: 'VUAA', name: 'Vanguard 標普 500 UCITS（累積型）', market: 'EU', cat: '大盤寬基', index: 'S&P 500（美元計價、單股金額親民）', er: '0.07%', tax: '美股息 15%＋無美國遺產稅', dist: '累積型(Acc)', fit: '小額定投愛爾蘭版標普 500 的高人氣首選', tip: '內扣僅 0.07%，長期稅後報酬勝過台灣人直接買美股 VOO。', termId: 'port-etf-db' },
-    { ticker: 'CNDX', name: 'iShares 那斯達克 100 UCITS（累積型）', market: 'EU', cat: '科技／半導體', index: 'Nasdaq-100（愛爾蘭版 QQQ）', er: '0.33%', tax: '美股息 15%＋無美國遺產稅', dist: '累積型(Acc)', fit: '用英股帳戶配置那斯達克 100 並規避美國遺產稅', tip: '因科技股殖利率本來就低，0.33% 費率與 QQQM（0.15%）需權衡遺產稅需求。', termId: 'port-etf-db' },
-    { ticker: 'AGGU', name: 'iShares 全球總體債券 UCITS（美元避險）', market: 'EU', cat: '債券', index: 'Bloomberg Global Aggregate（全球投資等級債）', er: '0.10%', tax: '愛爾蘭註冊免美國遺產稅，債息自動滾存', dist: '累積型(Acc)', fit: '搭配 VWRA 組成「100% 稅務優化全球股債雙 ETF 組合」', tip: '兩檔 VWRA + AGGU 即可搞定一生資產配置！', termId: 'port-classic-models' },
-    { ticker: 'IB01', name: 'iShares 0-1 年期美國短債 UCITS（累積）', market: 'EU', cat: '債券', index: 'ICE 0-1 年期美國公債（愛爾蘭版 SGOV）', er: '0.07%', tax: '愛爾蘭累積型，免美國遺產稅與配息手續費', dist: '累積型(Acc)', fit: 'IB 帳戶內美元短期資金停泊與緊急備用金配置', tip: '股價每天像階梯般微幅墊高，賣出時一次實現利息。', termId: 'port-mmf' },
-    { ticker: 'IGLN', name: 'iShares 實體黃金 ETC（倫敦美元）', market: 'EU', cat: 'REITs & 原物料', index: 'LBMA 實體黃金金條現貨', er: '0.12%', tax: '無配息、免美國遺產稅', dist: '不配息', fit: '歐洲英股帳戶內的低費率黃金避險衛星', tip: '與美股 GLDM（0.10%）幾乎同級費率，免去美國遺產稅顧慮。', termId: 'port-gold-comm' }
+    { ticker: 'VWRA', name: 'Vanguard 全世界股票 UCITS（累積型）', market: 'EU', cat: '大盤寬基', index: 'FTSE All-World（美元計價、倫敦掛牌）', er: '0.22%', tax: '符合協定的愛爾蘭基金收到一般美股股息可能預扣 15%，其他來源另計', dist: '累積型(Acc)', fit: '台灣長期投資人「一檔買全球」的終極稅務優化王牌', tip: '比較時請另查公開說明書的法律形式與收益分配方式。', termId: 'port-etf-db' },
+    { ticker: 'IWDA', name: 'iShares 全球已開發市場 UCITS（累積）', market: 'EU', cat: '大盤寬基', index: 'MSCI World（23 個已開發國家，不含新興市場）', er: '0.20%', tax: '符合協定的愛爾蘭基金收到一般美股股息可能預扣 15%，其他來源另計', dist: '累積型(Acc)', fit: '想買全球已開發市場、自行決定是否加配新興市場（EIMI）者', tip: '比較時請另查公開說明書的法律形式與收益分配方式。', termId: 'port-etf-db' },
+    { ticker: 'CSPX', name: 'iShares 標普 500 UCITS（累積型）', market: 'EU', cat: '大盤寬基', index: 'S&P 500（歐洲愛爾蘭版 VOO）', er: '0.07%', tax: '符合協定的愛爾蘭基金收到一般美股股息可能預扣 15%，其他來源另計', dist: '累積型(Acc)', fit: '重壓美股 S&P 500 且想省一半股息稅＋免美國遺產稅者', tip: '比較時請另查公開說明書的法律形式與收益分配方式。', termId: 'port-etf-db' },
+    { ticker: 'VUAA', name: 'Vanguard 標普 500 UCITS（累積型）', market: 'EU', cat: '大盤寬基', index: 'S&P 500（美元計價、單股金額親民）', er: '0.07%', tax: '符合協定的愛爾蘭基金收到一般美股股息可能預扣 15%，其他來源另計', dist: '累積型(Acc)', fit: '小額定投愛爾蘭版標普 500 的高人氣首選', tip: '比較時請另查公開說明書的法律形式與收益分配方式。', termId: 'port-etf-db' },
+    { ticker: 'CNDX', name: 'iShares 那斯達克 100 UCITS（累積型）', market: 'EU', cat: '科技／半導體', index: 'Nasdaq-100（愛爾蘭版 QQQ）', er: '0.33%', tax: '符合協定的愛爾蘭基金收到一般美股股息可能預扣 15%，其他來源另計', dist: '累積型(Acc)', fit: '用英股帳戶配置那斯達克 100 並規避美國遺產稅', tip: '比較時請另查公開說明書的法律形式與收益分配方式。', termId: 'port-etf-db' },
+    { ticker: 'AGGU', name: 'iShares 全球總體債券 UCITS（美元避險）', market: 'EU', cat: '債券', index: 'Bloomberg Global Aggregate（全球投資等級債）', er: '0.10%', tax: '核對發行地、資產架構與個人居住地稅制', dist: '累積型(Acc)', fit: '搭配 VWRA 組成「100% 稅務優化全球股債雙 ETF 組合」', tip: '比較時請另查公開說明書的法律形式與收益分配方式。', termId: 'port-classic-models' },
+    { ticker: 'IB01', name: 'iShares 0-1 年期美國短債 UCITS（累積）', market: 'EU', cat: '債券', index: 'ICE 0-1 年期美國公債（愛爾蘭版 SGOV）', er: '0.07%', tax: '核對發行地、資產架構與個人居住地稅制', dist: '累積型(Acc)', fit: 'IB 帳戶內美元短期資金停泊與緊急備用金配置', tip: '比較時請另查公開說明書的法律形式與收益分配方式。', termId: 'port-mmf' },
+    { ticker: 'IGLN', name: 'iShares 實體黃金 ETC（倫敦美元）', market: 'EU', cat: 'REITs & 原物料', index: 'LBMA 實體黃金金條現貨', er: '0.12%', tax: '核對發行地、資產架構與個人居住地稅制', dist: '不配息', fit: '歐洲英股帳戶內的低費率黃金避險衛星', tip: '比較時請另查公開說明書的法律形式與收益分配方式。', termId: 'port-gold-comm' }
   ],
 
   stocks: [
