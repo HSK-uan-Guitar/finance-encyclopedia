@@ -3,16 +3,16 @@ const assert = require('node:assert/strict');
 const { readFileSync } = require('node:fs');
 const { runInNewContext } = require('node:vm');
 const html = readFileSync('index.html', 'utf8');
-const study = readFileSync('study-v4.js', 'utf8');
+const study = readFileSync('study-v4.js', 'utf8') + '\n' + readFileSync('courses-v5.js', 'utf8');
 const app = html.split('<script>')[1].split('</script>')[0];
 const scope = {};
 runInNewContext(study + app.split('const STORAGE_KEY')[0] + `
-  Object.assign(this, {CHAPTERS, ALL_TERMS, TERM_MAP, QUIZ_BANK, FORMULA_GUIDE, READINGS,
+  Object.assign(this, {COURSES, CHAPTERS, ALL_TERMS, TERM_MAP, QUIZ_BANK, FORMULA_GUIDE, READINGS,
     STUDY_TERMS, STUDY_SOURCES, STUDY_QUESTIONS, JOURNAL_DRILLS, CALC_DRILLS, CASE_STUDIES});
 `, scope);
-const { CHAPTERS, ALL_TERMS, TERM_MAP, QUIZ_BANK, FORMULA_GUIDE, READINGS,
+const { COURSES, CHAPTERS, ALL_TERMS, TERM_MAP, QUIZ_BANK, FORMULA_GUIDE, READINGS,
   STUDY_TERMS, STUDY_SOURCES, STUDY_QUESTIONS, JOURNAL_DRILLS, CALC_DRILLS, CASE_STUDIES } = scope;
-for (const group of [CHAPTERS, ALL_TERMS, QUIZ_BANK, READINGS]) {
+for (const group of [CHAPTERS, ALL_TERMS, QUIZ_BANK, READINGS, COURSES, CALC_DRILLS]) {
   assert.equal(group.length, new Set(group.map(x => x.id)).size, 'Duplicate ID');
 }
 for (const t of ALL_TERMS) {
@@ -45,7 +45,7 @@ assert(readFileSync('sw.js', 'utf8').includes("'./study-v4.js'"));
 console.log({ terms: counts[0], formulas: counts[1], articles: counts[2], exercises });
 
 const sw = readFileSync('sw.js', 'utf8');
-for (const file of ['study-v4.js', 'tax.js', 'rich-index.js']) {
+for (const file of ['study-v4.js', 'courses-v5.js', 'tax.js', 'rich-index.js']) {
   assert(html.includes('./' + file) && sw.includes('./' + file), file);
 }
 const index = runInNewContext(readFileSync('rich-index.js', 'utf8') + '\nRICH_INDEX');
@@ -104,3 +104,38 @@ for (const a of READINGS) {
 }
 assert(!STUDY_TERMS.some(t => /^E\d/.test(t.source) && !['E1','E2','E3'].includes(t.source)));
 console.log('Lecture sources, dedicated questions and tables passed.');
+
+// Each row independently recomputes the exercise answers in lesson order.
+const courseAnswers = {
+  acct: [80+32-27, 36*8/12, 80*(35-36+3+2), 65-48+21, 950*1.08-50, 90+18+7-12, 78-300*.04, 480+.25*(120-40), 85+12-9],
+  fin: [1000*.36-800*.4-15, (3650*8-2190*5)/365, 150*.8-900*.09, (720+200+60-80)/150, 200*1.02/.06, 300000/(150-90), (200*9+160*3)/12, 200-(880-760)],
+  macro: [(84+68/2)/2, 100*(1.071/1.05-1), 110-75, 312000/10400, 500+120-20+90+80-110, 36/(2000-1880)*100, 80/.4],
+  tx: [(21200-20960)*150, 22000+245-160, (18000-17650-110-90)*50, 80*1.25-97, 20000+(30+100)/10, 19800-19250, 30*.4, 220-200-12+5, (2-.25*5)/.75, .4*120-.6*60-9],
+  port: [(200/160-1)*100, .84/.14, 800000*.0075/3, 60*.15+4, 100*6/(24+6), 100*(1.12*.95-1), 6*.004*100, 140*.55-72, .6*20+.4*10],
+  wealth: [(54-14)/5, Math.min(80000,1200000*.085), (900-750)*.2-22, 100*(15/50-6/40), (Math.sqrt(1.1025)-1)*100, 12000*.01+240, 1200-1100*.8+45, 250+360-110-200, (5-1.8)*30+6, (384-244)*.1-6, 60/1200>.04*1.2?60*.9:60]
+};
+for (const [track,answers] of Object.entries(courseAnswers)) {
+  const list = COURSES.filter(c => c.track === track);
+  assert.equal(list.length, answers.length);
+  list.forEach((c,i) => {
+    assert.equal(c.id, 'c-'+track+'-'+(i+1));
+    assert(c.goal && c.question && c.answer && c.title, c.id);
+    assert(c.terms.every(t => TERM_MAP[t]), c.id);
+    assert(c.readings.length && c.readings.every(r => READINGS.some(a => a.id === r)), c.id);
+    assert(c.body.filter(line => line.startsWith('#')).length >= 4, c.id);
+    let width = 0;
+    for (const line of c.body) {
+      const cells = line.startsWith('|') ? line.split('|').length-1 : 0;
+      if (width && cells) assert.equal(width, cells, c.id);
+      width = cells;
+    }
+    const d = c.calc;
+    assert(CALC_DRILLS.includes(d) && d.domain === track && c.terms.includes(d.termId), c.id);
+    assert(d.steps && d.prompt && d.unit && Math.abs(d.answer-answers[i])<1e-6, c.id);
+  });
+}
+assert.equal(COURSES.length,54);
+assert.equal(new Set(COURSES.map(c => c.calc.prompt)).size,COURSES.length);
+assert.equal(CALC_DRILLS.length,72);
+assert(manifest.description.includes(COURSES.length+' 堂'));
+console.log('Course IDs, readings, tables and all 54 calculation answers passed.');

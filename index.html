@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>財經百科</title>
-  <meta name="description" content="整合盤面期權籌碼、總體經濟、財報與初級會計、資產配置 ETF、個人理財與 73 檔標的資料庫的 387 詞互動學習 PWA App，含 55 篇專題、351 組公式算例、30 堂課程、10 大計算機、528 題題庫與 GitHub Gist 三端同步。" />
+  <meta name="description" content="整合盤面期權籌碼、總體經濟、財報與初級會計、資產配置 ETF、個人理財與 73 檔標的資料庫的 387 詞互動學習 PWA App，含 55 篇專題、351 組公式算例、54 堂課程、10 大計算機、582 題題庫與 GitHub Gist 三端同步。" />
   <meta name="theme-color" content="#120f1c" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -243,7 +243,7 @@
                   class="px-2.5 sm:px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition cursor-pointer whitespace-nowrap">
             專題閱讀
           </button>
-          <button id="nav-courses" onclick="switchView('courses')"
+          <button id="nav-courses" onclick="showCourseOverview()"
                   class="px-2.5 sm:px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition cursor-pointer whitespace-nowrap">
             系統課程
           </button>
@@ -450,27 +450,30 @@
       <div class="ed-surface rounded-2xl p-5 sm:p-7 space-y-4">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
-            <h2 class="text-xl sm:text-2xl font-bold ed-ink">六大領域系統實戰課程（30 堂連貫單元）</h2>
-            <p class="text-sm ed-soft mt-1">不只是零散名詞解釋！每條軌道用連貫案例從 0 帶你一步步打通底層邏輯，每堂課底部都直接配一道「隨堂動手做實作題」。</p>
+            <h2 class="text-xl sm:text-2xl font-bold ed-ink">系統課程 · 六大領域 54 堂</h2>
+            <p class="text-sm ed-soft mt-1">選擇領域與課次，從推導和算例進入課內研讀。每堂附觀念自測與計算練習，完成進度可自行標記。</p>
           </div>
           <div class="px-3.5 py-2 rounded-xl ed-subtle text-xs shrink-0 flex items-center gap-2.5">
             <span class="ed-muted">課程完成度</span>
-            <strong id="course-progress-text" class="tabular-nums ed-ink">0 / 30 堂</strong>
+            <strong id="course-progress-text" class="tabular-nums ed-ink">0 / 54 堂</strong>
           </div>
         </div>
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2 pt-1">
-          <button onclick="selectCourseTrack('acct')" id="ctrack-acct" class="px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold ed-btn-ghost cursor-pointer text-left sm:text-center">軌道一：初級會計學（6 堂）</button>
-          <button onclick="selectCourseTrack('fin')" id="ctrack-fin" class="px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold ed-btn-ghost cursor-pointer text-left sm:text-center">軌道二：財報分析與估值（4 堂）</button>
-          <button onclick="selectCourseTrack('macro')" id="ctrack-macro" class="px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold ed-btn-ghost cursor-pointer text-left sm:text-center">軌道三：總體經濟傳導（4 堂）</button>
-          <button onclick="selectCourseTrack('tx')" id="ctrack-tx" class="px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold ed-btn-ghost cursor-pointer text-left sm:text-center">軌道四：盤面期權與技術籌碼（4 堂）</button>
-          <button onclick="selectCourseTrack('port')" id="ctrack-port" class="px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold ed-btn-ghost cursor-pointer text-left sm:text-center">軌道五：資產配置、ETF／債券與風控（6 堂）</button>
-          <button onclick="selectCourseTrack('wealth')" id="ctrack-wealth" class="px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold ed-btn-ghost cursor-pointer text-left sm:text-center">軌道六：個人理財、台灣稅務與行為財務（6 堂）</button>
+          <button onclick="selectCourseTrack('acct')" id="ctrack-acct" class="px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold ed-btn-ghost cursor-pointer text-left sm:text-center">初級會計 <span class="ed-muted text-xs tabular-nums">0 / 9</span></button>
+          <button onclick="selectCourseTrack('fin')" id="ctrack-fin" class="px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold ed-btn-ghost cursor-pointer text-left sm:text-center">財報分析與估值 <span class="ed-muted text-xs tabular-nums">0 / 8</span></button>
+          <button onclick="selectCourseTrack('macro')" id="ctrack-macro" class="px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold ed-btn-ghost cursor-pointer text-left sm:text-center">總體經濟 <span class="ed-muted text-xs tabular-nums">0 / 7</span></button>
+          <button onclick="selectCourseTrack('tx')" id="ctrack-tx" class="px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold ed-btn-ghost cursor-pointer text-left sm:text-center">期貨、選擇權與籌碼 <span class="ed-muted text-xs tabular-nums">0 / 10</span></button>
+          <button onclick="selectCourseTrack('port')" id="ctrack-port" class="px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold ed-btn-ghost cursor-pointer text-left sm:text-center">資產配置與風險管理 <span class="ed-muted text-xs tabular-nums">0 / 9</span></button>
+          <button onclick="selectCourseTrack('wealth')" id="ctrack-wealth" class="px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold ed-btn-ghost cursor-pointer text-left sm:text-center">個人理財與台灣稅務 <span class="ed-muted text-xs tabular-nums">0 / 11</span></button>
         </div>
       </div>
 
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
-        <aside id="course-sidebar" class="lg:col-span-4 space-y-2"></aside>
-        <article id="course-stage" class="lg:col-span-8 ed-surface rounded-2xl p-5 sm:p-7 space-y-6"></article>
+        <label class="block lg:hidden space-y-2 text-sm ed-soft">本領域課程
+          <select id="course-picker" onchange="selectCourse(this.value)" class="block w-full min-w-0 rounded-xl border ed-border p-3 ed-surface ed-ink"></select>
+        </label>
+        <aside id="course-sidebar" aria-label="課程目錄" class="hidden lg:block lg:col-span-4 space-y-2"></aside>
+        <article id="course-stage" tabindex="-1" style="overflow-wrap:anywhere" class="min-w-0 lg:col-span-8 ed-surface rounded-2xl p-5 sm:p-7 space-y-6"></article>
       </div>
     </section>
 
@@ -532,7 +535,7 @@
           <div>
             <h2 class="text-xl sm:text-2xl font-bold ed-ink">全方位實戰測驗與動手練習中心</h2>
             <p class="text-sm ed-soft mt-1">
-              共 <span id="quiz-total-active" class="font-semibold tabular-nums ed-ink">484</span> 題選擇題庫 ＋ <strong>8 題借貸分錄實作</strong> ＋ <strong>18 題數字計算填答</strong> ＋ <strong>6 大綜合情境案例（18 小題）</strong>（合計 <span id="quiz-total-all">528</span> 題練習）。
+              共 <span id="quiz-total-active" class="font-semibold tabular-nums ed-ink">484</span> 題選擇題庫 ＋ <strong>8 題借貸分錄實作</strong> ＋ <strong>72 題數字計算填答</strong> ＋ <strong>6 大綜合情境案例（18 小題）</strong>（合計 <span id="quiz-total-all">582</span> 題練習）。
             </p>
           </div>
           <div class="flex items-center gap-2.5 text-xs shrink-0">
@@ -555,7 +558,7 @@
         <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-2 pt-3 border-t ed-border">
           <button onclick="selectQuizSubtab('mcq')" id="qsub-mcq" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold ed-btn-ghost cursor-pointer text-left sm:text-center">1. 精選選擇題庫（484 題）</button>
           <button onclick="selectQuizSubtab('journal')" id="qsub-journal" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold ed-btn-ghost cursor-pointer text-left sm:text-center">2. 初會借貸分錄實作（8 題）</button>
-          <button onclick="selectQuizSubtab('calc')" id="qsub-calc" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold ed-btn-ghost cursor-pointer text-left sm:text-center">3. 實戰數字計算填答（18 題）</button>
+          <button onclick="selectQuizSubtab('calc')" id="qsub-calc" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold ed-btn-ghost cursor-pointer text-left sm:text-center">3. 實戰數字計算填答（72 題）</button>
           <button onclick="selectQuizSubtab('cases')" id="qsub-cases" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold ed-btn-ghost cursor-pointer text-left sm:text-center">4. 微型綜合情境診斷（6 案）</button>
         </div>
 
@@ -873,6 +876,7 @@
   </div>
 
 <script src="./study-v4.js"></script>
+<script src="./courses-v5.js"></script>
 <script src="./tax.js"></script>
 <script src="./rich-index.js"></script>
 <script>
@@ -5682,366 +5686,8 @@ const CASE_STUDIES = [
   }
 ];
 
-/* ==================== 18 SYSTEMATIC COURSES ACROSS 4 TRACKS ==================== */
-const COURSES = [
-  // Track 1: 初級會計學實戰課 (6 堂 — 貫穿案例「星光科技」)
-  {
-    id: 'c-acct-1', track: 'acct', num: '第 1 課', title: '從零開張：會計恆等式、借貸法則與 T 字帳',
-    goal: '徹底忘掉「借就是借錢」的誤解，用 3 分鐘建立終生不忘的複式簿記底層思維。',
-    story: '主角「星光科技」剛成立：創辦人出資 1,000 萬、再向銀行借 500 萬、花 500 萬買設備。這三筆交易怎麼記？',
-    blocks: [
-      { h: '核心公式：資產 = 負債 + 股東權益', p: '每一家公司所有的錢只有兩個來源：借來的（負債）或股東出的與賺來的（權益）；錢拿去買成什麼形態就是左邊的「資產」。任何交易發生後，等號左右永遠精確相等！' },
-      { h: '借貸法則防呆口訣（別再背錯！）', p: '把「借（Debit）」當成左邊、「貸（Credit）」當成右邊：<br>• 等號左邊的 <strong>資產（與費用）</strong>：增加記<strong>借方</strong>、減少記貸方。<br>• 等號右邊的 <strong>負債、權益（與收入）</strong>：增加記<strong>貸方</strong>、減少記借方。' },
-      { h: '星光科技開張三筆示範分錄', code: '1. 股東出資 1,000 萬 → 借：現金 1,000 萬 ／ 貸：普通股股本 1,000 萬\n2. 向銀行借款 500 萬 → 借：現金 500 萬   ／ 貸：銀行借款 500 萬\n3. 現金買設備 500 萬 → 借：機器設備 500 萬 ／ 貸：現金 500 萬\n→ 檢驗平衡：資產(現金1,000 + 設備500 = 1,500) ＝ 負債(500) + 權益(1,000) ✓' }
-    ],
-    terms: ['fin-bs-eq', 'acct-debitcredit', 'acct-cycle'],
-    drillType: 'journal', drillId: 'jd-1'
-  },
-  {
-    id: 'c-acct-2', track: 'acct', num: '第 2 課', title: '為什麼賺錢卻沒現金？權責發生制與四大期末調整',
-    goal: '搞懂上市櫃公司損益表「權責發生制」的真相，以及季末一定要補做的四種調整分錄。',
-    story: '星光科技 10 月預付一年房租 120 萬、12 月底出貨 300 萬但明年才收錢、還收了客戶明年預付訂金 240 萬——今年到底算賺多少？',
-    blocks: [
-      { h: '權責發生制 vs 現金收付制', p: '小吃攤用現金制（收到錢算賺）；上市櫃公司法定用「權責發生制（IFRS 15）」：<strong>貨交出驗收才算營收（不管收錢沒）；收到訂金但沒交貨只能記「合約負債」</strong>。' },
-      { h: '四大期末調整分錄（絕對不動到現金！）', p: '1. <strong>預付費用轉費用</strong>（如 10/1 預付一年租金 120 萬，年底過 3 個月 → 借租金費用 30 萬、貸預付租金 30 萬）。<br>2. <strong>預收收入轉營收</strong>（每提供一個月服務 → 借合約負債、貸營業收入）。<br>3. <strong>應計費用</strong>（12 月員工已上班明年發薪 → 借薪資費用、貸應付薪資）。<br>4. <strong>應計收入</strong>（服務已做完尚未開發票 → 借應收帳款、貸營業收入）。' },
-      { h: '投資人必懂：調整分錄直接決定 EPS', code: '若年底「漏記應付薪資 80 萬」→ 費用少記 80 萬 → 帳面淨利虛增 80 萬、負債低估 80 萬！\n這也是為何年底結帳與會計師查核如此緊盯截止日（Cut-off）測試。' }
-    ],
-    terms: ['acct-accrual', 'acct-revrec', 'acct-adjust', 'fin-unearned'],
-    drillType: 'journal', drillId: 'jd-5'
-  },
-  {
-    id: 'c-acct-3', track: 'acct', num: '第 3 課', title: '買賣業的核心：存貨計價（FIFO vs 平均）與跌價（LCNRV）',
-    goal: '看懂原物料漲跌週期中，存貨計價法怎麼改變毛利率，以及「存貨跌價損失」怎麼算。',
-    story: '星光科技進貨兩批晶片原料：1 月進價 100 元、2 月漲到 140 元，3 月賣出 1 件售價 200 元；另有一批舊庫存跌破成本。',
-    blocks: [
-      { h: 'FIFO vs 加權平均：通膨期誰毛利看起來比較高？', p: '在物價上漲期，<strong>先進先出法（FIFO）</strong>把最早期便宜的 100 元舊貨先當成本賣掉→毛利 100 元（較高），期末倉庫留的是高價 140 元新貨；<strong>加權平均法</strong>成本算 120 元→毛利 80 元。物價下跌期則完全相反！' },
-      { h: '成本與淨變現價值孰低法（LCNRV）', p: '穩健原則「報憂不報喜」：期末把「原始成本」跟「淨變現價值 NRV = 估計售價 − 估計推銷費用」比大小，取低的！跌破成本馬上認列<strong>存貨跌價損失（進營業成本壓低毛利）</strong>；漲價則不可提前認賺。' },
-      { h: 'IFRS vs US GAAP 存貨關鍵差異', code: '• 後進先出法（LIFO）：IFRS 明文禁止；US GAAP 仍允許。\n• 存貨跌價迴轉（景氣反彈回沖毛利）：IFRS 允許在原限額內回沖；US GAAP 禁止回沖！' }
-    ],
-    terms: ['acct-fifo', 'acct-lcnrv', 'fin-inv', 'fin-invloss'],
-    drillType: 'calc', drillId: 'cd-9'
-  },
-  {
-    id: 'c-acct-4', track: 'acct', num: '第 4 課', title: '資產品質體檢：備抵呆帳帳齡法、固定資產折舊與減損',
-    goal: '掌握應收帳款呆帳提列邏輯、分辨資本化與費用化，並親手計算直線法與加速折舊。',
-    story: '星光科技年底應收帳款 1,000 萬中有逾期款，且花 2,200 萬買的機台該怎麼逐年分攤折舊？',
-    blocks: [
-      { h: '備抵法與帳齡分析：提列 vs 沖銷大不同', p: '依逾期天數（30/60/90/180天）估計期末應有的「備抵損失」餘額，補齊差額認列呆帳費用。等到某天客戶真的倒閉正式「沖銷呆帳（借備抵損失、貸應收帳款）」時，<strong>應收帳款淨額與淨利完全不變</strong>！' },
-      { h: '資本化 vs 費用化，以及土地不折舊', p: '延長資產壽命的重大支出可「資本化」掛資產分年折舊，日常維修必須當期「費用化」。記得：<strong>土地耐用年限無限，原則上不提列折舊</strong>！' },
-      { h: '三種折舊法快速比較', code: '• 直線法：(成本 − 殘值) ÷ 年限 → 每年折舊平滑（台股最普遍）。\n• 雙倍餘額遞減法：期初帳面值 × (2 ÷ 年限) → 前期折舊重、後期輕（先節稅）。\n• 生產數量法：依實際開工產量分攤（適合礦場與高度週期機台）。\n※ 提醒：所有折舊法「總折舊金額完全相同」，只差早認或晚認！' }
-    ],
-    terms: ['acct-allowance', 'acct-ppe', 'acct-capexp', 'acct-impairment'],
-    drillType: 'journal', drillId: 'jd-6'
-  },
-  {
-    id: 'c-acct-5', track: 'acct', num: '第 5 課', title: '金融資產（IFRS 9）、租賃（IFRS 16）、公司債與權益',
-    goal: '打通進階投資人最容易踩雷的四個中階會計規則：看懂金控壽險、航空零售與公司債財報。',
-    story: '星光科技買了債券與策略股票、簽了 10 年廠房長租約，還發行了低利公司債籌資。',
-    blocks: [
-      { h: 'IFRS 9 金融資產三兄弟（看金控必懂！）', p: '• <strong>FVTPL</strong>：漲跌直接進當期 EPS。<br>• <strong>FVOCI</strong>：漲跌藏在 OCI 不影響 EPS，但直接影響每股淨值；且 FVOCI 股票就算賣掉賺大錢也只能直接進保留盈餘、不能美化 EPS！<br>• <strong>AC</strong>：打算持有到期領本息，中間市價暴跌不影響損益也不影響淨值。' },
-      { h: 'IFRS 16 租賃 & 權益法 vs 合併報表', p: '簽訂長租約（如航空租飛機、超商租門市）強制認列「使用權資產＋租賃負債」，會讓負債比與 EBITDA 同時變高。轉投資持股 20%–50% 採「權益法」（只按比例認列淨利在業外，不合併營收）；>50% 具控制力則編「合併報表」（100% 營收資產全加進來）。' },
-      { h: '公司債溢折價與股票分割', code: '• 票面利率 < 市場利率 → 折價發行（每年利息費用 > 實際現金付息）。\n• 票面利率 > 市場利率 → 溢價發行。\n• 股票股利／股票分割：總持股價值不變（同一塊披薩切更多片），填權才真賺錢！' }
-    ],
-    terms: ['acct-ifrs9', 'acct-oci', 'acct-lease', 'acct-equitymethod', 'acct-bonds'],
-    drillType: 'case', drillId: 'case-acct'
-  },
-  {
-    id: 'c-acct-6', track: 'acct', num: '第 6 課', title: '終極串連：從稅後淨利推導營業現金流（間接法）與查核意見',
-    goal: '把損益表、資產負債表與現金流量表三張表徹底串成一體，3 秒抓出公司現金流去哪裡。',
-    story: '年底結帳！星光科技稅後淨利 60 億，怎麼從這張損益表一步步還原成銀行戶頭真正的「營業現金流」？',
-    blocks: [
-      { h: '三大報表的勾稽鎖鏈', p: '損益表結算出「稅後淨利」→ 結帳灌進資產負債表的「保留盈餘」→ 現金流量表則解釋「年初現金」怎麼變成「年底現金」。虛帳戶（收入/費用）年底歸零；實帳戶（資產/負債/權益）帶到明年。' },
-      { h: '間接法算 OCF 超強四句口訣', code: '營業現金流（OCF）＝ 稅後淨利\n  ＋ 非現金費用（折舊、攤銷、資產減損）\n  − 流動資產增加（應收↑＝沒收到錢；存貨↑＝花錢囤貨）\n  ＋ 流動資產減少（收回應收帳款、賣掉舊庫存變現）\n  ＋ 流動負債增加（應付帳款↑＝欠廠商錢還沒付；合約負債↑＝先收訂金！）' },
-      { h: '最後防線：讀懂會計師查核意見', p: '無保留意見（正常過關，不保證賺錢）＜ 保留意見（局部有問題）＜ 否定意見／無法表示意見（重大危機，台股恐打入全額交割或下市）。記得順手翻財報附註查大客戶、逾期帳齡與或有負債官司！' }
-    ],
-    terms: ['acct-cfmethod', 'acct-audit', 'fin-ocf', 'fin-quality'],
-    drillType: 'calc', drillId: 'cd-10'
-  },
-
-  // Track 2: 財報分析與估值實戰課 (4 堂)
-  {
-    id: 'c-fin-1', track: 'fin', num: '第 1 課', title: '拆解損益表：一眼看穿本業真功夫 vs 業外灌水',
-    goal: '不再只看 EPS 單一數字，學會從營收、毛利、營益率到稀釋 EPS 層層解剖企業獲利品質。',
-    story: '兩家同業今年 EPS 都是 10 元，為什麼市場給 A 公司 25 倍本益比、卻只給 B 公司 9 倍？秘密全在損益表的中間幾行！',
-    blocks: [
-      { h: '損益表五層漏斗', p: '1. <strong>營收（Top Line）</strong>：規模與市佔。<br>2. <strong>毛利率</strong>：產品定價權與護城河。<br>3. <strong>營業利益率（EBIT）</strong>：扣掉推銷/管理/研發後的<strong>最純粹本業獲利</strong>。<br>4. <strong>業外收支</strong>：匯兌、利息、賣地（辨別常續 vs 一次性！）。<br>5. <strong>稀釋 EPS</strong>：納入可轉債與員工認股權後的真實每股獲利。' },
-      { h: '三率三升 vs 劣質背離', code: '• 良性強勢：毛利率↑ ＋ 營益率↑ ＋ 淨利率↑（三率三升＋營業槓桿爆發）\n• 值得深挖：毛利率↑ 但淨利率↓（產品變強，只是積極擴編研發或遇短期匯損）\n• 高度警訊：毛利率↓ 但淨利率↑（本業殺價惡化，淨利靠賣祖產或砍研發硬撐！）' },
-      { h: '小心 Non-GAAP 與 EBITDA 的盲點', p: '美股 Non-GAAP 常剔除每年必發的員工股票薪酬（SBC）；重資產產業用 EBITDA 則忽略了機器報廢必須花真錢做資本支出（CapEx）。' }
-    ],
-    terms: ['fin-gp', 'fin-ebit', 'fin-diverge', 'fin-3up', 'fin-eps'],
-    drillType: 'calc', drillId: 'cd-6'
-  },
-  {
-    id: 'c-fin-2', track: 'fin', num: '第 2 課', title: '資產負債表與現金流排雷：5 分鐘避開假帳地雷股',
-    goal: '用三表交叉比對抓出塞貨灌水、存貸雙高、高利息負擔與週轉惡化的地雷公司。',
-    story: '新聞猛吹某公司 EPS 連三年創高，但只要花 2 分鐘核對資產負債表與現金流量表，就能提早 1 年閃過腰斬災難！',
-    blocks: [
-      { h: '四大財報排雷檢查表', p: '1. <strong>淨利含金量（OCF ÷ 稅後淨利）</strong>：長期應 ≥ 80%–100%；連年淨利大賺但 OCF 負數＝紅燈！<br>2. <strong>應收帳款（DSO）與存貨（DIO）</strong>：增速連續遠超營收增速＝塞貨或滯銷警訊。<br>3. <strong>存貸雙高</strong>：帳上宣稱有百億現金卻高利借百億債又配不出息＝高度疑似假現金。<br>4. <strong>短期償債</strong>：速動比率（扣掉存貨）> 100%、利息保障倍數 > 5 倍較安全。' },
-      { h: '分辨「好負債」vs「壞負債」', code: '• 好負債（無息）：合約負債（客戶搶付訂金）、應付帳款（大廠議價力強晚付貨款→CCC 甚至變負數！）\n• 壞負債（有息）：高利率短期借款、即將到期的龐大公司債（算淨負債時要看這塊）。' },
-      { h: '黃金現金流組合', p: '最優質成熟企業長期呈現：<strong>營業現金流（+）、投資現金流（−）、籌資現金流（−）</strong>，代表靠本業賺大錢、持續投資升級、還能還債配息回饋股東！' }
-    ],
-    terms: ['fin-redflags', 'fin-quality', 'fin-ccc', 'fin-currratio', 'fin-icr'],
-    drillType: 'case', drillId: 'case-fin'
-  },
-  {
-    id: 'c-fin-3', track: 'fin', num: '第 3 課', title: '用杜邦分析與 ROIC 挑出真正的護城河複利機器',
-    goal: '學會拆解高 ROE 的三個驅動引擎，並用「ROIC > WACC」衡量企業到底在創造還是毀滅價值。',
-    story: '兩家公司 ROE 都是 20%，為何一家十年漲 10 倍、另一家遇到升息直接破產？答案就在杜邦分析！',
-    blocks: [
-      { h: '杜邦分析三因子拆解', code: 'ROE ＝ 稅後淨利率（賺錢力）× 總資產週轉率（翻桌力）× 權益乘數（借錢槓桿）\n• 護城河高毛利型（台積電/輝達）：高淨利率＋低槓桿 → 最穩健！\n• 薄利多銷週轉型（好市多/超商）：低淨利率＋超高週轉率 → 靠管理效率。\n• 危險高槓桿型（狂舉債建商）：低淨利率＋超高權益乘數 → ROA 極低、升息易爆雷！' },
-      { h: '機構最愛終極尺規：ROIC vs WACC', p: 'ROIC 衡量把有成本資金投入本業的真實回報，WACC 是企業綜合資金成本。只有 <strong>ROIC 持續顯著大於 WACC</strong> 的企業，擴大營收才是在替股東創造超額複利；若 ROIC < WACC，越擴張越毀滅價值！' },
-      { h: '資本配置決定長期股價', p: '檢視公司賺到自由現金流（FCF）後的選擇：高 ROIC 企業應優先再投資擴張；成熟企業則透過穩定配息（注意填息）與合理價位註銷庫藏股放大每股價值。' }
-    ],
-    terms: ['fin-roe', 'fin-dupont', 'fin-roa', 'fin-roic', 'fin-wacc', 'fin-moat'],
-    drillType: 'calc', drillId: 'cd-7'
-  },
-  {
-    id: 'c-fin-4', track: 'fin', num: '第 4 課', title: '估值實戰：P/E、PEG、P/B 循環股反轉與 EV/EBITDA',
-    goal: '不同產業套錯估值工具會慘賠！一次搞懂成長股、景氣循環股、併購與 DCF 的正確估價法。',
-    story: '為什麼航運股本益比 3 倍反而是賣點、而 AI 成長股預估本益比 25 倍反而便宜？',
-    blocks: [
-      { h: '四大產業對應估值武器', p: '• <strong>穩健成長股</strong>：用 <strong>Forward P/E（預估本益比）＋ PEG</strong>（Forward P/E ÷ 預估複合成長率，約 1 以下偏划算）。<br>• <strong>景氣循環股（航運/記憶體/面板）與金融股</strong>：改用 <strong>股價淨值比（P/B）</strong>歷史區間，絕不買在高點低 P/E！<br>• <strong>未獲利新創／SaaS</strong>：暫看 <strong>P/S（股價營收比）</strong>搭毛利率與增速。<br>• <strong>跨國／負債差異大之同業比較</strong>：用 <strong>EV/EBITDA</strong>（把現金與負債都算進去）。' },
-      { h: '財報季「Beat 卻暴跌」的秘密', code: '股價永遠交易「未來自由現金流的折現（DCF）」！\n上季 EPS 超預期（Beat）已是過去式；只要法說會下修下季財測（Guidance）或毛利率指引，本益比與獲利預估同步下修就會引發「戴維斯雙殺」！' },
-      { h: '市值迷思破除', p: '永遠比較「總市值」與「估值倍數」，絕不用單股股價 10 元還是 1,000 元判斷貴或便宜！' }
-    ],
-    terms: ['fin-pe', 'fin-peg', 'fin-pb', 'fin-ev', 'fin-dcf', 'fin-guidance'],
-    drillType: 'calc', drillId: 'cd-8'
-  },
-
-  // Track 3: 總體經濟學傳導課 (4 堂)
-  {
-    id: 'c-macro-1', track: 'macro', num: '第 1 課', title: '景氣循環與領先指標：比 GDP 早半年抓到經濟轉折',
-    goal: '學會分清領先指標 vs 落後指標，用 PMI、新訂單減庫存、台灣景氣燈號判斷現在身處四季哪一季。',
-    story: '等新聞報出「GDP 連兩季負成長」時股市常常早就跌完反彈了——專業機構看的是哪些提前亮燈的指標？',
-    blocks: [
-      { h: '美林時鐘景氣四象限', p: '用「經濟成長」×「通膨」切出四季：<br>• <strong>復甦（成長↑通膨↓）</strong>：股市黃金期。<br>• <strong>過熱（成長↑通膨↑）</strong>：原物料強、央行轉鷹升息。<br>• <strong>滯脹（成長↓通膨↑）</strong>：股債雙殺、現金與黃金抗跌。<br>• <strong>衰退（成長↓通膨↓）</strong>：公債大漲、央行啟動降息救市。' },
-      { h: '三個最實用的實體領先雷達', code: '1. ISM 製造業 PMI（50 榮枯線）與「新訂單 − 客戶庫存」翻升 → 預告台灣出口補庫存拉貨潮！\n2. 台灣景氣對策信號：藍燈（9–16 分）長線分批布局、紅燈（38–45 分）景氣熱絡留意過熱。\n3. 銅博士（銅金比）＆ 產能利用率（>82% 啟動擴廠 CapEx 週期）。' },
-      { h: '三個經濟降落劇本與衰退警報', p: '軟著陸（最利多股市）、硬著陸（觸發薩姆規則：3 個月均失業率比一年低點高 ≥ 0.5%）、不著陸（經濟太熱不降息反而壓估值）。' }
-    ],
-    terms: ['macro-cycle', 'macro-pmi', 'macro-ism', 'macro-leading', 'macro-recession'],
-    drillType: 'calc', drillId: 'cd-4'
-  },
-  {
-    id: 'c-macro-2', track: 'macro', num: '第 2 課', title: '通膨與就業雙主線：看懂 CPI、核心 PCE 與非農「好消息變壞消息」',
-    goal: '徹底搞懂台指夜盤最常大地震的每月兩大數據（CPI 與非農就業），學會看 MoM 動能與市場主旋律。',
-    story: '為什麼有時非農就業超強美股暴跌、過半年後同樣數據卻變成暴漲？關鍵在於當下市場怕的是「通膨」還是「衰退」！',
-    blocks: [
-      { h: '通膨三兄弟的上下游傳導', p: '<strong>PPI（工廠批發）→ CPI（消費者籃子，反應最快）→ 核心 PCE（聯準會官方 2% 目標）</strong>。看數據千萬別只看 YoY（容易被去年高/低基期騙），一定要把近 3 個月 MoM 乘以 12 換算成年化看最新真實動能！' },
-      { h: '就業市場四層過濾網', code: '• 每週四「初領失業金」：最即時的高頻裁員警報。\n• 每月首週五「非農 NFP＋失業率＋平均時薪」：搭配勞動參與率（防止放棄求職造成失業率假性下降）。\n• 「JOLTS 主動離職率」：勞工敢不敢跳槽，領先預告薪資通膨螺旋會不會爆發。' },
-      { h: '秒懂「好消息變壞消息」邏輯', p: '<strong>打通膨期</strong>（通膨 > 3%）：就業與消費太強 → 怕不降息 → 利空股市。<br><strong>防衰退期</strong>（通膨已降近 2%）：就業轉弱 → 怕硬著陸 → 利空股市；溫和健康數據才是真利多！' }
-    ],
-    terms: ['macro-cpi', 'macro-pce', 'macro-ppi', 'macro-nfp', 'macro-unemp', 'macro-yoy'],
-    drillType: 'case', drillId: 'case-macro'
-  },
-  {
-    id: 'c-macro-3', track: 'macro', num: '第 3 課', title: '聯準會與債券定價之錨：點陣圖、倒掛與利率傳導鏈',
-    goal: '打通「FOMC 利率 → 10Y 美債殖利率 → 實質利率 → 科技股估值」的全球資產定價總開關。',
-    story: '記住債券第一鐵律「價格漲 ↔ 殖利率跌」，所有總經新聞瞬間都能自己推演出股債方向！',
-    blocks: [
-      { h: '央行兩大武器與點陣圖預期差', p: '傳統武器是調升／調降基準利率（1 碼 = 0.25%；台灣央行常調半碼 0.125%）；非常規武器是印鈔買債 <strong>QE</strong> 與縮表抽水 <strong>QT</strong>。股市永遠看「預期差」，所以常出現「鷹派降息（降了 1 碼但嘴硬預告少降）反而大跌」的劇情！' },
-      { h: '10Y 美債殖利率、實質利率與倒掛', code: '• 2Y 美債看聯準會未來兩年利率路徑；10Y 美債是全球無風險利率（DCF 估值之錨）。\n• 殖利率曲線倒掛（2Y > 10Y）：反映短期利率壓過頭、市場押注未來衰退降息。\n• 實質利率 ＝ 名目利率 − 通膨預期（實質利率飆高最傷黃金與高估值成長股！）。' },
-      { h: '流動性與危機雷達', p: '追蹤 <strong>淨流動性 ≈ Fed 資產負債表 − TGA 國庫帳戶 − ON RRP 逆回購</strong>；同時盯緊<strong>高收益債信用利差</strong>（飆破 5%–6% 才代表系統性違約危機逼近）。' }
-    ],
-    terms: ['macro-fed', 'macro-ffr', 'macro-yield', 'macro-yc', 'macro-realrate', 'macro-spread'],
-    drillType: 'calc', drillId: 'cd-4'
-  },
-  {
-    id: 'c-macro-4', track: 'macro', num: '第 4 課', title: '全球資金與匯率暗流：美元、台幣匯兌、日圓套利與避險資產',
-    goal: '看懂國際熱錢怎麼在美元、日圓、台幣與原物料之間流動，理解 2024/08 史詩級平倉暴跌背後的機制。',
-    story: '台灣出口電子業收美元、外資進出台股換台幣、全球對沖基金借日圓買科技股——匯率就是串聯一切的隱形水管。',
-    blocks: [
-      { h: '美元指數（DXY）與台幣雙面刃', p: 'DXY（歐元佔 57.6%）走強時全球資金撤回美國，新興市場與台股常面臨外資提款；但對台積電、鴻海等收美元的出口商而言，台幣貶值反而推升毛利率與業外匯兌收益（台幣急升則相反，壽險業匯損壓力大增）。' },
-      { h: '日圓利差交易（Carry Trade）為何能震垮全球股市？', code: '平時：借 0% 低息日圓 → 換美元買美股/台股 AI 股（爽賺雙頭利差）。\n反轉：日本升息 ＋ 美國轉弱 → 日圓暴升 → 槓桿資金遭遇「匯損＋股跌」雙殺 → 被迫無差別拋售台積電與輝達還日圓！' },
-      { h: '避險資產要對症下藥', p: '沒有萬能避險品！<strong>經濟衰退降息</strong>看美債、<strong>地緣戰爭／滯脹／去美元化</strong>看黃金、<strong>流動性枯竭恐慌</strong>看美元現金。此外，台積電 ADR（1 股 = 5 股台股現股）與費半（SOX）更是台股夜盤最直接的國際連動指標。' }
-    ],
-    terms: ['macro-dxy', 'macro-fx', 'macro-carry', 'macro-haven', 'macro-adr'],
-    drillType: 'calc', drillId: 'cd-5'
-  },
-
-  // Track 4: 觀盤台・台指期權實戰課 (4 堂)
-  {
-    id: 'c-tx-1', track: 'tx', num: '第 1 課', title: '台指觀盤基本功：合約規格、VWAP、ATR20 與「拉積盤」判讀',
-    goal: '打開觀盤台「現況」與「個股期」面板 30 秒內抓出今天的大局：價格位置、波動尺度與真實漲跌廣度。',
-    story: '看到大盤上漲 200 點別急著興奮——先用四把尺量清楚今天是不是拉積盤、波動正不正常、保證金夠不夠扛！',
-    blocks: [
-      { h: '合約規格與真實名目槓桿', p: '大台 1 點 NT$200、小台 NT$50、微台 NT$10。以 38,800 點計算，1 口小台名目價值高達 194 萬元！<strong>千萬別看保證金十幾萬就滿倉下單</strong>，務必檢查觀盤台「1 個 ATR20 佔維持保證金的倍數」。' },
-      { h: '盤中三把必看尺規', code: '1. VWAP（成交量加權平均價）：今天全市場的平均成交成本線（現價在 VWAP 上/下？）。\n2. ATR20 與振幅倍數：今天高低差 ÷ ATR20，立刻知道今天是平靜盤（0.3 ATR）還是爆發盤（1.2 ATR）。\n3. 開盤區間高/低（ORB）：開盤初期形成的多空參考防線（防假突破）。' },
-      { h: '識破「拉積盤」：看個股期廣度', p: '同時對照「市值加權漲跌」、「除台積電漲跌」、「漲跌家數」與「櫃買指數」，一眼分辨是全市場齊漲，還是單靠台積電硬撐指數！' }
-    ],
-    terms: ['tx-contracts', 'tx-vwap', 'tx-atr', 'tx-margin', 'tx-tsmc-ex'],
-    drillType: 'calc', drillId: 'cd-1'
-  },
-  {
-    id: 'c-tx-2', track: 'tx', num: '第 2 課', title: '跨市場換算與夜盤雷達：正逆價差、合成價與殘差帶防誤判',
-    goal: '看懂「同一時刻的台指價格」與「幣安永續」面板，不再把延遲報價或除息逆價差誤認成套利機會。',
-    story: '夜盤晚上 11 點，台股現貨早就收盤了，觀盤台怎麼把 EWT、富台期與選擇權通通換算成同一條台指點數線？',
-    blocks: [
-      { h: '正逆價差與兩種選擇權合成價', p: '<strong>基差 = 期貨 − 現貨</strong>（除息旺季自然出現大幅逆價差）。用選擇權平價公式（履約價 + Call − Put）算出的「<strong>近週合成</strong>」貼近現貨，「<strong>同月合成</strong>」因跟小台同一天結算，理論上只差短短幾點。' },
-      { h: 'EWT 換算、富台換算與「殘差帶」防呆', code: '• EWT 換算（幣安 EWT × β + 匯率）與富台換算（TWNZ26 × β）皆與台指「同步定價」，沒有領先預測力！\n• 只要差距落在「殘差帶（如 ±228、±187）」以內都屬正常雜訊。\n• 富台源延遲約 1 分鐘、Yahoo 國外延遲 10–20 分，盤中急殺時切勿誤判時間差！' },
-      { h: '幣安永續的「標記價格」與「薄」標籤', p: '幣安 24 小時合約採「標記價格」防插針；但遇到標註<strong>「薄」（24h 成交額低於 500 萬 USDT）</strong>的合約，少量資金就能掃穿盤口，參考權重要打折。' }
-    ],
-    terms: ['tx-basis', 'tx-synth-week', 'tx-ewt', 'tx-residual', 'tx-thin'],
-    drillType: 'calc', drillId: 'cd-2'
-  },
-  {
-    id: 'c-tx-3', track: 'tx', num: '第 3 課', title: '選擇權定價與波動結構：跨式兩平、IV、1σ 與淨 GEX / Gamma Flip',
-    goal: '把觀盤台最硬核的「期貨選擇權」與「波動度提醒」全部打通，真正看懂市場用錢定價出的預期區間與加速點。',
-    story: '選擇權不只是賭博工具，它更是一張全市場機構用真金白銀畫出來的「波動與壓力結構地圖」！',
-    blocks: [
-      { h: '跨式兩平、IV 與單日 1σ', p: '<strong>近週跨式 = 價平 Call + 價平 Put</strong>，現價加減它就是「兩平上／下」（市場定價到期前的預期晃動區間）。<strong>7D 價平 IV</strong> 衡量短期保費貴不貴（小心事件後 IV Crush 崩塌），<strong>7D Risk</strong> 衡量大家有多怕暴跌狂買 Put，<strong>單日 1σ ≈ 現價 × (IV ÷ 15.87)</strong> 則直接告訴你明天正常晃動會影響小台幾萬元！' },
-      { h: '淨 GEX、Gamma Flip 與 Call / Put Wall', code: '• 指數在 Gamma Flip 上方（正 GEX）：造市商被迫「跌買漲賣」→ 像避震器壓低波動，Call/Put Wall 易發揮阻擋。\n• 指數跌破 Gamma Flip（負 GEX）：造市商被迫「跌追賣、漲追買」→ 放大波動，一旦帶量破 Put Wall 停損潮加速！\n※ 切記：GEX 影響「波動大小」，不直接預測漲或跌！' },
-      { h: 'Delta 等值小台口與 Gamma 暴衝', p: '把每筆選擇權成交乘上 Delta 可統一換算成「等值小台口」。週三結算日前夕，價平選擇權 Gamma 最大，微小點位變化就能引爆劇烈甩動。' }
-    ],
-    terms: ['tx-straddle', 'tx-iv', 'tx-7drisk', 'tx-1sigma', 'tx-gex', 'tx-walls'],
-    drillType: 'case', drillId: 'case-tx'
-  },
-  {
-    id: 'c-tx-4', track: 'tx', num: '第 4 課', title: '盤中流量與籌碼真相：避開四大常見籌碼誤讀陷阱',
-    goal: '學會正確解讀主動買賣、主動 ETF 持股、投信 Call 賣方與外資空單，不再被聳動標題洗出場。',
-    story: '新聞天天喊「外資空單創新高！投信狂賣買權！」，懂了背後結構，你立刻看出媒體沒告訴你的真相。',
-    blocks: [
-      { h: '陷阱一：主動買大增 ≠ 大戶看多建新倉', p: '打外盤成交記為主動買，但它有可能是「新多單進場」，也完全可能是「空單被軋急著市價停損回補」！且盤中流量與價格高度同步，追在後面容易買在短線高點。' },
-      { h: '陷阱二：主動 ETF 沒「扣申贖」會看錯主力意圖', p: '投資人大量申購 ETF 時，經理人被迫把全部持股等比例加買一遍——這不代表看好！必須看<strong>「扣申贖」淨買賣</strong>，才看得出經理人真正主動調倉換股的標的。' },
-      { h: '陷阱三＆四：掩護性買權與外資/投信抵銷', code: '• 投信賣出三萬多口台指 Call → 99% 是高息收益型 ETF 的「掩護性買權（Covered Call）」賺配息權利金，不是看空崩盤（且會人為壓低全市場 P/C Ratio）！\n• 外資大額台指期淨空單 → 很大比例被投信（正 2 等指數 ETF）長期多單自然抵銷，且多數屬現貨避險。\n• 歷史檢定：單獨看三大法人淨部位或小台散戶多空比皆缺乏穩定領先預測力，當盤面背景即可！' }
-    ],
-    terms: ['tx-aggressor', 'tx-aetf-net', 'tx-covcall', 'tx-inst-offset', 'tx-pcratio', 'tx-margin-trade', 'tx-sbl', 'tx-chips-conc'],
-    drillType: 'calc', drillId: 'cd-3'
-  },
-  // Track 5: 資產配置、ETF／債券與部位風控 (4 堂)
-  {
-    id: 'c-port-1', track: 'port', num: '第 1 課', title: '看懂真實績效與風險：CAGR、波動拖累、夏普比與最大回撤',
-    goal: '不再只看「表面報酬率」！學會用機構法人的四把尺（CAGR、波動拖累、夏普比、MDD）評估任何策略與基金。',
-    story: '為什麼同樣號稱年均報酬 10% 的兩個投資組合，20 年後資產卻相差一倍？答案藏在波動與最大回撤裡！',
-    blocks: [
-      { h: '算術平均的騙局：波動拖累（Volatility Drag）', code: '• 例子：第一年 +50%、第二年 −50%，表面平均 = 0%，但 100 萬 → 150 萬 → 75 萬（實質慘虧 −25%！）\n• 近似公式：真實複利 CAGR ≈ 算術平均報酬 − (波動率² ÷ 2)\n• 虧損與回本極度不對稱：跌 20% 需漲 25% 回本；跌 50% 需漲 100%；跌 80% 需漲 400%！' },
-      { h: '用夏普比率與卡瑪比率挑出「睡得著又賺得多」的組合', p: '<strong>夏普比率 = (組合報酬 − 無風險利率) ÷ 波動率</strong>；<strong>卡瑪比率 = CAGR ÷ |最大回撤 MDD|</strong>。透過結合低相關性資產（如全球股票＋美債＋現金），能在不大幅犧牲報酬下把波動率砍掉三成，讓複利滾得更穩更久。' }
-    ],
-    terms: ['port-cagr', 'port-voldrag', 'port-sharpe', 'port-sortino', 'port-mdd', 'port-corr', 'port-calmar'],
-    drillType: 'calc', drillId: 'cd-11'
-  },
-  {
-    id: 'c-port-2', track: 'port', num: '第 2 課', title: 'ETF 與債券實戰攻略：市值 vs 高息、內扣、折溢價與存續期間',
-    goal: '徹底搞懂台美股核心 ETF 怎麼挑、為何不能盲追高股息與溢價，以及債券存續期間如何左右你的抗震力。',
-    story: '同樣是買 ETF，選錯內扣費、買在高溢價、把 20 年長債當定存，三件事加起來就能讓你 10 年少賺數百萬！',
-    blocks: [
-      { h: '挑選核心 ETF 的三大鐵律', code: '1. 總報酬思維：除息只是左手換右手（100 元配 8 元 → 股價變 92 元），資產累積期優先選低內扣「市值型 ETF」最大化複利與節稅。\n2. 死盯真實總內扣（TER）：1% 內扣費差 30 年複利會吃掉超過 20% 退休資產！\n3. 買前必查即時折溢價：溢價 > 1% 一律不追高，等造市商套利收斂再進場。' },
-      { h: '債券存續期間（Duration）與直債 vs 債券 ETF', p: '<strong>債價變動 ≈ −存續期間 × 殖利率變動</strong>。短債（存續 1–2 年）幾乎不怕升息像高息現金；20 年長債 ETF（存續 16 年）利率每升 1% 就重挫 16%！若有明確未來用錢日（如 5 年買房）用直債／債券梯鎖定本金；長期股債再平衡則用低費債券 ETF。' }
-    ],
-    terms: ['port-etf-ter', 'port-tracking', 'port-cap-vs-div', 'port-duration', 'port-bond-vs-etf', 'port-ladder', 'port-dca-lump'],
-    drillType: 'case', drillId: 'case-port'
-  },
-  {
-    id: 'c-port-3', track: 'port', num: '第 3 課', title: '活下來的核心武功：期望值、半凱利、1% 部位控管與質押安全線',
-    goal: '把部位大小變成客觀數學公式，徹底杜絕「一次重壓看錯就畢業」或「股票質押／融資遭斷頭」的悲劇。',
-    story: '同樣的選股勝率，有人穩穩滾雪球、有人三年破產，決定勝負的從來不是明牌，而是部位規模與槓桿上限！',
-    blocks: [
-      { h: '先定停損，再反推買幾張（1%–2% 固定風險法則）', code: '• 單筆最大允許虧損 = 總資金 × 1%（或 1.5%）\n• 最多買進股數 = 單筆最大允許虧損 ÷ (進場價 − 停損價)\n• 期望值 EV = (勝率 × 平均獲利) − (敗率 × 平均虧損) → 勝率 40% 配 1:3 盈虧比依然穩賺！\n• 凱利公式 f* = p − (1−p)/b，實戰永遠只取「半凱利」防參數估計誤差。' },
-      { h: '再平衡與股票質押／融資 130% 追繳保命線', p: '每年定期或偏離 ±5% 執行<strong>再平衡</strong>，強迫自己高賣低買。若使用<strong>股票質押或融資</strong>，追繳線為維持率 130%：借 5 成（維持率 200%）跌 35% 就會追繳！安全實戰線應把維持率控在 <strong>250%–300% 以上</strong>（只借 3–4 成），並確保緊急預備金獨立存放。' }
-    ],
-    terms: ['port-ev', 'port-kelly', 'port-risk-pct', 'port-rebalance', 'port-pledge', 'port-stop-rr'],
-    drillType: 'calc', drillId: 'cd-12'
-  },
-  {
-    id: 'c-port-4', track: 'port', num: '第 4 課', title: '建立你的選股與交易 SOP：核心衛星、產業週期、投資論點與賣出紀律',
-    goal: '整合財報、估值與部位配置，寫出一套自己能長期穩定複製的買進與賣出標準作業流程（SOP）。',
-    story: '為什麼專業經理人下單前都要填 Investment Memo？因為白紙黑字的紀律，是唯一能打敗盤中情緒的武器！',
-    blocks: [
-      { h: '核心—衛星架構 + 先幫個股分類再估值', p: '<strong>70%–80% 放寬基市值 ETF＋債券</strong>穩穩拿市場複利，<strong>20%–30% 衛星部位</strong>研究高勝率個股（單檔上限 10%–15%）。選股先分四大類：成長股看 PEG、價值股看 FCF／安全邊際、<strong>景氣循環股看反本益比與 P/B</strong>（低 P/E 常是賣點！）、防禦股看低 Beta 與穩定配息。' },
-      { h: '進場論點與五大紀律賣出訊號', code: '買前必寫 3 件事：① 核心成長驅動 ② 市場低估處 ③ 明確「基本面失效條件」。\n只在五種情況賣出：① 論點失效 ② 估值嚴重泡沫 ③ 出現更優替代標的 ④ 權重超標再平衡 ⑤ 生活確定用錢。\n※ 絕不因「漲了 15% 想賺便當錢」賣飛好公司，更絕不把論點破滅的短線單改口當「存股」！' }
-    ],
-    terms: ['port-sector-types', 'port-cyclical-pe', 'port-thesis', 'port-position-tier', 'port-sell-rules', 'port-margin-safety'],
-    drillType: 'calc', drillId: 'cd-13'
-  },
-  // Track 6: 個人理財、台灣稅務與行為財務 (4 堂)
-  {
-    id: 'c-wealth-1', track: 'wealth', num: '第 1 課', title: '個人理財地基：預備金、清零高利壞債、72 法則與 4% FIRE 路徑',
-    goal: '先打造牢不可破的財務防火牆，算清楚自己距離財務自由還有多遠，並把複利三角（本金×報酬×時間）開到最大。',
-    story: '還沒準備好緊急預備金與清掉 15% 卡債就衝進股市，就像地基沒打穩就蓋大樓，一場小地震就會全毀！',
-    blocks: [
-      { h: '投資前必完成的三道地基工程', code: '1. 清零壞債：凡利率 > 5% 的信用卡循環息、消費分期一律優先還清（等同無風險賺 15%！）。\n2. 緊急預備金：高利活存備妥 6–12 個月基本生活費，絕不拿去買股，防止股災被迫變賣。\n3. 保險歸保險：用低保費定期險轉嫁大病／失能風險，餘錢投低成本 ETF（別用儲蓄險鎖死複利）。' },
-      { h: '72 法則與 4% FIRE 退休試算', p: '<strong>翻倍年數 ≈ 72 ÷ 年化報酬(%)</strong>：8% 年化每 9 年翻倍，早開始 9 年退休金直接多一倍！依 <strong>4% 法則</strong>，退休所需資產 = 年生活費 × 25（例如月花 5 萬需 1,500 萬），且規劃 20–30 年目標時務必扣除 2%–3% 通膨看「實質購買力」。' }
-    ],
-    terms: ['w-emergency', 'w-savings-rate', 'w-rule72', 'w-fire4', 'w-real-return', 'w-debt-ratio-pers', 'w-insurance-base'],
-    drillType: 'calc', drillId: 'cd-14'
-  },
-  {
-    id: 'c-wealth-2', track: 'wealth', num: '第 2 課', title: '台灣投資人必懂節稅攻略：合併抵減 8.5% vs 28% 分離、二代健保與房貸策略',
-    goal: '精通台灣報稅實務與交易成本，依自己的所得稅級距做出最省稅的股利與房貸現金流決策。',
-    story: "同樣領 50 萬股利，併入前的所得和各次給付金額會如何影響結果？",
-    blocks: [
-      {  "h": "股利與補充保費分兩張表",  "p": "境內居住者以申報戶就全年符合規定的國內股利及盈餘擇一。併入綜所稅可抵減股利的 8.5%，每戶最多 8 萬元。分開計稅按 28% 計算，再合併報繳。以同一戶分別計算加股利前後的累進稅額，扣掉抵減額，再與分開計稅比較。選擇分開計稅可能影響長照、租金扣除資格，還須檢查基本稅額。一般非雇主、非自營業主且無免扣資格的保險對象，單次給付股利所得達 2 萬元，按計費所得全額乘 2.11%，單次計費上限 1,000 萬元。"},
-      { h: '房貸本息均攤 vs 本金均攤與寬限期警訊', p: '低利房貸（2%–2.5%）是少數無追繳風險的好債，月總負債比宜控在家庭月收 35% 以下；本金均攤總利息最省，本息均攤月付平穩，切記先算清楚「寬限期結束後的真實月付金」再簽約！' }
-    ],
-    terms: ['w-tw-fee', 'w-tw-divtax', 'w-tw-nhi', 'w-tw-exdiv', 'w-mortgage-eq'],
-    drillType: 'calc', drillId: 'cd-15'
-  },
-  {
-    id: 'c-wealth-3', track: 'wealth', num: '第 3 課', title: '走向全球配置：預扣稅、基本所得額與券商選擇',
-    goal: '比較複委託與海外券商，區分基金註冊地、預扣稅與海外所得。',
-    story: '台灣僅佔全球股市市值約 2%，把 100% 身家與薪水都綁在台灣單一經濟體，其實承擔了極高的區域集中風險！',
-    blocks: [
-      {  "h": "海外投資的三個稅務層次",  "p": "未享協定待遇的非美國稅務居民領一般美國來源股息，通常預扣 30%。符合美愛協定的愛爾蘭基金收到美股一般股息，基金層可能適用 15%。美國遺產稅須看身分與資產所在地。就非美國公民且在美無住所的被繼承人，美國境內遺產總額連同法定調整項目超過 6 萬美元通常須報 706-NA，另查協定。115、116 年度境內居住個人按申報戶計算。全年海外所得含港澳達 100 萬元，全額納入基本所得額。基本所得額超過 750 萬元部分按 20% 算基本稅額。"},
-      {  "h": "券商開戶方式",  "p": "同一檔基金在不同券商的交易成本、最低費用、換匯與繼承流程可能不同。先取得自己的費率表，再核對法律持有架構與扣繳資料。"}
-    ],
-    terms: ['w-us-wht', 'w-overseas-tax', 'w-subbroker-vs-us'],
-    drillType: 'calc', drillId: 'cd-16'
-  },
-  {
-    id: 'c-wealth-4', track: 'wealth', num: '第 4 課', title: '行為財務學實戰：拆解 8 大散戶虧錢心理偏誤與防呆系統',
-    goal: '認識大腦天生不適合投資的 8 個致命偏誤，用「實戰模擬器」與「進場檢核表」徹底幫自己建立理性護欄。',
-    story: '查理蒙格說：「投資最大的敵人就在鏡子裡！」懂了財報與總經後，最後一關就是戰勝自己的貪婪與恐懼。',
-    blocks: [
-      { h: '投資人最常中招的四大虧損陷阱', code: '• 損失趨避：虧 1 萬的痛感是賺 1 萬快樂的 2–2.5 倍 → 面對虧損反而變賭徒硬拗！\n• 處置效應：賺 15% 急著賣掉鮮花，跌 35% 死抱雜草還一直攤平。\n• 錨定與沉沒成本：緊盯過去歷史高點 400 元或自己買價不放，無視現在基本面已毀。\n• 確認偏誤：買進後只看多方同溫層新聞，把所有財報警訊當假利空洗盤。' },
-      { h: '群眾狂熱與統計幻覺：FOMO、過度自信、倖存者與近因偏誤', p: '看到社群曬飆股對帳單（<strong>倖存者偏差</strong>）或連漲半年（<strong>近因偏誤</strong>）就忍不住衝進場（<strong>FOMO</strong>），正是買在山頂的起手式。立刻切到頂部 <strong>「實戰模擬 & 檢核」</strong> 分頁，用 5 場多空劇本與買進檢核表把理性紀律練成反射動作！' }
-    ],
-    terms: ['w-loss-aversion', 'w-disposition', 'w-sunk-cost', 'w-confirm-bias', 'w-anchoring', 'w-fomo-herd', 'w-overconfidence', 'w-survivorship', 'w-recency'],
-    drillType: 'case', drillId: 'case-wealth'
-  },
-  {
-    id: 'c-port-5', track: 'port', num: '第 5 課', title: '完整金融工具與經典配置模型：基金、MMF、REITs、債券全分類與全天候配置',
-    goal: '把市場上所有主流工具（ETF／共同基金／貨幣基金／REITs／公債／非投等債／正2反1）與華爾街四大經典配置模型一次搞通。',
-    story: '工具本身沒有絕對好壞，但用錯地方（例如拿非投資等級債當避險、長抱反向 ETF、在銀行買基金被收信託費）就會白白流血！',
-    blocks: [
-      { h: '六大金融工具定位速查表', code: '• 寬基 ETF：費用最低、盤中即時交易，核心配置首選。\n• 共同基金：盤後淨值申贖，記得用「基金平台」免申購費與 0.2% 銀行信託管理費。\n• 貨幣市場基金（MMF）／0–1Y 超短美債（SGOV/IB01）：近乎零波動，大額短期現金停泊首選。\n• REITs：法規配息 90%+，看 FFO 不看 EPS，但高度怕升息。\n• 債券分工：股災避險看「美國公債」；「非投資等級債」股災會跟股市一起崩！\n• 正 2／反 1 與權證／CFD：具每日波動耗損與時間價值衰減，反 1 與權證絕不可長期死抱！' },
-      { h: '四大經典配置模型（不預測未來，讓四種經濟氣候都有贏家）', p: '<strong>60/40</strong>（60% 股＋40% 中債，最簡實戰）、<strong>橋水全天候</strong>（30% 股＋40% 長債＋15% 中債＋7.5% 黃金＋7.5% 商品）、<strong>永久組合</strong>（股／長債／黃金／現金各 25%）、<strong>耶魯模型</strong>（股權＋REITs＋抗通膨資產）。挑一套你看得懂、回撤睡得著的組合堅持 20 年，就贏過 9 成投資人！' }
-    ],
-    terms: ['port-mutual-fund', 'port-mmf', 'port-reits', 'port-lev-inv-etf', 'port-bond-types', 'port-classic-models', 'port-sys-risk'],
-    drillType: 'calc', drillId: 'cd-17'
-  },
-  {
-    id: 'c-wealth-5', track: 'wealth', num: '第 5 課', title: '從 0 到 1 理財實戰心法：IRR 破解儲蓄險、定存技巧、投資時薪與期限匹配',
-    goal: '掌握「被動投資金錢、主動投資人生」的核心順序，並學會用 IRR、定存拆單、投資期限與國際電匯代碼處理所有日常理財實務。',
-    story: '為什麼有人很努力存錢研究股票卻還是滾不大？通常卡在三個盲點：用儲蓄險誤當高利、把短期買房錢丟進股市、或本金太小卻花千小時盯盤！',
-    blocks: [
-      { h: '算清兩筆關鍵帳：「總資產分母」與「主動投資時薪」', code: '1. 總資產分母真相：手上有 300 萬，只投 20 萬賺 6 萬（看似 +30%），但整體資產其實只成長 6 ÷ 300 = +2.0%！\n2. 主動投資時薪：本金 40 萬花 500 小時多賺 4%（1.6 萬）→ 時薪僅 32 元！\n   → 小資金階段最划算順序：先用低成本被動 ETF 穩拿 70 分，把精力拿去衝本業收入與儲蓄本金！' },
-      { h: 'IRR 破解儲蓄險 ＋ 定存拆單 ＋ 投資期限三紅線', p: '任何分期繳費保單一律用 <strong>IRR／XIRR</strong> 驗出真實年化（別信宣告利率）。銀行定存「預期降息選固定、升息選機動」，大額拆單可兼顧提前解約彈性，另查實際給付與補充保費。最後嚴守期限紅線：<strong>3 年內要用的錢（買房／學費）絕不進股市</strong>，海外匯款務必填對 <strong>SWIFT Code、Routing Number 與附言券商帳號</strong>！' }
-    ],
-    terms: ['w-irr-xirr', 'w-deposit-modes', 'w-horizon-cf', 'w-swift-routing', 'port-active-passive', 'tx-orders-oddlot'],
-    drillType: 'calc', drillId: 'cd-18'
-  },
-  {
-    id: 'c-port-6', track: 'port', num: '第 6 課', title: '跨資產進階全景：外匯／原物料／加密貨幣、美台歐 ETF 資料庫、投資大師與量化回測',
-    goal: '完整掌握股票與債券之外的衛星資產工具（外匯、黃金原物料、加密貨幣）、美台歐 ETF 選品稅務差異、投資大師底層心法、量化回測防雷與平台監管查核。',
-    story: '當你的核心股債 ETF 已經自動運轉，接下來常會聽到外匯點差、黃金避險、比特幣冷錢包、愛爾蘭 UCITS ETF、甚至程式交易回測。這堂課幫你一次建立正確邊界：哪些值得配置、哪些是高槓桿雷區！',
-    blocks: [
-      { h: '跨資產工具地圖：美台歐 ETF 稅務 × 外匯／黃金／加密貨幣定位', code: '1. 未享協定待遇的非美國稅務居民領一般美國來源股息，通常預扣 30%。符合美愛協定的愛爾蘭基金收到美股一般股息，基金層可能適用 15%。台股 ETF 配息請核對所得分類。\n2. 衛星工具安全邊界：\n   • 黃金／原物料：不生息避險衛星（0～10%），留意期貨型 ETF 的正價差（Contango）轉倉損耗\n   • 外匯保證金（Pip／點差／隔夜息）：槓桿極高，新手嚴格控制實質槓桿 ≤ 3 倍\n   • 加密貨幣：高波動衛星（0～5%），大額資產務必冷錢包自託管（Not your keys, not your coins）' },
-      { h: '投資大師共通心法 × 量化程式交易 × 平台安全防詐', p: '無論巴菲特（護城河）、葛拉漢（安全邊際）、約翰柏格（低費指數）或霍華馬克斯（週期），全都反對高成本與過度自信。若進階玩<strong>量化回測與程式交易</strong>，最忌<strong>過度擬合（Overfitting）</strong>與忽略滑價手續費；選擇<strong>理財機器人</strong>要精算 0.5%～1% 平台費是否吃掉報酬；開任何海內外券商／交易所，務必親自上 <strong>FINRA／FCA／金管會</strong>官網反查牌照編號！' }
-    ],
-    terms: ['port-forex-pip', 'port-gold-comm', 'port-crypto-base', 'port-etf-db', 'port-masters', 'port-quant-algo', 'port-robo', 'port-platform-safe', 'port-stock-db', 'port-reit-house-cmp'],
-    drillType: 'calc', drillId: 'cd-11'
-  },
-  {
-    id: 'c-wealth-6', track: 'wealth', num: '第 6 課', title: '台灣全方位個人理財實務：銀行／信用卡、信貸 APR、六大保險、買房稅制與勞退自提 6%',
-    goal: '把日常生活中會用到的台灣理財工具一次串聯：數位帳戶與信用卡、個人與企業貸款 APR、六大基本保障保險、買房自備款與房地合一稅 2.0、勞保勞退與政府補助防詐。',
-    story: '一家人準備買房、繳保費並安排退休儲蓄。把各項費用與未來可以領取的資金放回時間表，每個月還剩多少可動用現金？',
-    blocks: [
-      { h: '日常現金流防漏四大支柱：記帳分流 × 數位帳戶 × 信用卡 × 貸款 APR', code: '1. 先存後花＋帳戶分流：薪轉日自動撥出投資／儲蓄款，每月只追蹤「淨資產變化」\n2. 數位帳戶高利活存：算清「限額內高利＋超額牌告」的加權平均實質利率，別被標題騙\n3. 信用卡黃金法則：全額繳清絕不動循環息（15%）；海外消費 淨回饋 = 回饋% − 1.5% 國外手續費\n4. 個人信貸／企業貸款：永遠只比「總費用年百分率（APR）」，且留意綁約違約金與好壞債分界' },
-      { h: '人生三大重頭戲：六大保險 × 買房與房地合一稅 2.0 × 勞退自提 6% 與稅制', p: '<strong>保險</strong>嚴守「保大不保小、先定期後終身、雙十原則」，優先配置實支實付醫療、意外、重大傷病、癌症一次金與定期壽險。<strong>買房</strong>現金除 2 成頭期外須再預留 10%～15% 稅費裝潢，並搞懂<strong>房地合一稅 2.0</strong>（境內居住個人適用房地合一 2.0 的一般交易，持有 2 年以內 45%，超過 2 年至 5 年 35%，超過 5 年至 10 年 20%，超過 10 年 15%。本人、配偶或未成年子女符合設籍、持有並實際居住連續滿 6 年，交易前 6 年無出租、營業或執行業務使用，且本人、配偶及未成年子女前 6 年均未用過此優惠，課稅所得 400 萬元內免稅，超額按 10%。）。<strong>退休與節稅</strong>必懂台灣綜所稅<strong>累進稅率</strong>（多賺絕不會倒賠稅），比較<strong>勞退自提</strong>的當期稅差、資金限制與請領時課稅，並善用官方 <code>.gov.tw</code> 查詢失業給付與各項政府補助！' }
-    ],
-    terms: ['w-bookkeeping', 'w-cc-strategy', 'w-bank-digital', 'w-loan-apr', 'w-biz-loan', 'w-ins-6pillars', 'w-real-estate', 'w-house-tax', 'w-tw-retire', 'w-subsidy-safety', 'w-tax-brackets', 'w-learn-order'],
-    drillType: 'calc', drillId: 'cd-15'
-  }
-];
+// Course calculations share answer records with the practice tab.
+CALC_DRILLS.push(...COURSES.map(course => course.calc));
 
 /* ==================== COMPLETE FORMULA & STEP-BY-STEP CALCULATION GUIDE ==================== */
 const FORMULA_GUIDE = {
@@ -7350,7 +6996,8 @@ function toggleTheme() {
 }
 
 function switchView(view) {
-  if (currentView === 'reading' && view !== 'reading' && location.hash.startsWith('#read')) {
+  if ((currentView === 'reading' && view !== 'reading' && location.hash.startsWith('#read')) ||
+      (currentView === 'courses' && view !== 'courses' && location.hash.startsWith('#course/'))) {
     history.replaceState(null, '', location.pathname + location.search);
   }
   currentView = view;
@@ -9405,144 +9052,135 @@ function renderChecklistPanel() {
   `;
 }
 
-/* ==================== SYSTEMATIC COURSES ENGINE (26 LESSONS) ==================== */
+/* ==================== SYSTEMATIC COURSES ==================== */
+function showCourseOverview() {
+  if (currentView !== 'courses') {
+    history.pushState(null, '', '#course/' + currentCourseId.slice(2));
+    switchView('courses');
+  }
+  window.scrollTo({top:0, behavior:'instant'});
+}
+
 function selectCourseTrack(track) {
-  currentCourseTrack = track;
-  const firstInTrack = COURSES.find(c => c.track === track);
-  if (firstInTrack) currentCourseId = firstInTrack.id;
-  renderCoursesView();
+  const first = COURSES.find(c => c.track === track);
+  if (first) selectCourse(first.id);
 }
 
-function selectCourse(courseId) {
-  const c = COURSES.find(x => x.id === courseId);
-  if (!c) return;
-  currentCourseTrack = c.track;
-  currentCourseId = c.id;
-  renderCoursesView();
+function selectCourse(id) {
+  if (!COURSES.some(c => c.id === id)) return;
+  const hash = '#course/' + id.slice(2);
+  if (location.hash === hash) jumpLectureSection('course-stage');
+  else location.hash = hash;
 }
 
-function toggleCourseComplete(courseId) {
-  const i = appState.completedCourses.indexOf(courseId);
+function toggleCourseComplete(id) {
+  const i = appState.completedCourses.indexOf(id);
   if (i >= 0) appState.completedCourses.splice(i, 1);
-  else appState.completedCourses.push(courseId);
+  else appState.completedCourses.push(id);
   saveState();
-  renderCoursesView();
+  // Keep answers, expanded explanations and scroll position intact.
+  renderCourseProgress();
 }
 
-function renderInlineDrillHtml(drillType, drillId, prefix) {
-  if (drillType === 'journal') {
-    const d = JOURNAL_DRILLS.find(x => x.id === drillId);
-    return d ? buildJournalCardHtml(d, prefix) : '';
+function renderCourseProgress() {
+  const done = new Set(appState.completedCourses);
+  const count = list => list.filter(c => done.has(c.id)).length;
+  document.getElementById('course-progress-text').textContent = count(COURSES) + ' / ' + COURSES.length + ' 堂';
+  for (const btn of document.querySelectorAll('#view-courses [id^="ctrack-"]')) {
+    const track = btn.id.slice(7);
+    const active = track === currentCourseTrack;
+    btn.classList.toggle('ed-tab-active', active);
+    btn.setAttribute('aria-pressed', active);
+    const list = COURSES.filter(c => c.track === track);
+    btn.querySelector('span').textContent = count(list) + ' / ' + list.length;
   }
-  if (drillType === 'calc') {
-    const d = CALC_DRILLS.find(x => x.id === drillId);
-    return d ? buildCalcCardHtml(d, prefix) : '';
+  const track = COURSES.filter(c => c.track === currentCourseTrack);
+  const select = document.getElementById('course-picker');
+  select.innerHTML = track.map(c => `<option value="${c.id}">${done.has(c.id) ? '✓ ' : ''}${c.num}　${escapeHtmlText(c.title)}</option>`).join('');
+  select.value = currentCourseId;
+  document.getElementById('course-sidebar').innerHTML = track.map(c => {
+    const active = c.id === currentCourseId;
+    return `<a href="#course/${c.id.slice(2)}" aria-current="${active ? 'page' : 'false'}"
+      class="block rounded-xl p-3.5 ${active ? 'ed-tab-active' : 'ed-card'}">
+      <div class="text-xs mb-1">${c.num}${done.has(c.id) ? '　✓ 已完成' : ''}</div>
+      <div class="text-sm font-bold leading-relaxed">${escapeHtmlText(c.title)}</div>
+    </a>`;
+  }).join('');
+  for (const btn of document.querySelectorAll('#course-stage [data-complete]')) {
+    const complete = done.has(currentCourseId);
+    btn.textContent = complete ? '✓ 已完成本課' : '標記本課完成';
+    btn.classList.toggle('ed-tab-active', complete);
+    btn.setAttribute('aria-pressed', complete);
   }
-  if (drillType === 'case') {
-    const c = CASE_STUDIES.find(x => x.id === drillId);
-    return c ? buildCaseCardHtml(c, prefix) : '';
-  }
-  return '';
 }
 
 function renderCoursesView() {
-  const doneSet = new Set(appState.completedCourses);
-  const doneCnt = COURSES.filter(c => doneSet.has(c.id)).length;
-  const progEl = document.getElementById('course-progress-text');
-  if (progEl) progEl.textContent = `${doneCnt} / ${COURSES.length} 堂`;
-
-  ['acct', 'fin', 'macro', 'tx', 'port', 'wealth'].forEach(tr => {
-    const btn = document.getElementById(`ctrack-${tr}`);
-    if (btn) btn.classList.toggle('ed-tab-active', tr === currentCourseTrack);
-  });
-
-  const trackCourses = COURSES.filter(c => c.track === currentCourseTrack);
-  if (!trackCourses.some(c => c.id === currentCourseId) && trackCourses[0]) {
-    currentCourseId = trackCourses[0].id;
-  }
-
-  // Sidebar
-  document.getElementById('course-sidebar').innerHTML = trackCourses.map(c => {
-    const active = c.id === currentCourseId;
-    const isDone = doneSet.has(c.id);
-    return `
-      <button onclick="selectCourse('${c.id}')"
-              class="w-full text-left p-3.5 rounded-xl transition cursor-pointer flex items-start justify-between gap-2 ${active ? 'ed-tab-active' : 'ed-card'}">
-        <div class="min-w-0">
-          <div class="text-xs opacity-80 font-semibold">${c.num}</div>
-          <div class="text-sm font-bold leading-snug mt-0.5">${c.title}</div>
-        </div>
-        ${isDone ? '<span class="ed-pill pill-ok shrink-0">✓</span>' : ''}
-      </button>
-    `;
-  }).join('');
-
-  // Active lesson
-  const lesson = COURSES.find(c => c.id === currentCourseId) || trackCourses[0];
-  if (!lesson) return;
+  const track = COURSES.filter(c => c.track === currentCourseTrack);
+  const idx = track.findIndex(c => c.id === currentCourseId);
+  const lesson = track[idx];
   const dm = DOMAIN_META[lesson.track];
-  const isDone = doneSet.has(lesson.id);
-  const idx = trackCourses.findIndex(c => c.id === lesson.id);
-  const prevL = trackCourses[idx - 1];
-  const nextL = trackCourses[idx + 1];
-
-  const termsHtml = (lesson.terms || [])
-    .map(tid => TERM_MAP[tid])
-    .filter(Boolean)
-    .map(t => `<button onclick="openTermModal('${t.id}')" class="px-3 py-1.5 rounded-lg text-xs font-medium ed-btn-ghost cursor-pointer">📖 ${t.title}</button>`)
-    .join('');
-
+  const esc = escapeHtmlText;
+  const { body, contents } = renderLectureBody(lesson, 'course');
+  const [reading, ...more] = lesson.readings.map(readingFor);
+  const study = renderLectureBody(reading, 'case-reading');
+  const terms = lesson.terms.filter(id => !getHiddenSet().has(id)).map(id => TERM_MAP[id]);
+  const mark = `<button data-complete onclick="toggleCourseComplete('${lesson.id}')" class="px-3 py-2 rounded-lg text-sm ed-btn-ghost"></button>`;
+  const link = c => '#course/' + c.id.slice(2);
+  const back = track[idx-1], next = track[idx+1];
+  const openReading = a => `<a class="block underline text-sm leading-relaxed ed-soft" href="#read/${a.id}">${esc(a.title)} →</a>`;
   document.getElementById('course-stage').innerHTML = `
-    <div class="flex flex-wrap items-start justify-between gap-3 pb-4 border-b ed-border">
-      <div class="space-y-1.5">
-        <div class="flex items-center gap-2">
-          <span class="ed-pill ${dm.pillClass}">${dm.label}</span>
-          <span class="ed-pill pill-neutral">${lesson.num}</span>
-        </div>
-        <h3 class="text-xl sm:text-2xl font-bold ed-ink">${lesson.title}</h3>
-        <p class="text-xs sm:text-sm ed-soft"><strong>本課目標：</strong>${lesson.goal}</p>
+    <div class="space-y-3">
+      <div class="flex flex-wrap items-center gap-2">
+        <span class="ed-pill ${dm.pillClass}">${dm.label}</span>
+        <span class="text-xs ed-muted">${lesson.num} ／ 共 ${track.length} 堂</span>
+        <button onclick="showCourseOverview()" class="text-xs underline ed-soft">切換課程</button>
       </div>
-      <button onclick="toggleCourseComplete('${lesson.id}')"
-              class="px-3.5 py-2 rounded-xl text-xs font-semibold cursor-pointer shrink-0 ${isDone ? 'ed-tab-active' : 'ed-btn-ghost'}">
-        ${isDone ? '✓ 已完成本課' : '標記本課完成'}
-      </button>
-    </div>
-
-    <div class="p-4 rounded-xl text-sm leading-relaxed" style="background: var(--ed-accent-soft); border: 1px solid var(--ed-border);">
-      <div class="text-xs font-bold uppercase tracking-wider mb-1" style="color: var(--ed-accent);">本課貫穿情境</div>
-      <div class="ed-ink">${lesson.story}</div>
-    </div>
-
-    <div class="space-y-4">
-      ${lesson.blocks.map(b => `
-        <div class="space-y-2">
-          <h4 class="font-bold text-base ed-ink">${b.h}</h4>
-          ${b.p ? `<p class="text-sm ed-soft leading-relaxed">${b.p}</p>` : ''}
-          ${b.code ? `<pre class="ed-formula rounded-xl p-4 ed-ink whitespace-pre-wrap overflow-x-auto">${b.code}</pre>` : ''}
-        </div>
-      `).join('')}
-    </div>
-
-    ${termsHtml ? `
-      <div class="pt-4 border-t ed-border space-y-2">
-        <div class="text-xs font-bold uppercase tracking-wider ed-muted">本課對應名詞卡（點選深入展開）</div>
-        <div class="flex flex-wrap gap-2">${termsHtml}</div>
+      <h1 class="text-xl sm:text-2xl font-bold ed-ink leading-snug">${esc(lesson.title)}</h1>
+      <p class="text-sm ed-soft leading-relaxed">${esc(lesson.goal)}</p>
+      <div class="flex flex-wrap gap-2 text-sm">
+        <button class="ed-btn-ghost rounded-lg px-3 py-2" onclick="jumpLectureSection('course-application')">課內研讀</button>
+        <button class="ed-btn-ghost rounded-lg px-3 py-2" onclick="jumpLectureSection('course-practice')">跳到練習</button>
+        ${mark}
       </div>
-    ` : ''}
-
-    <div class="pt-5 border-t ed-border space-y-3">
-      <div class="flex items-center justify-between">
-        <div class="text-sm font-bold ed-ink">✍️ 課後隨堂動手實作</div>
-        <button onclick="jumpToDomainQuiz('${lesson.track}')" class="text-xs underline cursor-pointer" style="color:var(--ed-accent);">去刷本領域全部選擇題 →</button>
+    </div>
+    ${contents}
+    <div id="course-body" class="space-y-4">${body}</div>
+    <details id="course-application" tabindex="-1" class="border-t border-b ed-border py-5" open>
+      <summary class="cursor-pointer text-base ed-ink font-bold leading-relaxed">課內研讀 · ${esc(reading.title)}</summary>
+      <div class="mt-4 space-y-4">
+        <p class="text-xs ed-muted leading-relaxed">選自站內專題，以下採另一組假設與數據。${reading.checked ? '制度查核日 ' + reading.checked : ''}</p>
+        ${study.contents}${study.body}
+        ${openReading(reading)}
+        <details class="text-sm ed-muted space-y-2">
+          <summary class="cursor-pointer">研讀資料來源</summary>
+          ${reading.refs.map(code => '<div>' + sourceLink(code) + '</div>').join('')}
+        </details>
       </div>
-      ${renderInlineDrillHtml(lesson.drillType, lesson.drillId, 'course-')}
+    </details>
+    <div id="course-practice" tabindex="-1" class="space-y-4">
+      <h2 class="text-lg ed-ink font-bold">課後練習</h2>
+      <div class="rounded-xl p-4 border ed-border space-y-3">
+        <h3 class="text-xs font-bold ed-muted">觀念自測</h3>
+        <p class="ed-ink leading-relaxed">${esc(lesson.question)}</p>
+        <details class="text-sm leading-loose ed-soft"><summary class="cursor-pointer font-bold">查看推理過程</summary>${esc(lesson.answer)}</details>
+      </div>
+      ${buildCalcCardHtml(lesson.calc,'course-')}
     </div>
-
-    <div class="flex items-center justify-between gap-2 pt-4 border-t ed-border text-xs">
-      ${prevL ? `<button onclick="selectCourse('${prevL.id}')" class="px-3.5 py-2 rounded-lg font-medium ed-btn-ghost cursor-pointer">← ${prevL.num}</button>` : '<span></span>'}
-      ${nextL ? `<button onclick="selectCourse('${nextL.id}')" class="px-4 py-2 rounded-lg font-semibold ed-btn-primary cursor-pointer">下一課：${nextL.num} →</button>` : `<button onclick="jumpToDomainQuiz('${lesson.track}')" class="px-4 py-2 rounded-lg font-semibold ed-btn-primary cursor-pointer">本軌道完成！去實戰測驗 →</button>`}
+    ${terms.length ? `<div class="space-y-3">
+      <h2 class="ed-ink font-bold">相關名詞與算例</h2>
+      <div class="flex flex-wrap gap-2">${terms.map(t => `<button onclick="openTermModal('${t.id}')" class="px-3 py-2 rounded-lg text-sm text-left ed-btn-ghost">${esc(t.title)}</button>`).join('')}</div>
+    </div>` : ''}
+    ${more.length ? '<div class="space-y-2"><h2 class="ed-ink font-bold">延伸閱讀</h2>' + more.map(openReading).join('') + '</div>' : ''}
+    <div class="border-t ed-border pt-4 flex flex-wrap gap-2 items-center justify-between text-sm">
+      ${mark}
+      <button class="underline ed-soft" onclick="jumpToDomainQuiz('${lesson.track}');window.scrollTo(0,0)">本領域選擇題 →</button>
     </div>
-  `;
+    <div class="flex flex-wrap items-center justify-between gap-2 text-sm">
+      ${back ? `<a class="px-3 py-2 rounded-lg ed-btn-ghost" href="${link(back)}">← 上一課</a>` : ''}
+      <button onclick="window.scrollTo(0,0)" class="ed-soft underline">課程總覽</button>
+      ${next ? `<a id="course-next" class="px-4 py-2 rounded-lg ed-btn-primary" href="${link(next)}">下一課 →</a>` : ''}
+    </div>`;
+  renderCourseProgress();
 }
 
 function jumpToDomainQuiz(domain) {
@@ -9598,7 +9236,7 @@ function buildJournalCardHtml(d, prefix) {
         <button onclick="checkJournalDrill('${d.id}', '${prefix}')" class="px-4 py-2 rounded-lg text-xs font-semibold ed-btn-primary cursor-pointer">對答案</button>
         <button onclick="openTermModal('${d.termId}')" class="px-3 py-2 rounded-lg text-xs font-medium ed-btn-ghost cursor-pointer">看對應名詞卡</button>
       </div>
-      <div id="${uid}-fb" class="hidden rounded-xl p-3.5 text-xs sm:text-sm leading-relaxed"></div>
+      <div id="${uid}-fb" aria-live="polite" class="hidden rounded-xl p-3.5 text-xs sm:text-sm leading-relaxed"></div>
     </div>
   `;
 }
@@ -9649,16 +9287,16 @@ function buildCalcCardHtml(d, prefix) {
       <p class="text-xs sm:text-sm ed-soft leading-relaxed">${d.prompt}</p>
       <div class="flex flex-wrap items-center gap-2">
         <div class="flex items-center gap-2">
-          <input id="${uid}-input" type="number" step="any" placeholder="輸入數字..."
+          <input id="${uid}-input" aria-label="${escapeHtmlText(d.title)}，單位${d.unit}" type="number" step="any" placeholder="輸入數字..."
                  onkeydown="if(event.key==='Enter')checkCalcDrill('${d.id}','${prefix}')"
                  class="w-40 px-3 py-2 rounded-xl text-sm tabular-nums outline-none"
                  style="background: var(--ed-surface); border: 1px solid var(--ed-border); color: var(--ed-ink);" />
           <span class="text-xs font-semibold ed-muted">${d.unit}</span>
         </div>
         <button onclick="checkCalcDrill('${d.id}', '${prefix}')" class="px-4 py-2 rounded-lg text-xs font-semibold ed-btn-primary cursor-pointer">送出計算</button>
-        <button onclick="openTermModal('${d.termId}')" class="px-3 py-2 rounded-lg text-xs font-medium ed-btn-ghost cursor-pointer">看公式名詞卡</button>
+        <button onclick="openTermModal('${d.termId}')" class="px-3 py-2 rounded-lg text-xs font-medium ed-btn-ghost cursor-pointer">查看相關名詞</button>
       </div>
-      <div id="${uid}-fb" class="hidden rounded-xl p-3.5 text-xs sm:text-sm leading-relaxed space-y-2"></div>
+      <div id="${uid}-fb" aria-live="polite" class="hidden rounded-xl p-3.5 text-xs sm:text-sm leading-relaxed space-y-2"></div>
     </div>
   `;
 }
@@ -9773,7 +9411,7 @@ function renderCalcDrillsPanel() {
     <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b ed-border">
       <div>
         <h3 class="text-lg font-bold ed-ink">六大領域：${CALC_DRILLS.length} 道實戰數字計算填答</h3>
-        <p class="text-xs sm:text-sm ed-soft mt-0.5">涵蓋期權、實質利率、ADR、FCF、ROE、EV、折舊、OCF、夏普比、1% 部位規模、質押追繳、4% FIRE、8.5% 股利抵減與二代健保。已完成 <strong class="ed-ink">${doneCnt} / ${CALC_DRILLS.length}</strong> 題。</p>
+        <p class="text-xs sm:text-sm ed-soft mt-0.5">含 54 堂系統課程的同題練習，兩處共用作答進度。已完成 <strong class="ed-ink">${doneCnt} / ${CALC_DRILLS.length}</strong> 題。</p>
       </div>
     </div>
     <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">${CALC_DRILLS.map(d => buildCalcCardHtml(d, 'tab-')).join('')}</div>
@@ -10228,7 +9866,7 @@ function jumpLectureSection(id) {
 }
 
 // Body content is plain text with three line prefixes. Keep formulas and cells escaped.
-function renderLectureBody(article) {
+function renderLectureBody(article, prefix = 'lecture') {
   const esc = escapeHtmlText;
   const headings = [];
   const paragraphs = [];
@@ -10237,7 +9875,7 @@ function renderLectureBody(article) {
     const line = lines[i];
     if (line.startsWith('#')) {
       const title = esc(line.slice(1));
-      const id = 'lecture-section-' + headings.length;
+      const id = prefix + '-section-' + headings.length;
       headings.push(`<button class="text-left ed-soft underline leading-relaxed" onclick="jumpLectureSection('${id}')">${title}</button>`);
       paragraphs.push(`<h2 id="${id}" tabindex="-1" class="text-xl font-bold ed-ink pt-4">${title}</h2>`);
     } else if (line.startsWith('=')) {
@@ -10262,14 +9900,14 @@ function renderLectureBody(article) {
       paragraphs.push(`<p class="ed-soft" style="line-height:2">${esc(line)}</p>`);
     }
   }
-  const contents = `<div id="lecture-toc" tabindex="-1" class="ed-subtle rounded-xl p-4 text-sm space-y-3">
+  const contents = `<div id="${prefix}-toc" tabindex="-1" class="ed-subtle rounded-xl p-4 text-sm space-y-3">
     ${article.scope ? `<p class="ed-soft leading-relaxed"><strong class="ed-ink">原文範圍</strong>　${esc(article.scope)}</p>` : ''}
     <details>
       <summary class="cursor-pointer ed-ink font-bold">章節目錄 · ${headings.length} 節</summary>
       <div class="grid sm:grid-cols-2 gap-3 mt-3">${headings.join('')}</div>
     </details>
   </div>`;
-  const up = '<button class="text-sm underline ed-soft" onclick="jumpLectureSection(\'lecture-toc\')">↑ 回到章節目錄</button>';
+  const up = `<button class="text-sm underline ed-soft" onclick="jumpLectureSection('${prefix}-toc')">↑ 回到章節目錄</button>`;
   return { body: paragraphs.join('') + up, contents };
 }
 
@@ -10312,19 +9950,25 @@ function renderReading() {
     </div>`;
 }
 
-function openReadingRoute() {
+function openStudyRoute() {
   closeTermModal();
-  if (location.hash === '#read' || location.hash.startsWith('#read/')) {
+  if (location.hash.startsWith('#course/')) {
+    const lesson = COURSES.find(c => c.id === 'c-' + location.hash.slice(8)) || COURSES[0];
+    currentCourseTrack = lesson.track;
+    currentCourseId = lesson.id;
+    switchView('courses');
+    jumpLectureSection('course-stage');
+  } else if (location.hash === '#read' || location.hash.startsWith('#read/')) {
     switchView('reading');
     window.scrollTo({top:0, behavior:'instant'});
-  } else if (currentView === 'reading') {
+  } else if (currentView === 'reading' || currentView === 'courses') {
     switchView('encyclopedia');
   }
 }
 
 chooseShelf(false, false);
 
-window.addEventListener('hashchange', openReadingRoute);
+window.addEventListener('hashchange', openStudyRoute);
 
 function practiceReading(id) {
   const article = readingFor(id);
@@ -11283,7 +10927,7 @@ applyFiltersAndRender();
 switchView('encyclopedia');
 startCustomQuiz('custom');
 isBootingApp = false;
-if (location.hash.startsWith('#read')) openReadingRoute();
+if (location.hash.startsWith('#read') || location.hash.startsWith('#course/')) openStudyRoute();
 initSyncAndPwa();
 </script>
 </body>

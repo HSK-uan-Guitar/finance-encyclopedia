@@ -4,9 +4,24 @@
 
 - **387 個核心名詞與主題**（41 個章節）
 - **351 組公式與步驟數值算例**
-- **30 堂系統化課程**
+- **54 堂系統化課程**
 - **73 筆標的速查資料庫**（美／台／歐 36 檔 ETF 並排 PK、18 檔代表個股、10 類基金、9 檔加密資產）
-- **10 大互動計算機＋5 個情境模擬＋3 份檢核表＋528 題實戰測驗（484 題選擇、8 題分錄、18 題計算、18 題案例）**
+- **10 大互動計算機＋5 個情境模擬＋3 份檢核表＋582 題實戰測驗（484 題選擇、8 題分錄、72 題計算、18 題案例）**
+
+## 系統課程
+
+| 領域 | 堂數 | 主要內容 |
+|---|---:|---|
+| [初級會計](https://hsk-uan-guitar.github.io/finance-encyclopedia/#course/acct-1) | 9 | 借貸、期末調整、存貨與減損、租賃、權益、銀行調節 |
+| [財報分析與估值](https://hsk-uan-guitar.github.io/finance-encyclopedia/#course/fin-1) | 8 | 從損益與周轉拆解獲利，再看折現、股利、回購與併購 |
+| [總體經濟](https://hsk-uan-guitar.github.io/finance-encyclopedia/#course/macro-1) | 7 | 景氣資料、通膨、殖利率、外匯、GDP、銀行與財政政策 |
+| [期貨、選擇權與籌碼](https://hsk-uan-guitar.github.io/finance-encyclopedia/#course/tx-1) | 10 | 結算、定價、流量、執行、避險與交易規則驗證 |
+| [資產配置與風險管理](https://hsk-uan-guitar.github.io/finance-encyclopedia/#course/port-1) | 9 | 績效衡量、ETF、債券、風險預算與生命週期配置 |
+| [個人理財與台灣稅務](https://hsk-uan-guitar.github.io/finance-encyclopedia/#course/wealth-1) | 11 | 家庭預算、股利與海外所得、購屋、保險、勞退、遺贈與提領 |
+
+54 堂課各含四節講解、數值表格、觀念自測與一題可輸入數字的練習。課內研讀引用站內既有專題，可摺疊或進入專題頁查閱來源與題組。觀念自測供自行核對，不計入 582 題。課程頁與實戰測驗共用計算題完成紀錄。
+
+課程資料位於 `courses-v5.js`。保留原 30 堂的 ID 與既有完成紀錄，新增的 24 堂獨立標記。編輯後在專案根目錄執行 `node check-study.cjs`，核對課程順序、題目答案、詞條、專題及離線清單。
 
 ## 台灣制度與延伸閱讀
 
