@@ -3,11 +3,11 @@ const assert = require('node:assert/strict');
 const { readFileSync } = require('node:fs');
 const { runInNewContext } = require('node:vm');
 const html = readFileSync('index.html', 'utf8');
-const study = readFileSync('study-v4.js', 'utf8') + '\n' + readFileSync('courses-v5.js', 'utf8');
+const study = readFileSync('study-v4.js', 'utf8') + '\n' + readFileSync('courses-v5.js', 'utf8') + '\n' + readFileSync('market-v7.js','utf8');
 const app = html.split('<script>')[1].split('</script>')[0];
 const scope = {};
 runInNewContext(study + app.split('const STORAGE_KEY')[0] + `
-  Object.assign(this, {COURSES, CHAPTERS, ALL_TERMS, TERM_MAP, QUIZ_BANK, FORMULA_GUIDE, READINGS,
+  Object.assign(this, {MARKET_QUESTIONS, MARKET_TOPICS, marketTopicFor, COURSES, CHAPTERS, ALL_TERMS, TERM_MAP, QUIZ_BANK, FORMULA_GUIDE, READINGS,
     STUDY_TERMS, STUDY_SOURCES, STUDY_QUESTIONS, JOURNAL_DRILLS, CALC_DRILLS, CASE_STUDIES});
 `, scope);
 const { COURSES, CHAPTERS, ALL_TERMS, TERM_MAP, QUIZ_BANK, FORMULA_GUIDE, READINGS,
@@ -45,7 +45,7 @@ assert(readFileSync('sw.js', 'utf8').includes("'./study-v4.js'"));
 console.log({ terms: counts[0], formulas: counts[1], articles: counts[2], exercises });
 
 const sw = readFileSync('sw.js', 'utf8');
-for (const file of ['study-v4.js', 'courses-v5.js', 'tax.js', 'rich-index.js', 'reader-v6.js']) {
+for (const file of ['study-v4.js', 'courses-v5.js', 'tax.js', 'rich-index.js', 'market-v7.js', 'offline-v7.js', 'reader-v7.js']) {
   assert(html.includes('./' + file) && sw.includes('./' + file), file);
 }
 const index = runInNewContext(readFileSync('rich-index.js', 'utf8') + '\nRICH_INDEX');
@@ -56,7 +56,7 @@ for (const [url, title, categories] of index) {
   assert(title.trim() && categories.length && categories.every(Boolean));
 }
 // Check every internal route without downloading any remote articles.
-const reader = runInNewContext(readFileSync('reader-v6.js', 'utf8') + '\nRichReader', { RICH_INDEX:index, URL });
+const reader = runInNewContext(readFileSync('reader-v7.js', 'utf8') + '\nRichReader', { RICH_INDEX:index, URL });
 const links = new Set();
 for (const [url] of index) {
   const hash = reader.hashFor(url);
@@ -127,10 +127,10 @@ console.log('Lecture sources, dedicated questions and tables passed.');
 const courseAnswers = {
   acct: [80+32-27, 36*8/12, 80*(35-36+3+2), 65-48+21, 950*1.08-50, 90+18+7-12, 78-300*.04, 480+.25*(120-40), 85+12-9],
   fin: [1000*.36-800*.4-15, (3650*8-2190*5)/365, 150*.8-900*.09, (720+200+60-80)/150, 200*1.02/.06, 300000/(150-90), (200*9+160*3)/12, 200-(880-760)],
-  macro: [(84+68/2)/2, 100*(1.071/1.05-1), 110-75, 312000/10400, 500+120-20+90+80-110, 36/(2000-1880)*100, 80/.4],
+  macro: [(84+68/2)/2, 100*(1.071/1.05-1), 110-75, 312000/10400, 500+120-20+90+80-110, 36/(2000-1880)*100, 80/.4, 2400000/160*32],
   tx: [(21200-20960)*150, 22000+245-160, (18000-17650-110-90)*50, 80*1.25-97, 20000+(30+100)/10, 19800-19250, 30*.4, 220-200-12+5, (2-.25*5)/.75, .4*120-.6*60-9],
-  port: [(200/160-1)*100, .84/.14, 800000*.0075/3, 60*.15+4, 100*6/(24+6), 100*(1.12*.95-1), 6*.004*100, 140*.55-72, .6*20+.4*10],
-  wealth: [(54-14)/5, Math.min(80000,1200000*.085), (900-750)*.2-22, 100*(15/50-6/40), (Math.sqrt(1.1025)-1)*100, 12000*.01+240, 1200-1100*.8+45, 250+360-110-200, (5-1.8)*30+6, (384-244)*.1-6, 60/1200>.04*1.2?60*.9:60]
+  port: [(200/160-1)*100, .84/.14, 800000*.0075/3, 60*.15+4, 100*6/(24+6), 100*(1.12*.95-1), 6*.004*100, 140*.55-72, .6*20+.4*10,90000*.98-100,(38.8+2.4-40)/40*100,500*12*.04/12],
+  wealth: [(54-14)/5, Math.min(80000,1200000*.085), (900-750)*.2-22, 100*(15/50-6/40), (Math.sqrt(1.1025)-1)*100, 12000*.01+240, 1200-1100*.8+45, 250+360-110-200, (5-1.8)*30+6, (384-244)*.1-6, 60/1200>.04*1.2?60*.9:60,20000*1.005-250,5*4+4800*.0025+8]
 };
 for (const [track,answers] of Object.entries(courseAnswers)) {
   const list = COURSES.filter(c => c.track === track);
@@ -152,8 +152,34 @@ for (const [track,answers] of Object.entries(courseAnswers)) {
     assert(d.steps && d.prompt && d.unit && Math.abs(d.answer-answers[i])<1e-6, c.id);
   });
 }
-assert.equal(COURSES.length,54);
+assert.equal(COURSES.length,60);
 assert.equal(new Set(COURSES.map(c => c.calc.prompt)).size,COURSES.length);
-assert.equal(CALC_DRILLS.length,72);
+assert.equal(CALC_DRILLS.length,78);
 assert(manifest.description.includes(COURSES.length+' 堂'));
-console.log('Course IDs, readings, tables and all 54 calculation answers passed.');
+console.log('Course IDs, readings, tables and all 60 calculation answers passed.');
+
+const {MARKET_QUESTIONS, MARKET_TOPICS, marketTopicFor} = scope;
+assert.equal(MARKET_TOPICS.length,25);
+assert.equal(MARKET_QUESTIONS.length,87);
+assert.equal(new Set(MARKET_QUESTIONS.map(q=>q.q)).size,87);
+const tags = new Set(MARKET_TOPICS.flatMap(t=>t.tags));
+const bySlug = index.map(([url])=>reader.fromHash(reader.hashFor(url)));
+for (const row of bySlug) {
+  assert(row.tags.every(tag=>tags.has(tag)),row.slug);
+  assert(MARKET_TOPICS.includes(marketTopicFor(row)),row.slug);
+}
+for (const t of MARKET_TOPICS) {
+  assert(bySlug.some(row=>marketTopicFor(row)===t), t.id);
+  assert(COURSES.find(c=>c.id===t.course), t.course);
+  const questions = MARKET_QUESTIONS.filter(q=>q.topic===t.id);
+  assert.equal(questions.filter(q=>!q.slug).length,3);
+  if (t.slug) {
+    assert.equal(marketTopicFor(bySlug.find(row=>row.slug===t.slug)), t);
+    assert.equal(questions.filter(q=>q.slug===t.slug).length,2);
+  }
+}
+for (const q of MARKET_QUESTIONS) {
+  assert(TERM_MAP[q.termId] && q.explain && q.options[q.ans],q.id);
+  assert.equal(new Set(q.options).size,4);
+}
+console.log('All 81 tags mapped to 25 topics, with 75 topic and 12 article questions.');

@@ -40,7 +40,7 @@ const RichReader = (() => {
     return el;
   };
 
-  function imageFor(node) {
+  function imageFor(node,resolve) {
     const src = node.getAttribute('data-src') || node.getAttribute('src');
     if (!src) return null;
     let url;
@@ -58,14 +58,16 @@ const RichReader = (() => {
       img.height = node.height;
     }
     img.addEventListener('error', () => img.replaceWith(make('span','ed-muted text-xs','圖片未載入 · ' + img.alt)));
-    img.src = url.href;
+    const source = resolve(url.href);
+    if (!source) return make('span','ed-muted text-xs','圖片未下載 · ' + img.alt);
+    img.src = source;
     return img;
   }
 
   // Parse in an inert template. Never insert the source nodes or copy raw attributes.
   const drop = new Set('script style noscript template iframe object embed form input button select textarea nav svg math canvas audio video link base meta'.split(' '));
   const keep = new Set('p br blockquote h2 h3 h4 h5 h6 strong em b i s del sup sub code pre ul ol li figure figcaption table thead tbody tfoot tr td th caption hr dl dt dd div'.split(' '));
-  function format(html, entry) {
+  function format(html, entry, resolve) {
     const parsed = make('template');
     parsed.innerHTML = html;
     const content = make('div', 'rich-prose');
@@ -79,7 +81,7 @@ const RichReader = (() => {
       const tag = node.localName;
       if (drop.has(tag) || node.hasAttribute('hidden') || node.id === 'ez-toc-container') return;
       if (tag === 'img') {
-        const img = imageFor(node);
+        const img = imageFor(node,resolve);
         if (img) parent.append(img);
         return;
       }
@@ -133,9 +135,12 @@ const RichReader = (() => {
     return result;
   }
 
+  let objectUrls = [];
   function stop() {
     pending?.abort();
     pending = null;
+    for (const url of objectUrls) URL.revokeObjectURL(url);
+    objectUrls = [];
   }
 
   function backLink() {
@@ -144,50 +149,154 @@ const RichReader = (() => {
     return a;
   }
 
-  async function open(entry, detail) {
+  async function fetchPost(entry, signal) {
+    if (!navigator.onLine) throw new Error('offline');
+    const controller = new AbortController();
+    const cancel = () => controller.abort();
+    signal?.addEventListener('abort',cancel,{once:true});
+    const timer = setTimeout(cancel,25000);
+    try {
+      const api = base + '/wp-json/wp/v2/' + entry.type + '?slug=' +
+        encodeURIComponent(entry.slug) + '&_fields=title,link,content,modified';
+      const response = await fetch(api, {
+        signal:controller.signal, credentials:'omit', cache:'no-store', referrerPolicy:'no-referrer', redirect:'error'
+      });
+      if (!response.ok) throw new Error('http-'+response.status);
+      const data = await response.json();
+      const post = data.find(p => slugOf(p.link) === entry.slug);
+      if (!post || post.content?.protected || typeof post.content?.rendered !== 'string') throw new Error('unavailable');
+      const html = post.content.rendered;
+      const sources = new Set();
+      // Validate renderability and collect only the same allowlisted images the reader will display.
+      format(html,entry,src => { sources.add(src); return ''; });
+      const title = make('template');
+      title.innerHTML = typeof post.title?.rendered === 'string' ? post.title.rendered : '';
+      return {slug:entry.slug, title:title.content.textContent.trim() || entry.title, html,
+        modified:post.modified?.match(/^\d{4}-\d{2}-\d{2}/)?.[0] || '',
+        sources:[...sources], images:new Map(), savedAt:Date.now()};
+    } finally {
+      clearTimeout(timer);
+      signal?.removeEventListener('abort',cancel);
+    }
+  }
+
+  async function download(entry, photos, signal) {
+    const previous = await RichOffline.get(entry.slug);
+    if (signal.aborted) return;
+    if (previous && (!photos || previous.images.size === previous.sources.length)) return;
+    const post = previous || await fetchPost(entry,signal);
+    if (!signal.aborted) await RichOffline.save(post,photos,signal);
+  }
+
+  function storagePanel(entry,post,panel,detail,controller) {
+    const store = RichOffline;
+    const message = make('div','text-sm ed-soft leading-relaxed');
+    message.setAttribute('role','status');
+    const buttons = make('div','flex gap-3 flex-wrap text-sm');
+    panel.replaceChildren(message,buttons);
+    const button = (text,action) => {
+      const btn = make('button','underline ed-ink',text);
+      btn.onclick = action;
+      buttons.append(btn);
+    };
+    function paint(note='') {
+      if (controller !== pending) return;
+      buttons.replaceChildren();
+      const info = store.books.get(entry.slug);
+      const busy = store.jobs.get(entry.slug);
+      const summary = info ? store.label(info)+(info.total && !info.pictures ? ' · '+info.total+' 張圖未存' : '')+' · '+store.size(info.bytes)+' · '+new Date(info.savedAt).toLocaleDateString('zh-TW') : '';
+      message.textContent = note || (busy ? '正在儲存到這台裝置…' : summary || '本機尚未儲存這篇文章。');
+      if (busy) {
+        busy.then(() => paint(), () => paint(store.books.has(entry.slug) ? '本機仍有副本，更新未完成。請檢查空間。' : '無法儲存，請檢查裝置空間與網站資料權限。'));
+        return;
+      }
+      if (info) {
+        if (info.pictures < info.total) button('補存圖片',async () => {
+          if (!navigator.onLine) return paint('連線後才能補存圖片，正文已可離線閱讀。');
+          const saved = await store.get(entry.slug).catch(() => null);
+          if (!saved || controller !== pending) return;
+          store.save(saved,true).catch(() => {});
+          paint();
+        });
+        if (info.pictures) button('只留文字與表格',() => {
+          store.save({...post,images:new Map()},false).catch(() => {});
+          paint();
+        });
+        button('更新原文',() => open(entry,detail,true));
+        button('移除下載', async () => {
+          if (!confirm('移除本機的這篇文章與圖片？學習紀錄會保留。')) return;
+          try { await store.remove(entry.slug); paint('已移除本機下載，學習紀錄已保留。'); }
+          catch { paint('無法移除，請稍後重試。'); }
+        });
+      } else {
+        button('儲存到本機',() => {
+          store.save(post,store.pictures).catch(() => {});
+          paint();
+        });
+      }
+    }
+    return paint;
+  }
+
+  async function open(entry, detail, refresh=false) {
     stop();
     const controller = new AbortController();
     pending = controller;
     const header = make('div','space-y-3');
     const title = make('h1','text-2xl sm:text-3xl ed-ink font-bold leading-snug',entry.title);
     const date = make('p','text-xs ed-muted');
+    const panel = make('div','ed-subtle rounded-xl p-3 space-y-2');
     header.append(make('div','text-sm ed-muted','Mr.Market 市場先生 · ' + entry.tags.join(' · ')), title, date);
-    const status = make('div','rounded-xl p-4 ed-subtle text-sm ed-soft','正在讀取市場先生原文…');
+    const status = make('div','rounded-xl p-4 ed-subtle text-sm ed-soft','正在讀取文章…');
     status.setAttribute('role','status');
     const footer = make('div','border-t ed-border pt-4 space-y-3 text-sm ed-muted');
     footer.append(make('p', '', '原文與圖片著作權歸原作者及各權利人所有。閱讀模式省略站外連結、影片及互動元件。'),
       make('p','text-xs','來源　' + decodeURIComponent(entry.url)), backLink());
-    detail.replaceChildren(backLink(), header, status, footer);
-    const timer = setTimeout(() => controller.abort(), 25000);
+    const lesson = make('div','space-y-3 border-t ed-border pt-5');
+    lesson.id = 'rich-practice';
+    lesson.tabIndex = -1;
+    renderRichPractice(entry,lesson);
+    detail.replaceChildren(backLink(), header, status, lesson, footer);
     try {
-      if (!navigator.onLine) throw new Error('offline');
-      const api = base + '/wp-json/wp/v2/' + entry.type + '?slug=' +
-        encodeURIComponent(entry.slug) + '&_fields=title,link,content,modified';
-      const response = await fetch(api, {
-        signal:controller.signal, credentials:'omit', cache:'no-store', referrerPolicy:'no-referrer', redirect:'error'
-      });
-      if (!response.ok) throw new Error('http');
-      const data = await response.json();
+      const saved = await RichOffline.get(entry.slug).catch(() => null);
       if (controller !== pending) return;
-      const post = data.find(p => slugOf(p.link) === entry.slug);
-      if (!post || post.content?.protected || typeof post.content?.rendered !== 'string') throw new Error('unavailable');
-      const body = format(post.content.rendered, entry);
-      if (typeof post.title?.rendered === 'string') {
-        const titleText = make('template');
-        titleText.innerHTML = post.title.rendered;
-        title.textContent = titleText.content.textContent.trim() || entry.title;
+      let post = saved;
+      let note = '';
+      if (!saved || refresh) {
+        try { post = await fetchPost(entry, controller.signal); }
+        catch (e) {
+          if (!saved) throw e;
+          note = '無法更新，仍顯示已下載的版本。';
+        }
       }
-      const modified = post.modified?.match(/^\d{4}-\d{2}-\d{2}/)?.[0];
-      date.textContent = (modified ? '原文更新 ' + modified + ' · ' : '') + '連線閱讀';
+      if (controller !== pending) return;
+      if (saved && post !== saved) {
+        for (const src of post.sources) if (saved.images.has(src)) post.images.set(src,saved.images.get(src));
+      }
+      const body = format(post.html,entry,src => {
+        const blob = post.images.get(src);
+        if (!blob) return navigator.onLine ? src : '';
+        const url = URL.createObjectURL(blob);
+        objectUrls.push(url);
+        return url;
+      });
+      title.textContent = post.title;
+      date.textContent = (post.modified ? '原文更新 ' + post.modified + ' · ' : '') + (post === saved ? '本機版本' : '連線閱讀');
+      header.append(panel);
+      const jump = make('button','text-sm ed-soft underline','前往主題練習與課程 ↓');
+      jump.onclick = () => jumpLectureSection('rich-practice');
+      header.append(jump);
       status.replaceWith(body);
       if (detail.querySelector('#rich-toc')) {
         const top = make('button','block underline','↑ 回到文章目錄');
         top.onclick = () => jumpLectureSection('rich-toc');
         footer.prepend(top);
       }
+      if (post !== saved && (saved || RichOffline.auto)) RichOffline.save(post,RichOffline.pictures).catch(() => {});
+      storagePanel(entry,post,panel,detail,controller)(note);
     } catch {
       if (controller !== pending) return;
-      status.textContent = !navigator.onLine ? '目前離線。原文需要網路，連線後可直接重試。' :
+      status.textContent = !navigator.onLine ? '這台裝置還沒有這篇文章。請連線下載後再離線閱讀。下方的練習和課程現在就能用。' :
         '暫時讀不到這篇原文。可能是網路逾時、原站調整文章或尚未提供公開內容。';
       const retry = make('button','ed-btn-primary px-4 py-2 rounded-lg text-sm','重新讀取');
       retry.onclick = () => open(entry, detail);
@@ -196,10 +305,7 @@ const RichReader = (() => {
       const actions = make('div','mt-3 flex items-center flex-wrap gap-4');
       actions.append(retry, local);
       status.append(actions);
-    } finally {
-      clearTimeout(timer);
-      if (controller === pending) pending = null;
     }
   }
-  return {fromHash, hashFor, open, stop};
+  return {fromHash, hashFor, open, stop, download};
 })();
