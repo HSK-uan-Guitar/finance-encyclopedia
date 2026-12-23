@@ -3,11 +3,11 @@ const assert = require('node:assert/strict');
 const { readFileSync } = require('node:fs');
 const { runInNewContext } = require('node:vm');
 const html = readFileSync('index.html', 'utf8');
-const study = readFileSync('study-v4.js', 'utf8') + '\n' + readFileSync('courses-v5.js', 'utf8') + '\n' + readFileSync('market-v7.js','utf8');
+const study = readFileSync('study-v4.js', 'utf8') + '\n' + readFileSync('courses-v5.js', 'utf8') + '\n' + readFileSync('market-v7.js','utf8') + '\n' + readFileSync('guides-v8.js','utf8');
 const app = html.split('<script>')[1].split('</script>')[0];
 const scope = {};
 runInNewContext(study + app.split('const STORAGE_KEY')[0] + `
-  Object.assign(this, {MARKET_QUESTIONS, MARKET_TOPICS, marketTopicFor, COURSES, CHAPTERS, ALL_TERMS, TERM_MAP, QUIZ_BANK, FORMULA_GUIDE, READINGS,
+  Object.assign(this, {MARKET_GUIDES, MARKET_QUESTIONS, MARKET_TOPICS, marketTopicFor, COURSES, CHAPTERS, ALL_TERMS, TERM_MAP, QUIZ_BANK, FORMULA_GUIDE, READINGS,
     STUDY_TERMS, STUDY_SOURCES, STUDY_QUESTIONS, JOURNAL_DRILLS, CALC_DRILLS, CASE_STUDIES});
 `, scope);
 const { COURSES, CHAPTERS, ALL_TERMS, TERM_MAP, QUIZ_BANK, FORMULA_GUIDE, READINGS,
@@ -45,7 +45,7 @@ assert(readFileSync('sw.js', 'utf8').includes("'./study-v4.js'"));
 console.log({ terms: counts[0], formulas: counts[1], articles: counts[2], exercises });
 
 const sw = readFileSync('sw.js', 'utf8');
-for (const file of ['study-v4.js', 'courses-v5.js', 'tax.js', 'rich-index.js', 'market-v7.js', 'offline-v7.js', 'reader-v7.js']) {
+for (const file of ['study-v4.js', 'courses-v5.js', 'tax.js', 'rich-index.js', 'market-v7.js', 'guides-v8.js', 'reader-v8.js']) {
   assert(html.includes('./' + file) && sw.includes('./' + file), file);
 }
 const index = runInNewContext(readFileSync('rich-index.js', 'utf8') + '\nRICH_INDEX');
@@ -56,7 +56,7 @@ for (const [url, title, categories] of index) {
   assert(title.trim() && categories.length && categories.every(Boolean));
 }
 // Check every internal route without downloading any remote articles.
-const reader = runInNewContext(readFileSync('reader-v7.js', 'utf8') + '\nRichReader', { RICH_INDEX:index, URL });
+const reader = runInNewContext(readFileSync('reader-v8.js', 'utf8') + '\nRichReader', { RICH_INDEX:index, URL });
 const links = new Set();
 for (const [url] of index) {
   const hash = reader.hashFor(url);
@@ -183,3 +183,19 @@ for (const q of MARKET_QUESTIONS) {
   assert.equal(new Set(q.options).size,4);
 }
 console.log('All 81 tags mapped to 25 topics, with 75 topic and 12 article questions.');
+
+const guides = scope.MARKET_GUIDES;
+assert.equal(guides.length,8);
+assert.equal(new Set(guides.map(g=>g.slug)).size,guides.length);
+assert.equal(new Set(guides.map(g=>g.course)).size,guides.length);
+for (const guide of guides) {
+  const entry = bySlug.find(row=>row.slug===guide.slug);
+  assert.equal(marketTopicFor(entry).course,guide.course);
+  assert(guide.refs.some(code=>STUDY_SOURCES[code].url === entry.url));
+  assert(guide.body.join('').length >= 1200,guide.id);
+  assert(guide.body.filter(x=>x.startsWith('#')).length>=5,guide.id);
+  assert(guide.body.some(x=>x.startsWith('|')),guide.id);
+  assert.equal(dedicated.filter(q=>q.reading===guide.id).length,3);
+}
+assert(!/RichOffline|offline-v7|rich-download|rich-pictures/.test(html+sw));
+console.log('All eight offline guides link to an online source, course and three original questions.');

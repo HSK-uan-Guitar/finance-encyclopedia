@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>財經百科</title>
-  <meta name="description" content="整合盤面期權籌碼、總體經濟、財報與初級會計、資產配置 ETF、個人理財與 73 檔標的資料庫的 387 詞互動學習 PWA App，含 55 篇專題、351 組公式算例、60 堂課程、10 大計算機、675 題題庫與 GitHub Gist 三端同步。" />
+  <meta name="description" content="整合盤面期權籌碼、總體經濟、財報與初級會計、資產配置 ETF、個人理財與 73 檔標的資料庫的 387 詞互動學習 PWA App，含 63 篇專題、351 組公式算例、60 堂課程、10 大計算機、699 題題庫與 GitHub Gist 三端同步。" />
   <meta name="theme-color" content="#120f1c" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -313,23 +313,19 @@
         <div class="ed-surface rounded-2xl p-5 space-y-4">
           <h1 class="text-2xl font-bold ed-ink">專題閱讀</h1>
           <div class="flex flex-wrap gap-2" role="group" aria-label="閱讀來源">
-          <button id="read-local" onclick="chooseShelf(false)" class="ed-btn-primary text-sm rounded-xl px-4 py-2" aria-pressed="true">站內專題 · 55</button>
+          <button id="read-local" onclick="chooseShelf(false)" class="ed-btn-primary text-sm rounded-xl px-4 py-2" aria-pressed="true">站內專題 · 63</button>
           <button id="read-remote" onclick="chooseShelf(true)" class="ed-btn-ghost text-sm rounded-xl px-4 py-2" aria-pressed="false">市場先生原文 · 2,404</button>
           </div>
           <p id="reading-caption" class="ed-soft text-sm">站內講義與專題附推導、算例和練習，可離線閱讀。台灣稅制專題查核至 2026 年 12 月 23 日。</p>
+          <details id="guide-menu" class="ed-subtle rounded-xl p-4 text-sm ed-ink">
+            <summary class="cursor-pointer font-semibold">投資與理財講義 · 8 篇可離線閱讀</summary>
+            <div id="guide-links" class="grid sm:grid-cols-2 gap-3 mt-4 leading-relaxed"></div>
+          </details>
           <div id="rich-library" class="hidden space-y-3">
-            <div class="flex flex-wrap items-center gap-2 text-sm">
-              <button id="rich-saved" class="ed-btn-ghost px-3 py-2 rounded-xl" aria-pressed="false" onclick="toggleRichSaved()">已下載</button>
-              <button id="rich-download" class="ed-btn-primary px-3 py-2 rounded-xl disabled:opacity-50" onclick="downloadRichPage()">下載本頁</button>
-              <span id="rich-usage" class="text-xs ed-muted"></span>
+            <div id="legacy-reader" class="hidden ed-subtle rounded-xl p-3 text-sm ed-soft">
+              <span role="status">這台裝置可能仍有舊版原文副本。</span>
+              <button class="underline font-semibold ed-ink">清除舊版原文與圖片</button>
             </div>
-            <label class="flex items-center gap-2 text-sm ed-soft"><input type="checkbox" id="rich-auto" onchange="RichOffline.auto=this.checked">開啟文章時自動儲存正文與表格</label>
-            <label class="flex items-center gap-2 text-sm ed-soft"><input type="checkbox" id="rich-pictures" onchange="RichOffline.pictures=this.checked">連圖片一起存（較占空間）</label>
-            <div id="rich-batch" class="text-sm ed-soft" role="status"></div>
-            <details class="ed-subtle rounded-xl p-3 text-sm ed-ink">
-              <summary class="cursor-pointer font-semibold">精讀 6 篇 · 專文練習與系統課程</summary>
-              <div id="rich-featured" class="mt-3 space-y-3"></div>
-            </details>
             <select id="rich-topic" aria-label="學習主題" onchange="changeRichTopic()" class="w-full rounded-xl border ed-border ed-subtle ed-ink text-sm p-3"></select>
             <div id="rich-study" class="flex flex-wrap items-center gap-3 text-sm"></div>
           </div>
@@ -375,7 +371,7 @@
               把理財規劃、經濟學、財報會計、資產配置與盤面期權串成一套投資系統
             </h1>
             <p class="text-sm sm:text-base ed-soft leading-relaxed">
-              <a class="font-bold underline" href="#read">讀 55 篇講義與專題，練習課後題 →</a><br>六大領域共 <span id="hero-total-count" class="font-semibold tabular-nums ed-ink">387</span> 個詞條，所有數值與比率均附 <strong class="ed-ink">清楚定義＋公式變數＋一步步計算範例</strong>。不想學的名詞可隨時點下方 <strong class="ed-ink">「自訂詞庫」</strong> 一鍵勾選隱藏（同步排除對應考題）。
+              <a class="font-bold underline" href="#read">讀 63 篇講義與專題，練習課後題 →</a><br>六大領域共 <span id="hero-total-count" class="font-semibold tabular-nums ed-ink">387</span> 個詞條，所有數值與比率均附 <strong class="ed-ink">清楚定義＋公式變數＋一步步計算範例</strong>。不想學的名詞可隨時點下方 <strong class="ed-ink">「自訂詞庫」</strong> 一鍵勾選隱藏（同步排除對應考題）。
             </p>
             <div class="flex flex-wrap items-center gap-2 pt-1 text-xs">
               <span class="ed-pill pill-tx">模組一・盤面期權與技術籌碼</span>
@@ -569,7 +565,7 @@
           <div>
             <h2 class="text-xl sm:text-2xl font-bold ed-ink">全方位實戰測驗與動手練習中心</h2>
             <p class="text-sm ed-soft mt-1">
-              共 <span id="quiz-total-active" class="font-semibold tabular-nums ed-ink">571</span> 題選擇題庫 ＋ <strong>8 題借貸分錄實作</strong> ＋ <strong>78 題數字計算填答</strong> ＋ <strong>6 大綜合情境案例（18 小題）</strong>（合計 <span id="quiz-total-all">675</span> 題練習）。
+              共 <span id="quiz-total-active" class="font-semibold tabular-nums ed-ink">595</span> 題選擇題庫 ＋ <strong>8 題借貸分錄實作</strong> ＋ <strong>78 題數字計算填答</strong> ＋ <strong>6 大綜合情境案例（18 小題）</strong>（合計 <span id="quiz-total-all">699</span> 題練習）。
             </p>
           </div>
           <div class="flex items-center gap-2.5 text-xs shrink-0">
@@ -590,7 +586,7 @@
 
         <!-- 4 Practice Format Tabs -->
         <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-2 pt-3 border-t ed-border">
-          <button onclick="selectQuizSubtab('mcq')" id="qsub-mcq" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold ed-btn-ghost cursor-pointer text-left sm:text-center">1. 精選選擇題庫（571 題）</button>
+          <button onclick="selectQuizSubtab('mcq')" id="qsub-mcq" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold ed-btn-ghost cursor-pointer text-left sm:text-center">1. 精選選擇題庫（595 題）</button>
           <button onclick="selectQuizSubtab('journal')" id="qsub-journal" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold ed-btn-ghost cursor-pointer text-left sm:text-center">2. 初會借貸分錄實作（8 題）</button>
           <button onclick="selectQuizSubtab('calc')" id="qsub-calc" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold ed-btn-ghost cursor-pointer text-left sm:text-center">3. 實戰數字計算填答（78 題）</button>
           <button onclick="selectQuizSubtab('cases')" id="qsub-cases" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold ed-btn-ghost cursor-pointer text-left sm:text-center">4. 微型綜合情境診斷（6 案）</button>
@@ -914,8 +910,8 @@
 <script src="./tax.js"></script>
 <script src="./rich-index.js"></script>
 <script src="./market-v7.js"></script>
-<script src="./offline-v7.js"></script>
-<script src="./reader-v7.js"></script>
+<script src="./guides-v8.js"></script>
+<script src="./reader-v8.js"></script>
 <script>
 const CHAPTERS = [
   { id: 'tx-futures', domain: 'tx', name: '1.1 期貨合約與量價' },
@@ -7033,7 +7029,10 @@ function toggleTheme() {
 }
 
 function switchView(view) {
-  if (currentView === 'reading' && view !== 'reading') RichReader.stop();
+  if (currentView === 'reading' && view !== 'reading') {
+    RichReader.stop();
+    document.getElementById('reading-detail').replaceChildren();
+  }
   if ((currentView === 'reading' && view !== 'reading' && location.hash.startsWith('#read')) ||
       (currentView === 'courses' && view !== 'courses' && location.hash.startsWith('#course/'))) {
     history.replaceState(null, '', location.pathname + location.search);
@@ -9163,8 +9162,8 @@ function renderCoursesView() {
   const study = renderLectureBody(reading, 'case-reading');
   const terms = lesson.terms.filter(id => !getHiddenSet().has(id)).map(id => TERM_MAP[id]);
   const mark = `<button data-complete onclick="toggleCourseComplete('${lesson.id}')" class="px-3 py-2 rounded-lg text-sm ed-btn-ghost"></button>`;
-  const market = MARKET_TOPICS.find(t => t.course === lesson.id && t.slug);
-  const source = market && richRows.find(row => row.slug === market.slug);
+  const guide = MARKET_GUIDES.find(g => g.course === lesson.id);
+  const source = guide && richRowsBySlug.get(guide.slug);
   const link = c => '#course/' + c.id.slice(2);
   const back = track[idx-1], next = track[idx+1];
   const openReading = a => `<a class="block underline text-sm leading-relaxed ed-soft" href="#read/${a.id}">${esc(a.title)} →</a>`;
@@ -9198,8 +9197,9 @@ function renderCoursesView() {
       </div>
     </details>
     ${source ? `<div class="space-y-2 text-sm ed-soft">
-      <h2 class="ed-ink font-bold">市場先生延伸閱讀與專文練習</h2>
-      <a href="${source.hash}" class="underline">${esc(source.title)} →</a>
+      <h2 class="ed-ink font-bold">延伸講義與市場先生原文</h2>
+      <a href="#read/${guide.id}" class="block underline">離線講義 · ${esc(guide.title)} →</a>
+      <a href="${source.hash}" class="block underline">線上原文 · ${esc(source.title)} →</a>
       <p class="text-xs">講義和例題由財經百科編寫。使用自訂數據，實際費率及優惠請以合約為準。</p>
     </div>` : ''}
     <div id="course-practice" tabindex="-1" class="space-y-4">
@@ -9779,7 +9779,7 @@ function sourceLink(code) {
   const chapter = num && !STUDY_SOURCES[code] && !ref.url ? ` 第 ${num} 章` : '';
   const label = escapeHtmlText(ref.label + chapter);
   const reader = ref.url && RichReader.hashFor(ref.url);
-  if (reader) return `<a class="underline" href="${reader}">${label} · App 內閱讀</a>`;
+  if (reader) return `<a class="underline" href="${reader}">${label} · App 內連網閱讀</a>`;
   return ref.url
     ? `<a class="underline" href="${ref.url}" target="_blank" rel="noopener noreferrer">${label} ↗</a>`
     : label;
@@ -9790,6 +9790,7 @@ function readingFor(id) {
 }
 
 function readingQuestions(article) {
+  if (article.slug) return getActiveQuizBank().filter(q => q.reading === article.id);
   return getActiveQuizBank().filter(q => !q.topic && article.terms.includes(q.termId) && (!q.reading || q.reading === article.id));
 }
 
@@ -9807,14 +9808,54 @@ const readingCategory = document.getElementById('reading-category');
 const caption = document.getElementById('reading-caption');
 const localCaption = caption.textContent;
 const richTopic = document.getElementById('rich-topic');
-const richSaved = document.getElementById('rich-saved');
-const richDownload = document.getElementById('rich-download');
 const richRows = RICH_INDEX.map(row => RichReader.fromHash(RichReader.hashFor(row[0])));
+const richRowsBySlug = new Map(richRows.map(row => [row.slug,row]));
 const extraPage = RichReader.fromHash('#read/rich01/blog-page_5');
 for (const entry of [...richRows,extraPage]) entry.topic = marketTopicFor(entry);
-let visiblePage = [];
-let batch = null;
-let savedOnly = false;
+for (const guide of MARKET_GUIDES) {
+  const entry = richRowsBySlug.get(guide.slug);
+  entry.guide = guide;
+  const link = document.createElement('a');
+  link.className = 'block underline';
+  link.href = '#read/'+guide.id;
+  link.textContent = guide.title;
+  document.getElementById('guide-links').append(link);
+}
+
+// Version 7 kept article copies in a separate database. Never open or read those copies.
+async function offerReaderCleanup() {
+  const box = document.getElementById('legacy-reader');
+  const notice = box.querySelector('span');
+  const button = box.querySelector('button');
+  const name = 'finance-encyclopedia-reader';
+  if (!('indexedDB' in window)) return;
+  try {
+    if (indexedDB.databases && !(await indexedDB.databases()).some(db => db.name === name)) return;
+  } catch { /* Browsers may restrict database enumeration. */ }
+  box.classList.remove('hidden');
+  button.onclick = () => {
+    if (!confirm('清除這台裝置上舊版儲存的所有市場先生原文和圖片？包含手動儲存的文章。書籤與學習進度會保留。')) return;
+    const failed = () => {
+      notice.textContent = '無法清除，請檢查網站儲存權限再試。';
+      button.disabled = false;
+    };
+    button.disabled = true;
+    try {
+      const request = indexedDB.deleteDatabase(name);
+      request.onblocked = () => { notice.textContent = '請先關閉其他仍在使用舊版的財經百科分頁。'; };
+      request.onerror = failed;
+      request.onsuccess = () => {
+        try {
+          localStorage.removeItem('finance-reader-images');
+          localStorage.removeItem('finance-reader-auto');
+        } catch {}
+        button.remove();
+        notice.textContent = '已清除舊版原文與圖片，書籤和進度已保留。';
+      };
+    } catch { failed(); }
+  };
+}
+offerReaderCleanup();
 
 richTopic.add(new Option('全部學習主題 · 25 類',''));
 for (const group of new Set(MARKET_TOPICS.map(t => t.group))) {
@@ -9826,18 +9867,6 @@ for (const group of new Set(MARKET_TOPICS.map(t => t.group))) {
   }
   richTopic.append(opt);
 }
-for (const topic of MARKET_TOPICS.filter(t => t.slug)) {
-  const article = richRows.find(row => row.slug === topic.slug);
-  const course = COURSES.find(c => c.id === topic.course);
-  const row = document.createElement('div');
-  row.className = 'border-t ed-border pt-2 leading-relaxed space-y-1';
-  row.innerHTML = `<a class="block underline" href="${article.hash}">${escapeHtmlText(article.title)}</a>
-    <a class="block ed-soft underline" href="#course/${course.id.slice(2)}">課程 · ${escapeHtmlText(course.title)} →</a>`;
-  document.getElementById('rich-featured').append(row);
-}
-document.getElementById('rich-auto').checked = RichOffline.auto;
-document.getElementById('rich-pictures').checked = RichOffline.pictures;
-
 function richStudyLinks(topic,entry) {
   const course = COURSES.find(c => c.id === topic.course);
   const links = document.createDocumentFragment();
@@ -9889,72 +9918,6 @@ function changeRichTopic() {
   filterReadings();
 }
 
-function toggleRichSaved() {
-  savedOnly = !savedOnly;
-  richSaved.setAttribute('aria-pressed',String(savedOnly));
-  richSaved.classList.toggle('ed-tab-active',savedOnly);
-  if (savedOnly) {
-    richTopic.value = '';
-    readingInput.value = '';
-    changeRichTopic();
-  } else filterReadings();
-}
-
-function refreshRichStatus() {
-  const books = RichOffline.books;
-  richSaved.textContent = (savedOnly ? '✓ 只看已下載' : '已下載')+' · '+books.size;
-  const bytes = Array.from(books.values()).reduce((sum,row) => sum+row.bytes,0);
-  document.getElementById('rich-usage').textContent = '本機內容約 '+RichOffline.size(bytes);
-  for (const el of document.querySelectorAll('#reading-grid [data-slug]')) {
-    el.textContent = RichOffline.jobs.has(el.dataset.slug) ? '儲存中…' : RichOffline.label(books.get(el.dataset.slug));
-  }
-  richDownload.disabled = !batch && !visiblePage.length;
-  richDownload.textContent = batch ? '停止下載' : '下載本頁 · '+visiblePage.length+' 篇';
-}
-window.addEventListener('librarychange',refreshRichStatus);
-RichOffline.ready.then(ok => {
-  if (!ok) document.getElementById('rich-batch').textContent = '網站儲存空間無法使用，仍可連線閱讀。';
-  if (remoteShelf && savedOnly) filterReadings();
-  refreshRichStatus();
-});
-
-async function downloadRichPage() {
-  if (batch) { batch.abort(); return; }
-  const status = document.getElementById('rich-batch');
-  if (!navigator.onLine) { status.textContent = '下載需要網路，已儲存的文章可直接閱讀。'; return; }
-  const list = visiblePage.slice();
-  const photos = RichOffline.pictures;
-  const controller = new AbortController();
-  batch = controller;
-  refreshRichStatus();
-  let done = 0, missing = 0, failed = 0, reason = '';
-  try {
-    for (const entry of list) {
-      if (controller.signal.aborted || !navigator.onLine) break;
-      status.textContent = '本頁進度 '+(done+failed)+' / '+list.length+'，請保持 App 開啟。';
-      try {
-        await RichReader.download(entry,photos,controller.signal);
-        const row = RichOffline.books.get(entry.slug);
-        if (!row) { if (controller.signal.aborted) break; failed++; continue; }
-        if (photos && row.pictures < row.total) missing++;
-        done++;
-      } catch (error) {
-        if (controller.signal.aborted) break;
-        failed++;
-        if (error.name === 'QuotaExceededError') { reason = '裝置空間不足。'; break; }
-        if (error.message === 'http-429') { reason = '原站目前限制請求，請稍後再試。'; break; }
-      }
-    }
-  } finally {
-    batch = null;
-    refreshRichStatus();
-    status.textContent = (reason || (controller.signal.aborted || !navigator.onLine ? '下載已停止。' : '')) +
-      '本頁可離線閱讀 '+done+' / '+list.length+' 篇。'+(missing ? missing+' 篇圖片未齊。' : '')+
-      (failed ? failed+' 篇下載失敗，重試會略過已存的內容。' : '');
-    if (savedOnly) filterReadings();
-  }
-}
-
 function chooseShelf(external, syncRoute = true) {
   if (syncRoute) history.replaceState(null, '', external ? '#read/rich01' : '#read');
   catalogReturn = null;
@@ -9968,7 +9931,7 @@ function chooseShelf(external, syncRoute = true) {
     button.setAttribute('aria-pressed',String(selected));
   }
   caption.textContent = external
-    ? '可選主題後整頁下載，每頁最多 24 篇。下載只存在這台裝置，清除網站資料會移除副本。'
+    ? '原文與圖片需連網，在 App 內閱讀，不保存離線副本。下方的站內講義與練習可離線使用。'
     : localCaption;
   document.getElementById('lecture-links').classList.toggle('hidden',external);
   document.getElementById('tax-links').classList.toggle('hidden',external);
@@ -9987,7 +9950,7 @@ function showCatalogPage(page) {
   const nav = document.getElementById('catalog-nav');
   grid.replaceChildren();
   page = Math.max(0, Math.min(page, Math.ceil(count/size)-1));
-  visiblePage = catalogMatches.slice(page*size,(page+1)*size);
+  const visiblePage = catalogMatches.slice(page*size,(page+1)*size);
   for (const {url,title,tags,slug,topic:subject} of visiblePage) {
     const card = document.createElement('a');
     card.href = RichReader.hashFor(url);
@@ -9999,15 +9962,14 @@ function showCatalogPage(page) {
     const badge = document.createElement('div');
     badge.className = 'text-xs font-semibold';
     badge.style.color = 'var(--ed-accent)';
-    badge.dataset.slug = slug;
+    badge.textContent = richRowsBySlug.get(slug).guide ? '線上原文 · 附離線講義' : '線上原文';
     const heading = document.createElement('h2');
     heading.className = 'font-bold ed-ink leading-relaxed break-words';
     heading.textContent = title;
     card.append(topic,heading,badge);
     grid.append(card);
   }
-  refreshRichStatus();
-  if (!count) grid.textContent = savedOnly ? '沒有符合的下載。切回全部文章，連線開啟或下載想看的內容。' : '沒有符合的原文，請調整搜尋或分類。';
+  if (!count) grid.textContent = '沒有符合的原文，請調整搜尋或分類。';
   nav.replaceChildren();
   if (!count) return;
   const pages = Math.ceil(count/size);
@@ -10042,9 +10004,8 @@ function filterReadings(page = 0) {
     const box = document.getElementById('rich-study');
     box.replaceChildren();
     if (topic) box.append(richStudyLinks(topic,null));
-    const source = savedOnly ? [...richRows,extraPage] : richRows;
-    catalogMatches = source.filter(({title,tags,topic,slug}) =>
-      (!savedOnly || RichOffline.books.has(slug)) && (!richTopic.value || richTopic.value === topic.id) &&
+    catalogMatches = richRows.filter(({title,tags,topic}) =>
+      (!richTopic.value || richTopic.value === topic.id) &&
       (!category || tags.includes(category)) && [title,...tags,topic.title,topic.group].join(' ').toLowerCase().includes(query));
     total.textContent = catalogMatches.length.toLocaleString() + ' 篇原文';
     showCatalogPage(page);
@@ -10155,6 +10116,7 @@ function renderReading() {
       <span>${readingProgress(article)}</span>
     </div>
     <h1 class="text-2xl sm:text-3xl ed-ink font-bold leading-snug">${article.title}</h1>
+    ${article.slug ? `<div class="text-sm ed-soft leading-relaxed">財經百科原創講義 · 文末附練習與線上原文<br><a class="underline" href="#course/${article.course.slice(2)}">搭配課程 · ${escapeHtmlText(COURSES.find(c=>c.id===article.course).title)} →</a></div>` : ''}
     ${article.checked ? '<p class="text-xs ed-muted">制度查核日 ' + article.checked + ' · 文末附主管機關資料，請按適用年度核對。</p>' : ''}
     ${contents}
     ${body}
