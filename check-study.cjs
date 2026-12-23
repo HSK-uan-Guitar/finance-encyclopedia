@@ -3,7 +3,7 @@ const assert = require('node:assert/strict');
 const { readFileSync } = require('node:fs');
 const { runInNewContext } = require('node:vm');
 const html = readFileSync('index.html', 'utf8');
-const study = readFileSync('study-v3.js', 'utf8');
+const study = readFileSync('study-v4.js', 'utf8');
 const app = html.split('<script>')[1].split('</script>')[0];
 const scope = {};
 runInNewContext(study + app.split('const STORAGE_KEY')[0] + `
@@ -41,11 +41,11 @@ const exercises = QUIZ_BANK.length + JOURNAL_DRILLS.length + CALC_DRILLS.length
 const counts = [ALL_TERMS.length, Object.keys(FORMULA_GUIDE).length, READINGS.length, exercises];
 const manifest = JSON.parse(readFileSync('manifest.webmanifest', 'utf8'));
 for (const count of counts) assert(manifest.description.includes(String(count)), count);
-assert(readFileSync('sw.js', 'utf8').includes("'./study-v3.js'"));
+assert(readFileSync('sw.js', 'utf8').includes("'./study-v4.js'"));
 console.log({ terms: counts[0], formulas: counts[1], articles: counts[2], exercises });
 
 const sw = readFileSync('sw.js', 'utf8');
-for (const file of ['study-v3.js', 'tax.js', 'rich-index.js']) {
+for (const file of ['study-v4.js', 'tax.js', 'rich-index.js']) {
   assert(html.includes('./' + file) && sw.includes('./' + file), file);
 }
 const index = runInNewContext(readFileSync('rich-index.js', 'utf8') + '\nRICH_INDEX');
@@ -81,3 +81,26 @@ for (const [year,kind,gross,less,due] of [
   [116,'estate',14920000+120000000,0,15568500],[116,'gift',2730000+60000000,0,7784000]
 ]) assert.equal(tax.transfer(year,kind,gross,less).tax,due);
 console.log('Catalog, article quizzes, income tax, dividends, NHI, estate and gift checks passed.');
+
+for (const ref of ['E','G','L']) {
+  const lectures = READINGS.filter(a => a.scope && a.refs.includes(ref));
+  assert.equal(lectures.length, ref === 'E' ? 3 : 1);
+  for (const a of lectures) {
+    assert(a.body.join('').length >= 1600, a.id);
+    assert(dedicated.filter(q => q.reading === a.id).length >= 4, a.id);
+    assert(a.body.some(x => x.startsWith('|')), a.id);
+  }
+}
+for (const a of READINGS) {
+  let cols = 0;
+  assert(a.body.some(x => x.startsWith('=')), a.id);
+  for (const line of a.body) {
+    if (line.startsWith('|')) {
+      const count = line.split('|').length - 1;
+      assert(count > 1 && (!cols || cols === count), a.id);
+      cols = count;
+    } else cols = 0;
+  }
+}
+assert(!STUDY_TERMS.some(t => /^E\d/.test(t.source) && !['E1','E2','E3'].includes(t.source)));
+console.log('Lecture sources, dedicated questions and tables passed.');
