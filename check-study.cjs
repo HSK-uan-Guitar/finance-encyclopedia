@@ -45,7 +45,7 @@ assert(readFileSync('sw.js', 'utf8').includes("'./study-v4.js'"));
 console.log({ terms: counts[0], formulas: counts[1], articles: counts[2], exercises });
 
 const sw = readFileSync('sw.js', 'utf8');
-for (const file of ['study-v4.js', 'courses-v5.js', 'tax.js', 'rich-index.js']) {
+for (const file of ['study-v4.js', 'courses-v5.js', 'tax.js', 'rich-index.js', 'reader-v6.js']) {
   assert(html.includes('./' + file) && sw.includes('./' + file), file);
 }
 const index = runInNewContext(readFileSync('rich-index.js', 'utf8') + '\nRICH_INDEX');
@@ -55,6 +55,24 @@ for (const [url, title, categories] of index) {
   assert.equal(new URL(url).origin, 'https://rich01.com');
   assert(title.trim() && categories.length && categories.every(Boolean));
 }
+// Check every internal route without downloading any remote articles.
+const reader = runInNewContext(readFileSync('reader-v6.js', 'utf8') + '\nRichReader', { RICH_INDEX:index, URL });
+const links = new Set();
+for (const [url] of index) {
+  const hash = reader.hashFor(url);
+  assert(hash?.startsWith('#read/rich01/'), url);
+  assert.equal(reader.fromHash(hash).url, url);
+  links.add(hash);
+}
+assert.equal(links.size, index.length);
+for (const ref of Object.values(STUDY_SOURCES)) {
+  if (ref.url?.startsWith('https://rich01.com/')) assert(reader.hashFor(ref.url), ref.url);
+}
+assert(!reader.fromHash('#read/rich01/unknown-article'));
+assert(!reader.fromHash('#read/rich01/%'));
+assert(!reader.hashFor('https://example.org/dif-retire-insurance/'));
+assert.equal(reader.fromHash(reader.hashFor('https://rich01.com/blog-page_5/')).type,'pages');
+console.log('Reader routes passed for all', links.size, 'titles and the Rich01 references.');
 const dedicated = STUDY_QUESTIONS.filter(q => q.reading);
 assert.equal(new Set(dedicated.map(q => q.reading)).size, READINGS.length);
 for (const q of dedicated) {

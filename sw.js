@@ -1,4 +1,4 @@
-const CACHE_NAME = 'finance-encyclopedia-v5';
+const CACHE_NAME = 'finance-encyclopedia-v6';
 const APP_SHELL = [
   './',
   './index.html',
@@ -6,6 +6,7 @@ const APP_SHELL = [
   './courses-v5.js',
   './tax.js',
   './rich-index.js',
+  './reader-v6.js',
   './manifest.webmanifest',
   './icon.svg',
   './icon-192.png',
@@ -47,8 +48,8 @@ self.addEventListener('fetch', (event) => {
   if (req.method !== 'GET') return;
 
   const url = new URL(req.url);
-  // Never cache GitHub API sync traffic
-  if (url.hostname === 'api.github.com') return;
+  // Remote articles, images and sync traffic must not enter the offline cache.
+  if (url.origin !== self.location.origin && !CDN_ASSETS.includes(url.href)) return;
 
   // Network-first for HTML pages so pushed updates arrive immediately when online, with offline cache fallback
   if (req.mode === 'navigate' || url.pathname.endsWith('.html') || url.pathname.endsWith('/')) {

@@ -214,6 +214,24 @@
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 
     .tabular-nums { font-variant-numeric: tabular-nums; }
+    /* Rich01 reader. The source page's CSS and scripts never run here. */
+    .rich-prose { color:var(--ed-ink-soft); font-size:1.04rem; line-height:1.95; }
+    .rich-prose :is(p,ul,ol,blockquote,figure,pre,dl,.rich-table) { margin:1.1em 0; }
+    .rich-prose :is(h2,h3,h4,h5,h6) { font-size:1.15em; font-weight:700; line-height:1.5; color:var(--ed-ink); margin:1.6em 0 .65em; }
+    .rich-prose h2 { font-size:1.35em; }
+    .rich-prose strong { color:var(--ed-ink); }
+    .rich-prose a { text-decoration:underline; text-underline-offset:3px; color:var(--ed-accent); }
+    .rich-prose img { display:block; max-width:100%; height:auto; margin:1rem auto; border-radius:.65rem; }
+    .rich-prose figcaption { font-size:.85em; color:var(--ed-muted); text-align:center; }
+    .rich-prose blockquote { background:var(--ed-bg-subtle); border-left:3px solid var(--ed-accent); padding:.1rem 1rem; }
+    .rich-prose ul { list-style:disc; padding-left:1.5em; }
+    .rich-prose ol { list-style:decimal; padding-left:1.5em; }
+    .rich-prose li { margin:.45rem 0; }
+    .rich-prose pre { white-space:pre-wrap; }
+    .rich-table { max-width:100%; overflow-x:auto; border:1px solid var(--ed-border); border-radius:.75rem; }
+    .rich-table table { font-size:.9em; line-height:1.7; width:100%; font-variant-numeric:tabular-nums; }
+    .rich-table :is(th,td) { padding:.65rem .8rem; min-width:6.5rem; border:1px solid var(--ed-border); vertical-align:top; }
+    .rich-table th,.rich-table tbody tr:nth-child(even) { background:var(--ed-bg-subtle); }
   </style>
 </head>
 <body data-theme="light" class="min-h-screen antialiased">
@@ -879,6 +897,7 @@
 <script src="./courses-v5.js"></script>
 <script src="./tax.js"></script>
 <script src="./rich-index.js"></script>
+<script src="./reader-v6.js"></script>
 <script>
 const CHAPTERS = [
   { id: 'tx-futures', domain: 'tx', name: '1.1 期貨合約與量價' },
@@ -6996,6 +7015,7 @@ function toggleTheme() {
 }
 
 function switchView(view) {
+  if (currentView === 'reading' && view !== 'reading') RichReader.stop();
   if ((currentView === 'reading' && view !== 'reading' && location.hash.startsWith('#read')) ||
       (currentView === 'courses' && view !== 'courses' && location.hash.startsWith('#course/'))) {
     history.replaceState(null, '', location.pathname + location.search);
@@ -9733,6 +9753,8 @@ function sourceLink(code) {
   const num = code.slice(1);
   const chapter = num && !STUDY_SOURCES[code] && !ref.url ? ` 第 ${num} 章` : '';
   const label = escapeHtmlText(ref.label + chapter);
+  const reader = ref.url && RichReader.hashFor(ref.url);
+  if (reader) return `<a class="underline" href="${reader}">${label} · App 內閱讀</a>`;
   return ref.url
     ? `<a class="underline" href="${ref.url}" target="_blank" rel="noopener noreferrer">${label} ↗</a>`
     : label;
@@ -9754,12 +9776,15 @@ function readingProgress(article) {
 
 let remoteShelf = false;
 let catalogMatches = [];
+let catalogReturn = null;
 const readingInput = document.getElementById('reading-search');
 const readingCategory = document.getElementById('reading-category');
 const caption = document.getElementById('reading-caption');
 const localCaption = caption.textContent;
 function chooseShelf(external, syncRoute = true) {
   if (syncRoute) history.replaceState(null, '', external ? '#read/rich01' : '#read');
+  catalogReturn = null;
+  if (remoteShelf !== external) readingInput.value = '';
   remoteShelf = external;
   for (const id of ['read-local','read-remote']) {
     const button = document.getElementById(id);
@@ -9769,7 +9794,7 @@ function chooseShelf(external, syncRoute = true) {
     button.setAttribute('aria-pressed',String(selected));
   }
   caption.textContent = external
-    ? '市場先生公開索引，整理於 2026 年 12 月 23 日。可離線搜尋標題與分類，點選後連線前往原站。舊文的制度與優惠請核對適用日期。'
+    ? '點選文章即可在 App 內連線閱讀。標題與分類可離線搜尋，索引整理於 2026 年 12 月 23 日。舊文的制度與優惠請核對適用日期。'
     : localCaption;
   document.getElementById('lecture-links').classList.toggle('hidden',external);
   document.getElementById('tax-links').classList.toggle('hidden',external);
@@ -9788,13 +9813,12 @@ function showCatalogPage(page) {
   grid.replaceChildren();
   for (const [url,title,tags] of catalogMatches.slice(page*size,(page+1)*size)) {
     const card = document.createElement('a');
-    card.href = url;
+    card.href = RichReader.hashFor(url);
+    card.onclick = () => { catalogReturn = {page, y:window.scrollY}; };
     card.className = 'ed-card rounded-xl p-4 space-y-2 min-w-0';
-    card.target = '_blank';
-    card.rel = 'noopener noreferrer';
     const topic = document.createElement('div');
     topic.className = 'text-xs ed-muted';
-    topic.textContent = tags.join(' · ') + ' ↗';
+    topic.textContent = tags.join(' · ') + '　·　App 內閱讀';
     const heading = document.createElement('h2');
     heading.className = 'font-bold ed-ink leading-relaxed break-words';
     heading.textContent = title;
@@ -9912,13 +9936,23 @@ function renderLectureBody(article, prefix = 'lecture') {
 }
 
 function renderReading() {
-  const article = readingFor(location.hash.slice(6));
+  RichReader.stop();
   const detail = document.getElementById('reading-detail');
+  const entry = RichReader.fromHash(location.hash);
+  if (entry) {
+    document.getElementById('reading-index').classList.add('hidden');
+    detail.classList.remove('hidden');
+    RichReader.open(entry, detail);
+    return;
+  }
+  const article = readingFor(location.hash.slice(6));
   document.getElementById('reading-index').classList.toggle('hidden', !!article);
   detail.classList.toggle('hidden', !article);
   if (!article) {
     const external = location.hash === '#read/rich01';
+    detail.replaceChildren();
     if (remoteShelf !== external) chooseShelf(external, false);
+    else if (external && catalogReturn) showCatalogPage(catalogReturn.page);
     else filterReadings();
     return;
   }
@@ -9959,8 +9993,10 @@ function openStudyRoute() {
     switchView('courses');
     jumpLectureSection('course-stage');
   } else if (location.hash === '#read' || location.hash.startsWith('#read/')) {
+    const restore = location.hash === '#read/rich01' && remoteShelf && catalogReturn;
     switchView('reading');
-    window.scrollTo({top:0, behavior:'instant'});
+    window.scrollTo({top:restore ? restore.y : 0, behavior:'instant'});
+    if (!RichReader.fromHash(location.hash)) catalogReturn = null;
   } else if (currentView === 'reading' || currentView === 'courses') {
     switchView('encyclopedia');
   }
@@ -10601,7 +10637,7 @@ function applyMergedStateToUI(nextState) {
   updateQuizStats();
   renderFilterControls();
   applyFiltersAndRender();
-  if (currentView === 'reading') renderReading();
+  if (currentView === 'reading' && !RichReader.fromHash(location.hash)) renderReading();
   if (currentView === 'courses') renderCoursesView();
   if (currentView === 'sim') renderSimView();
   if (currentView === 'db') renderDbView();

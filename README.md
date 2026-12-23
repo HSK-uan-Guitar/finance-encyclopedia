@@ -27,7 +27,9 @@
 
 2026-12-23 查核。綜所稅使用 115、116 所得年度，遺產及贈與按事件年度切換。公式見 `tax.js`，各專題文末連到主管機關，地方稅率與個案資格須另查。實驗室 10 支援股利跨級距比較、逐筆一般股利補充保費與遺贈稅估算。
 
-`rich-index.js` 收錄市場先生公開索引 2,404 筆標題、分類及原文連結。[離線可查索引](https://hsk-uan-guitar.github.io/finance-encyclopedia/#read/rich01)，原文須連網。站內另有原創教材和練習。
+[市場先生文章](https://hsk-uan-guitar.github.io/finance-encyclopedia/#read/rich01) 收錄 2,404 筆可離線搜尋的標題與分類。點選後由 `reader-v6.js` 透過原站公開介面讀取單篇，在 App 中排版文字、表格及原站圖片。文中已收錄的市場先生文章可繼續在 App 內閱讀，站外連結只顯示文字。影片、互動工具和原網頁樣式不載入。
+
+原文需連網並受原站公開狀態限制。App 不將原文打包、同步或寫入離線快取。原文及圖片權利歸各權利人所有。
 
 ## [專題閱讀](https://hsk-uan-guitar.github.io/finance-encyclopedia/#read)
 
