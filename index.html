@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>財經百科</title>
-  <meta name="description" content="整合盤面期權籌碼、總體經濟、財報與初級會計、資產配置 ETF、個人理財與 73 檔標的資料庫的 387 詞互動學習 PWA App，含 63 篇專題、351 組公式算例、60 堂課程、10 大計算機、699 題題庫與 GitHub Gist 三端同步。" />
+  <meta name="description" content="整合盤面期權籌碼、總體經濟、財報與初級會計、資產配置 ETF、個人理財與 73 檔標的資料庫的 391 詞互動學習 PWA App，含 81 篇專題、355 組公式算例、78 堂課程、10 大計算機、909 題題庫與 GitHub Gist 三端同步。" />
   <meta name="theme-color" content="#120f1c" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -233,6 +233,15 @@
     .rich-table :is(th,td) { padding:.65rem .8rem; min-width:6.5rem; border:1px solid var(--ed-border); vertical-align:top; }
     .rich-table th,.rich-table tbody tr:nth-child(even) { background:var(--ed-bg-subtle); }
   </style>
+  <style>
+    #exam-dialog{margin:auto;width:min(95vw,48rem);max-width:100%;height:94vh;height:94dvh;max-height:100%;padding:0;overflow:hidden}
+    #exam-dialog[open]{display:flex;flex-direction:column}
+    #exam-dialog::backdrop{background:rgba(15,23,42,.65)}
+    body:has(#exam-dialog[open]){overflow:hidden}
+    #exam-sheet{overscroll-behavior:contain;overflow-wrap:anywhere;min-height:0}
+    #exam-sheet input{accent-color:var(--ed-accent)}
+    #exam-sheet label:has(:checked){outline:2px solid var(--ed-accent)}
+  </style>
 </head>
 <body data-theme="light" class="min-h-screen antialiased">
 
@@ -287,7 +296,7 @@
         <div class="flex items-center gap-2 shrink-0">
           <div class="hidden xl:flex items-center gap-2 px-3 py-1.5 rounded-lg ed-subtle text-xs">
             <span class="ed-muted">已學會</span>
-            <span id="header-progress-text" class="font-semibold tabular-nums ed-ink">0 / 387</span>
+            <span id="header-progress-text" class="font-semibold tabular-nums ed-ink">0 / 391</span>
             <div class="w-16 h-1.5 rounded-full overflow-hidden" style="background: var(--ed-border);">
               <div id="header-progress-bar" class="h-full transition-all duration-300" style="width: 0%; background: var(--ed-accent);"></div>
             </div>
@@ -313,10 +322,11 @@
         <div class="ed-surface rounded-2xl p-5 space-y-4">
           <h1 class="text-2xl font-bold ed-ink">專題閱讀</h1>
           <div class="flex flex-wrap gap-2" role="group" aria-label="閱讀來源">
-          <button id="read-local" onclick="chooseShelf(false)" class="ed-btn-primary text-sm rounded-xl px-4 py-2" aria-pressed="true">站內專題 · 63</button>
+          <button id="read-local" onclick="chooseShelf(false)" class="ed-btn-primary text-sm rounded-xl px-4 py-2" aria-pressed="true">站內專題 · 81</button>
           <button id="read-remote" onclick="chooseShelf(true)" class="ed-btn-ghost text-sm rounded-xl px-4 py-2" aria-pressed="false">市場先生原文 · 2,404</button>
           </div>
           <p id="reading-caption" class="ed-soft text-sm">站內講義與專題附推導、算例和練習，可離線閱讀。台灣稅制專題查核至 2026 年 12 月 23 日。</p>
+          <a class="block p-3 rounded-xl ed-btn-primary text-sm font-semibold" href="#analyst">證券投資分析人員 · 四科講義與計時模考 →</a>
           <details id="guide-menu" class="ed-subtle rounded-xl p-4 text-sm ed-ink">
             <summary class="cursor-pointer font-semibold">投資與理財講義 · 8 篇可離線閱讀</summary>
             <div id="guide-links" class="grid sm:grid-cols-2 gap-3 mt-4 leading-relaxed"></div>
@@ -371,7 +381,8 @@
               把理財規劃、經濟學、財報會計、資產配置與盤面期權串成一套投資系統
             </h1>
             <p class="text-sm sm:text-base ed-soft leading-relaxed">
-              <a class="font-bold underline" href="#read">讀 63 篇講義與專題，練習課後題 →</a><br>六大領域共 <span id="hero-total-count" class="font-semibold tabular-nums ed-ink">387</span> 個詞條，所有數值與比率均附 <strong class="ed-ink">清楚定義＋公式變數＋一步步計算範例</strong>。不想學的名詞可隨時點下方 <strong class="ed-ink">「自訂詞庫」</strong> 一鍵勾選隱藏（同步排除對應考題）。
+              <a class="font-bold underline" href="#analyst">證券投資分析人員 · 四科備考與模擬測驗 →</a><br>
+              <a class="font-bold underline" href="#read">讀 81 篇講義與專題，練習課後題 →</a><br>六大領域共 <span id="hero-total-count" class="font-semibold tabular-nums ed-ink">391</span> 個詞條，所有數值與比率均附 <strong class="ed-ink">清楚定義＋公式變數＋一步步計算範例</strong>。不想學的名詞可隨時點下方 <strong class="ed-ink">「自訂詞庫」</strong> 一鍵勾選隱藏（同步排除對應考題）。
             </p>
             <div class="flex flex-wrap items-center gap-2 pt-1 text-xs">
               <span class="ed-pill pill-tx">模組一・盤面期權與技術籌碼</span>
@@ -454,7 +465,7 @@
       <!-- Results Summary & Term Cards Grid -->
       <div class="flex flex-wrap items-center justify-between gap-2 text-xs ed-muted px-1">
         <div class="flex items-center gap-2">
-          <span id="results-count" class="tabular-nums">顯示 387 個詞條</span>
+          <span id="results-count" class="tabular-nums">顯示 391 個詞條</span>
           <span id="hidden-badge" class="hidden ed-pill pill-warn cursor-pointer" onclick="openManageModal()">已隱藏 0 詞（點此管理）</span>
         </div>
         <div class="flex items-center gap-3">
@@ -477,15 +488,69 @@
 
     <!-- ==================== VIEW 1.5: SYSTEMATIC COURSES ==================== -->
     <section id="view-courses" class="hidden space-y-6">
+      <section class="ed-surface rounded-2xl p-5 sm:p-7 space-y-4" id="analyst-hub" tabindex="-1">
+        <div>
+          <h2 class="text-xl font-bold ed-ink">證券投資分析人員 · 四科備考</h2>
+          <p class="text-sm ed-soft mt-2 leading-relaxed">18 堂進階課，每堂附講義、案例與練習。各科有一份 90 分鐘原創模擬卷，每課另有 3 題獨立練習。交卷後依弱項回讀講義，申論可分步自評。</p>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div class="rounded-xl ed-subtle p-4 space-y-2">
+            <h3 class="font-bold ed-ink">證券交易相關法規與實務</h3>
+            <p class="text-xs ed-muted">4 堂課 · 28 題單選 ＋ 3 題申論或計算</p>
+            <div class="flex gap-2 items-center flex-wrap text-sm">
+              <button id="ctrack-law" onclick="selectCourseTrack('law')" class="ed-btn-ghost rounded-lg px-3 py-2">上課 <span>0 / 4</span></button>
+              <button data-mock="law" class="ed-btn-primary rounded-lg px-3 py-2">開始模考</button>
+            </div>
+          </div>
+          <div class="rounded-xl ed-subtle p-4 space-y-2">
+            <h3 class="font-bold ed-ink">投資學</h3>
+            <p class="text-xs ed-muted">5 堂課 · 28 題單選 ＋ 3 題申論或計算</p>
+            <div class="flex gap-2 items-center flex-wrap text-sm">
+              <button id="ctrack-invest" onclick="selectCourseTrack('invest')" class="ed-btn-ghost rounded-lg px-3 py-2">上課 <span>0 / 5</span></button>
+              <button data-mock="invest" class="ed-btn-primary rounded-lg px-3 py-2">開始模考</button>
+            </div>
+          </div>
+          <div class="rounded-xl ed-subtle p-4 space-y-2">
+            <h3 class="font-bold ed-ink">會計及財務分析</h3>
+            <p class="text-xs ed-muted">5 堂課 · 35 題單選 ＋ 3 題申論或計算</p>
+            <div class="flex gap-2 items-center flex-wrap text-sm">
+              <button id="ctrack-reports" onclick="selectCourseTrack('reports')" class="ed-btn-ghost rounded-lg px-3 py-2">上課 <span>0 / 5</span></button>
+              <button data-mock="reports" class="ed-btn-primary rounded-lg px-3 py-2">開始模考</button>
+            </div>
+          </div>
+          <div class="rounded-xl ed-subtle p-4 space-y-2">
+            <h3 class="font-bold ed-ink">總體經濟及金融市場</h3>
+            <p class="text-xs ed-muted">4 堂課 · 35 題單選 ＋ 3 題申論或計算</p>
+            <div class="flex gap-2 items-center flex-wrap text-sm">
+              <button id="ctrack-economy" onclick="selectCourseTrack('economy')" class="ed-btn-ghost rounded-lg px-3 py-2">上課 <span>0 / 4</span></button>
+              <button data-mock="economy" class="ed-btn-primary rounded-lg px-3 py-2">開始模考</button>
+            </div>
+          </div>
+        </div>
+        <details class="text-sm ed-soft leading-relaxed">
+          <summary class="cursor-pointer font-bold ed-ink">考試規則、報考資格與尚待補強的範圍</summary>
+          <div class="space-y-2 pt-3">
+            <p>依證基會 115 年第 3 次筆試簡章第十類及該次公開試卷設計。每科選擇 70 分，申論或計算 30 分。各科滿 60 分及格，分科成績自測驗日起保留兩年。其他梯次題數可能改變，請查當次簡章。申論配分細項與解答為本站編寫。</p>
+            <p>報考須具備相應資格及工作經驗。該次簡章列專科以上畢業並具兩年以上證券相關工作經驗，或符合所列高考、投信投顧業務員測驗合格、證券商高級業務員資格其中一路徑並具一年以上相關經驗。請核對證明文件與有效期限。</p>
+            <p>法規科含投信投顧相關法規及自律規範。本版聚焦公司法、證交法及投信投顧法核心條文。考前另補事業設置與管理、境外基金、同業公會自律及廣告規範。投資學另練交易制度、產業與稅負分析。會計另補關係人、無形資產及衍生工具揭露，依當次考試前一年金管會認可的準則核對。總經另讀近期央行政策、景氣燈號及金融時事。</p>
+            <p>啟動模考後，即使離開仍計時，回到該科可續答或查看到期結果。答案草稿與申論自評僅保留在本機。未作答的模考題不會出現在隨機練習。交卷後有作答的選擇題會更新學習進度與錯題本。完整模考包含自訂隱藏的詞條。</p>
+            <div class="flex flex-wrap gap-4 underline">
+              <a href="https://www.sfi.org.tw/Node?id=216" target="_blank" rel="noopener noreferrer">證基會簡章</a>
+              <a href="https://www.sfi.org.tw/Node?id=217" target="_blank" rel="noopener noreferrer">官方近期試題</a>
+            </div>
+          </div>
+        </details>
+      </section>
+
       <div class="ed-surface rounded-2xl p-5 sm:p-7 space-y-4">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
-            <h2 class="text-xl sm:text-2xl font-bold ed-ink">系統課程 · 六大領域 60 堂</h2>
+            <h2 class="text-xl sm:text-2xl font-bold ed-ink">系統課程 · 基礎與進階共 78 堂</h2>
             <p class="text-sm ed-soft mt-1">選擇領域與課次，從推導和算例進入課內研讀。每堂附觀念自測與計算練習，完成進度可自行標記。</p>
           </div>
           <div class="px-3.5 py-2 rounded-xl ed-subtle text-xs shrink-0 flex items-center gap-2.5">
             <span class="ed-muted">課程完成度</span>
-            <strong id="course-progress-text" class="tabular-nums ed-ink">0 / 60 堂</strong>
+            <strong id="course-progress-text" class="tabular-nums ed-ink">0 / 78 堂</strong>
           </div>
         </div>
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2 pt-1">
@@ -565,7 +630,7 @@
           <div>
             <h2 class="text-xl sm:text-2xl font-bold ed-ink">全方位實戰測驗與動手練習中心</h2>
             <p class="text-sm ed-soft mt-1">
-              共 <span id="quiz-total-active" class="font-semibold tabular-nums ed-ink">595</span> 題選擇題庫 ＋ <strong>8 題借貸分錄實作</strong> ＋ <strong>78 題數字計算填答</strong> ＋ <strong>6 大綜合情境案例（18 小題）</strong>（合計 <span id="quiz-total-all">699</span> 題練習）。
+              共 <span id="quiz-total-active" class="font-semibold tabular-nums ed-ink">775</span> 題選擇題庫 ＋ <strong>8 題借貸分錄實作</strong> ＋ <strong>96 題數字計算填答</strong> ＋ <strong>6 大綜合情境案例（18 小題）</strong>＋ <strong>12 題模考申論與計算</strong>（合計 <span id="quiz-total-all">909</span> 題練習）。
             </p>
           </div>
           <div class="flex items-center gap-2.5 text-xs shrink-0">
@@ -584,11 +649,12 @@
           </div>
         </div>
 
+        <a class="block underline ed-ink font-bold" href="#analyst">證券投資分析人員 · 四科 90 分鐘模考與申論自評 →</a>
         <!-- 4 Practice Format Tabs -->
         <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-2 pt-3 border-t ed-border">
-          <button onclick="selectQuizSubtab('mcq')" id="qsub-mcq" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold ed-btn-ghost cursor-pointer text-left sm:text-center">1. 精選選擇題庫（595 題）</button>
+          <button onclick="selectQuizSubtab('mcq')" id="qsub-mcq" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold ed-btn-ghost cursor-pointer text-left sm:text-center">1. 精選選擇題庫（775 題）</button>
           <button onclick="selectQuizSubtab('journal')" id="qsub-journal" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold ed-btn-ghost cursor-pointer text-left sm:text-center">2. 初會借貸分錄實作（8 題）</button>
-          <button onclick="selectQuizSubtab('calc')" id="qsub-calc" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold ed-btn-ghost cursor-pointer text-left sm:text-center">3. 實戰數字計算填答（78 題）</button>
+          <button onclick="selectQuizSubtab('calc')" id="qsub-calc" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold ed-btn-ghost cursor-pointer text-left sm:text-center">3. 實戰數字計算填答（96 題）</button>
           <button onclick="selectQuizSubtab('cases')" id="qsub-cases" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold ed-btn-ghost cursor-pointer text-left sm:text-center">4. 微型綜合情境診斷（6 案）</button>
         </div>
 
@@ -600,7 +666,7 @@
       <div id="quiz-panel-mcq" class="space-y-5">
         <div class="ed-surface rounded-2xl p-4 sm:p-5 space-y-3.5">
           <div class="flex flex-wrap items-center justify-between gap-2">
-            <div class="text-xs font-bold uppercase tracking-wider ed-muted">自訂出題條件（支援 41 個小章節精準刷題）</div>
+            <div class="text-xs font-bold uppercase tracking-wider ed-muted">自訂出題條件（42 個章節，尚未作答的模考題保留至考試）</div>
             <div class="flex flex-wrap items-center gap-1.5 text-xs">
               <button onclick="startCustomQuiz('wrong')" class="px-3 py-1.5 rounded-lg font-semibold ed-btn-ghost cursor-pointer" style="color: var(--ed-red); border-color: var(--ed-red);">
                 只練錯題本 (<span id="wrong-btn-count">0</span>)
@@ -911,6 +977,7 @@
 <script src="./rich-index.js"></script>
 <script src="./market-v7.js"></script>
 <script src="./guides-v8.js"></script>
+<script src="./analyst-v9.js"></script>
 <script src="./reader-v8.js"></script>
 <script>
 const CHAPTERS = [
@@ -7034,7 +7101,7 @@ function switchView(view) {
     document.getElementById('reading-detail').replaceChildren();
   }
   if ((currentView === 'reading' && view !== 'reading' && location.hash.startsWith('#read')) ||
-      (currentView === 'courses' && view !== 'courses' && location.hash.startsWith('#course/'))) {
+      (currentView === 'courses' && view !== 'courses' && (location.hash.startsWith('#course/') || location.hash === '#analyst'))) {
     history.replaceState(null, '', location.pathname + location.search);
   }
   currentView = view;
@@ -9090,6 +9157,20 @@ function renderChecklistPanel() {
 }
 
 /* ==================== SYSTEMATIC COURSES ==================== */
+for (const btn of document.querySelectorAll('[data-mock]')) {
+  const list = document.createElement('details');
+  list.className = 'text-sm ed-soft space-y-2 leading-relaxed';
+  list.innerHTML = '<summary class="cursor-pointer">查看各課主題</summary>';
+  for (const course of COURSES.filter(c=>c.track===btn.dataset.mock)) {
+    const a = document.createElement('a');
+    a.className = 'block underline';
+    a.href = '#course/'+course.id.slice(2);
+    a.dataset.courseLink = course.id;
+    a.textContent = course.num+'　'+course.title;
+    list.append(a);
+  }
+  btn.parentElement.after(list);
+}
 function showCourseOverview() {
   if (currentView !== 'courses') {
     history.pushState(null, '', '#course/' + currentCourseId.slice(2));
@@ -9131,6 +9212,10 @@ function renderCourseProgress() {
     const list = COURSES.filter(c => c.track === track);
     btn.querySelector('span').textContent = count(list) + ' / ' + list.length;
   }
+  for (const item of document.querySelectorAll('#analyst-hub [data-course-link]')) {
+    const c = COURSES.find(c=>c.id===item.dataset.courseLink);
+    item.textContent = (done.has(c.id)?'✓ ':'') + c.num + '　' + c.title;
+  }
   const track = COURSES.filter(c => c.track === currentCourseTrack);
   const select = document.getElementById('course-picker');
   select.innerHTML = track.map(c => `<option value="${c.id}">${done.has(c.id) ? '✓ ' : ''}${c.num}　${escapeHtmlText(c.title)}</option>`).join('');
@@ -9155,11 +9240,11 @@ function renderCoursesView() {
   const track = COURSES.filter(c => c.track === currentCourseTrack);
   const idx = track.findIndex(c => c.id === currentCourseId);
   const lesson = track[idx];
-  const dm = DOMAIN_META[lesson.track];
+  const dm = DOMAIN_META[lesson.domain || lesson.track];
   const esc = escapeHtmlText;
   const { body, contents } = renderLectureBody(lesson, 'course');
   const [reading, ...more] = lesson.readings.map(readingFor);
-  const study = renderLectureBody(reading, 'case-reading');
+  const study = renderLectureBody(reading.caseBody ? {body:reading.caseBody} : reading, 'case-reading');
   const terms = lesson.terms.filter(id => !getHiddenSet().has(id)).map(id => TERM_MAP[id]);
   const mark = `<button data-complete onclick="toggleCourseComplete('${lesson.id}')" class="px-3 py-2 rounded-lg text-sm ed-btn-ghost"></button>`;
   const guide = MARKET_GUIDES.find(g => g.course === lesson.id);
@@ -9170,7 +9255,7 @@ function renderCoursesView() {
   document.getElementById('course-stage').innerHTML = `
     <div class="space-y-3">
       <div class="flex flex-wrap items-center gap-2">
-        <span class="ed-pill ${dm.pillClass}">${dm.label}</span>
+        <span class="ed-pill ${dm.pillClass}">${EXAM_SUBJECTS[lesson.track] || dm.label}</span>
         <span class="text-xs ed-muted">${lesson.num} ／ 共 ${track.length} 堂</span>
         <button onclick="showCourseOverview()" class="text-xs underline ed-soft">切換課程</button>
       </div>
@@ -9185,9 +9270,9 @@ function renderCoursesView() {
     ${contents}
     <div id="course-body" class="space-y-4">${body}</div>
     <details id="course-application" tabindex="-1" class="border-t border-b ed-border py-5" open>
-      <summary class="cursor-pointer text-base ed-ink font-bold leading-relaxed">課內研讀 · ${esc(reading.title)}</summary>
+      <summary class="cursor-pointer text-base ed-ink font-bold leading-relaxed">課內研讀 · ${esc(reading.caseTitle || reading.title)}</summary>
       <div class="mt-4 space-y-4">
-        <p class="text-xs ed-muted leading-relaxed">選自站內專題，以下採另一組假設與數據。${reading.checked ? '制度查核日 ' + reading.checked : ''}</p>
+        <p class="text-xs ed-muted leading-relaxed">選自站內講義與專題，案例採教學假設。${reading.checked ? '制度查核日 ' + reading.checked : ''}</p>
         ${study.contents}${study.body}
         ${openReading(reading)}
         <details class="text-sm ed-muted space-y-2">
@@ -9209,6 +9294,10 @@ function renderCoursesView() {
         <p class="ed-ink leading-relaxed">${esc(lesson.question)}</p>
         <details class="text-sm leading-loose ed-soft"><summary class="cursor-pointer font-bold">查看推理過程</summary>${esc(lesson.answer)}</details>
       </div>
+      ${reading.track ? `<div class="flex gap-3 text-sm flex-wrap">
+        <button class="ed-btn-primary p-3 rounded-lg disabled:opacity-50" ${readingQuestions(reading).length ? "" : "disabled"} onclick="practiceReading('${reading.id}')">本課選擇練習 · ${readingQuestions(reading).length} 題</button>
+        <a class="underline ed-soft self-center" href="#analyst">回四科模考</a>
+      </div>` : ''}
       ${buildCalcCardHtml(lesson.calc,'course-')}
     </div>
     ${terms.length ? `<div class="space-y-3">
@@ -9218,7 +9307,7 @@ function renderCoursesView() {
     ${more.length ? '<div class="space-y-2"><h2 class="ed-ink font-bold">延伸閱讀</h2>' + more.map(openReading).join('') + '</div>' : ''}
     <div class="border-t ed-border pt-4 flex flex-wrap gap-2 items-center justify-between text-sm">
       ${mark}
-      <button class="underline ed-soft" onclick="jumpToDomainQuiz('${lesson.track}');window.scrollTo(0,0)">本領域選擇題 →</button>
+      ${reading.track ? openReading(reading) : `<button class="underline ed-soft" onclick="jumpToDomainQuiz('${lesson.track}');window.scrollTo(0,0)">本領域選擇題 →</button>`}
     </div>
     <div class="flex flex-wrap items-center justify-between gap-2 text-sm">
       ${back ? `<a class="px-3 py-2 rounded-lg ed-btn-ghost" href="${link(back)}">← 上一課</a>` : ''}
@@ -9456,7 +9545,7 @@ function renderCalcDrillsPanel() {
     <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b ed-border">
       <div>
         <h3 class="text-lg font-bold ed-ink">六大領域：${CALC_DRILLS.length} 道實戰數字計算填答</h3>
-        <p class="text-xs sm:text-sm ed-soft mt-0.5">含 60 堂系統課程的同題練習，兩處共用作答進度。已完成 <strong class="ed-ink">${doneCnt} / ${CALC_DRILLS.length}</strong> 題。</p>
+        <p class="text-xs sm:text-sm ed-soft mt-0.5">含 78 堂系統課程的同題練習，兩處共用作答進度。已完成 <strong class="ed-ink">${doneCnt} / ${CALC_DRILLS.length}</strong> 題。</p>
       </div>
     </div>
     <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">${CALC_DRILLS.map(d => buildCalcCardHtml(d, 'tab-')).join('')}</div>
@@ -9488,10 +9577,14 @@ function selectQuizSubtab(sub) {
   else if (sub === 'cases') renderCasesPanel();
 }
 
+function availablePracticeBank() {
+  return getActiveQuizBank().filter(q=>!q.subject || appState.answeredMap[q.id]);
+}
+
 function onQuizDomainChange() {
   const dom = document.getElementById('qf-domain').value;
   const chSel = document.getElementById('qf-chapter');
-  const bank = getActiveQuizBank();
+  const bank = availablePracticeBank();
   const visibleChaps = dom === 'all' ? CHAPTERS : CHAPTERS.filter(c => c.domain === dom);
   chSel.innerHTML = `<option value="all">全部章節</option>` + visibleChaps.map(c => {
     const cnt = bank.filter(q => TERM_MAP[q.termId]?.chapter === c.id).length;
@@ -9519,7 +9612,7 @@ function updateQuizStats() {
   if (accEl) accEl.textContent = accStr;
   if (wrongEl) wrongEl.textContent = activeWrong.length;
   if (totalEl) totalEl.textContent = activeBank.length;
-  document.getElementById('quiz-total-all').textContent = activeBank.length + JOURNAL_DRILLS.length + CALC_DRILLS.length + CASE_STUDIES.reduce((n, c) => n + c.questions.length, 0);
+  document.getElementById('quiz-total-all').textContent = activeBank.length + EXAM_ESSAYS.length + JOURNAL_DRILLS.length + CALC_DRILLS.length + CASE_STUDIES.reduce((n, c) => n + c.questions.length, 0);
   if (wrongBtnCnt) wrongBtnCnt.textContent = activeWrong.length;
   if (qsubMcq) qsubMcq.textContent = `1. 精選選擇題庫（${activeBank.length} 題）`;
 
@@ -9580,7 +9673,8 @@ function shuffleArr(arr) {
 }
 
 function startCustomQuiz(mode) {
-  const bank = getActiveQuizBank();
+  // Preserve unseen mock items for the timed papers. Answered ones can be reviewed.
+  const bank = availablePracticeBank();
   let pool = [];
 
   if (mode === 'wrong') {
@@ -9714,6 +9808,16 @@ function renderQuizQuestion() {
   `;
 }
 
+function recordQuizChoice(q,isRight) {
+  appState.answeredMap[q.id] = isRight ? 'right' : 'wrong';
+  if (isRight) {
+    appState.correctCount++;
+    appState.wrongIds = appState.wrongIds.filter(id => id !== q.id);
+  } else {
+    if (!appState.wrongIds.includes(q.id)) appState.wrongIds.push(q.id);
+  }
+}
+
 function submitQuizAnswer(chosenIdx) {
   if (quizAnswered) return;
   quizAnswered = true;
@@ -9721,14 +9825,8 @@ function submitQuizAnswer(chosenIdx) {
   const q = quizQueue[quizIndex];
   const isRight = chosenIdx === q.ans;
 
-  appState.answeredMap[q.id] = isRight ? 'right' : 'wrong';
-  if (isRight) {
-    quizSessionCorrect++;
-    appState.correctCount++;
-    appState.wrongIds = appState.wrongIds.filter(id => id !== q.id);
-  } else {
-    if (!appState.wrongIds.includes(q.id)) appState.wrongIds.push(q.id);
-  }
+  if (isRight) quizSessionCorrect++;
+  recordQuizChoice(q,isRight);
   saveState();
   updateQuizStats();
 
@@ -9790,7 +9888,7 @@ function readingFor(id) {
 }
 
 function readingQuestions(article) {
-  if (article.slug) return getActiveQuizBank().filter(q => q.reading === article.id);
+  if (article.slug || article.track) return getActiveQuizBank().filter(q => !q.subject && q.reading === article.id);
   return getActiveQuizBank().filter(q => !q.topic && article.terms.includes(q.termId) && (!q.reading || q.reading === article.id));
 }
 
@@ -10116,6 +10214,7 @@ function renderReading() {
       <span>${readingProgress(article)}</span>
     </div>
     <h1 class="text-2xl sm:text-3xl ed-ink font-bold leading-snug">${article.title}</h1>
+    ${article.track ? `<div class="flex flex-wrap gap-3 text-sm ed-soft underline"><a href="#course/${article.course.slice(2)}">前往課程與計算練習</a><a href="#analyst">四科模考</a></div>` : ''}
     ${article.slug ? `<div class="text-sm ed-soft leading-relaxed">財經百科原創講義 · 文末附練習與線上原文<br><a class="underline" href="#course/${article.course.slice(2)}">搭配課程 · ${escapeHtmlText(COURSES.find(c=>c.id===article.course).title)} →</a></div>` : ''}
     ${article.checked ? '<p class="text-xs ed-muted">制度查核日 ' + article.checked + ' · 文末附主管機關資料，請按適用年度核對。</p>' : ''}
     ${contents}
@@ -10136,7 +10235,10 @@ function renderReading() {
 
 function openStudyRoute() {
   closeTermModal();
-  if (location.hash.startsWith('#course/')) {
+  if (location.hash === '#analyst') {
+    switchView('courses');
+    jumpLectureSection('analyst-hub');
+  } else if (location.hash.startsWith('#course/')) {
     const lesson = COURSES.find(c => c.id === 'c-' + location.hash.slice(8)) || COURSES[0];
     currentCourseTrack = lesson.track;
     currentCourseId = lesson.id;
@@ -11113,8 +11215,24 @@ applyFiltersAndRender();
 switchView('encyclopedia');
 startCustomQuiz('custom');
 isBootingApp = false;
-if (location.hash.startsWith('#read') || location.hash.startsWith('#course/')) openStudyRoute();
+if (location.hash==='#analyst' || location.hash.startsWith('#read') || location.hash.startsWith('#course/')) openStudyRoute();
 initSyncAndPwa();
 </script>
+<dialog id="exam-dialog" aria-labelledby="exam-name" class="ed-surface rounded-2xl">
+  <div class="border-b ed-border p-3 space-y-2">
+    <div class="flex items-center justify-between gap-2">
+      <h2 id="exam-name" class="font-bold text-sm ed-ink"></h2>
+      <div class="flex gap-2 shrink-0 text-sm">
+        <button id="exam-action" class="ed-btn-primary rounded-lg py-2 px-3">交卷</button>
+        <button id="exam-close" class="ed-btn-ghost rounded-lg py-2 px-3">關閉</button>
+      </div>
+    </div>
+    <div id="exam-score" class="font-bold text-sm ed-ink tabular-nums"></div>
+    <div id="exam-warning" class="text-xs ed-muted"></div>
+  </div>
+  <div id="exam-sheet" class="p-4 sm:p-6 space-y-5 ed-soft text-base leading-relaxed overflow-y-auto"></div>
+</dialog>
+<script src="./exam-v9.js"></script>
+<script>AnalystExam.refresh();</script>
 </body>
 </html>

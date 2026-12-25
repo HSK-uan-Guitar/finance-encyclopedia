@@ -3,11 +3,11 @@ const assert = require('node:assert/strict');
 const { readFileSync } = require('node:fs');
 const { runInNewContext } = require('node:vm');
 const html = readFileSync('index.html', 'utf8');
-const study = readFileSync('study-v4.js', 'utf8') + '\n' + readFileSync('courses-v5.js', 'utf8') + '\n' + readFileSync('market-v7.js','utf8') + '\n' + readFileSync('guides-v8.js','utf8');
+const study = readFileSync('study-v4.js', 'utf8') + '\n' + readFileSync('courses-v5.js', 'utf8') + '\n' + readFileSync('market-v7.js','utf8') + '\n' + readFileSync('guides-v8.js','utf8') + '\n' + readFileSync('analyst-v9.js','utf8');
 const app = html.split('<script>')[1].split('</script>')[0];
 const scope = {};
 runInNewContext(study + app.split('const STORAGE_KEY')[0] + `
-  Object.assign(this, {MARKET_GUIDES, MARKET_QUESTIONS, MARKET_TOPICS, marketTopicFor, COURSES, CHAPTERS, ALL_TERMS, TERM_MAP, QUIZ_BANK, FORMULA_GUIDE, READINGS,
+  Object.assign(this, {ANALYST_UNITS, EXAM_ESSAYS, MARKET_GUIDES, MARKET_QUESTIONS, MARKET_TOPICS, marketTopicFor, COURSES, CHAPTERS, ALL_TERMS, TERM_MAP, QUIZ_BANK, FORMULA_GUIDE, READINGS,
     STUDY_TERMS, STUDY_SOURCES, STUDY_QUESTIONS, JOURNAL_DRILLS, CALC_DRILLS, CASE_STUDIES});
 `, scope);
 const { COURSES, CHAPTERS, ALL_TERMS, TERM_MAP, QUIZ_BANK, FORMULA_GUIDE, READINGS,
@@ -36,7 +36,7 @@ for (const q of STUDY_QUESTIONS) {
   assert(['觀念題', '計算題', '情境判讀'].includes(q.type), q.id);
 }
 assert.equal(new Set(STUDY_QUESTIONS.map(q => q.q)).size, STUDY_QUESTIONS.length);
-const exercises = QUIZ_BANK.length + JOURNAL_DRILLS.length + CALC_DRILLS.length
+const exercises = scope.EXAM_ESSAYS.length + QUIZ_BANK.length + JOURNAL_DRILLS.length + CALC_DRILLS.length
   + CASE_STUDIES.reduce((sum, c) => sum + c.questions.length, 0);
 const counts = [ALL_TERMS.length, Object.keys(FORMULA_GUIDE).length, READINGS.length, exercises];
 const manifest = JSON.parse(readFileSync('manifest.webmanifest', 'utf8'));
@@ -45,7 +45,7 @@ assert(readFileSync('sw.js', 'utf8').includes("'./study-v4.js'"));
 console.log({ terms: counts[0], formulas: counts[1], articles: counts[2], exercises });
 
 const sw = readFileSync('sw.js', 'utf8');
-for (const file of ['study-v4.js', 'courses-v5.js', 'tax.js', 'rich-index.js', 'market-v7.js', 'guides-v8.js', 'reader-v8.js']) {
+for (const file of ['study-v4.js', 'courses-v5.js', 'tax.js', 'rich-index.js', 'market-v7.js', 'guides-v8.js', 'reader-v8.js', 'analyst-v9.js', 'exam-v9.js']) {
   assert(html.includes('./' + file) && sw.includes('./' + file), file);
 }
 const index = runInNewContext(readFileSync('rich-index.js', 'utf8') + '\nRICH_INDEX');
@@ -125,6 +125,10 @@ console.log('Lecture sources, dedicated questions and tables passed.');
 
 // Each row independently recomputes the exercise answers in lesson order.
 const courseAnswers = {
+  law: [(930-60)*2/3,35-26,100*(26-18),1140*.8],
+  invest: [100*24**2/(12**2+24**2),12-3-1.4*8,3*1.04/.06,-8000000*4.5*.003,4000*.6/300],
+  reports: [32-(24-29),960*2/3+750-1080*2/3,(960+100*.8)/400,7-1-40*.12,800/200],
+  economy: [75*.8/(1-.8*.75+.1),(97.4-4*.95)/104,500*1.25/.4,32.4*1.02/1.08],
   acct: [80+32-27, 36*8/12, 80*(35-36+3+2), 65-48+21, 950*1.08-50, 90+18+7-12, 78-300*.04, 480+.25*(120-40), 85+12-9],
   fin: [1000*.36-800*.4-15, (3650*8-2190*5)/365, 150*.8-900*.09, (720+200+60-80)/150, 200*1.02/.06, 300000/(150-90), (200*9+160*3)/12, 200-(880-760)],
   macro: [(84+68/2)/2, 100*(1.071/1.05-1), 110-75, 312000/10400, 500+120-20+90+80-110, 36/(2000-1880)*100, 80/.4, 2400000/160*32],
@@ -148,15 +152,15 @@ for (const [track,answers] of Object.entries(courseAnswers)) {
       width = cells;
     }
     const d = c.calc;
-    assert(CALC_DRILLS.includes(d) && d.domain === track && c.terms.includes(d.termId), c.id);
+    assert(CALC_DRILLS.includes(d) && d.domain === (c.domain || track) && c.terms.includes(d.termId), c.id);
     assert(d.steps && d.prompt && d.unit && Math.abs(d.answer-answers[i])<1e-6, c.id);
   });
 }
-assert.equal(COURSES.length,60);
+assert.equal(COURSES.length,78);
 assert.equal(new Set(COURSES.map(c => c.calc.prompt)).size,COURSES.length);
-assert.equal(CALC_DRILLS.length,78);
+assert.equal(CALC_DRILLS.length,96);
 assert(manifest.description.includes(COURSES.length+' 堂'));
-console.log('Course IDs, readings, tables and all 60 calculation answers passed.');
+console.log('Course IDs, readings, tables and all 78 calculation answers passed.');
 
 const {MARKET_QUESTIONS, MARKET_TOPICS, marketTopicFor} = scope;
 assert.equal(MARKET_TOPICS.length,25);
@@ -199,3 +203,29 @@ for (const guide of guides) {
 }
 assert(!/RichOffline|offline-v7|rich-download|rich-pictures/.test(html+sw));
 console.log('All eight offline guides link to an online source, course and three original questions.');
+
+assert.equal(exercises,909);
+assert.equal(QUIZ_BANK.length,775);
+assert.equal(READINGS.length,81);
+assert.equal(CHAPTERS.length,42);
+assert.equal(ALL_TERMS.length,391);
+assert.equal(Object.keys(FORMULA_GUIDE).length,355);
+assert.equal(scope.ANALYST_UNITS.reduce((n,u)=>n+u.practice.length,0),54);
+assert(!/innerHTML\s*=\s*paper\.drafts/.test(readFileSync('exam-v9.js','utf8')));
+assert.equal(scope.ANALYST_UNITS.length,18);
+assert.equal(new Set(scope.EXAM_ESSAYS.map(w=>w.id)).size,12);
+for(const [subject,count] of Object.entries({law:28,invest:28,reports:35,economy:35})) {
+  const paper = QUIZ_BANK.filter(q=>q.subject===subject);
+  assert.equal(paper.length,count);
+  assert(paper.every(q=>READINGS.find(a=>a.id===q.reading)?.track===subject && q.options[q.ans] && q.explain));
+  const written = scope.EXAM_ESSAYS.filter(w=>w.subject===subject);
+  assert.equal(written.length,3);
+  assert(written.every(w=>w.rubric.length===3 && w.rubric.every(Boolean) && READINGS.find(a=>a.id===w.reading)?.track===subject));
+  for (const a of READINGS.filter(a=>a.track===subject)) {
+    assert(a.body.join('').length>=950 && a.caseBody.length>4,a.id);
+    assert.equal(dedicated.filter(q=>!q.subject && q.reading===a.id).length,3);
+    assert(paper.filter(q=>q.reading===a.id).length>=5,a.id);
+    assert(COURSES.find(c=>c.id===a.course)?.readings.includes(a.id),a.id);
+  }
+}
+console.log('Four timed papers match the 115-3 format. All 126 choices and 12 rubrics are linked.');

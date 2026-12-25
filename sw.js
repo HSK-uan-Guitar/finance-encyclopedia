@@ -1,4 +1,4 @@
-const CACHE_NAME = 'finance-encyclopedia-v8';
+const CACHE_NAME = 'finance-encyclopedia-v9';
 const APP_SHELL = [
   './',
   './index.html',
@@ -8,6 +8,8 @@ const APP_SHELL = [
   './rich-index.js',
   './market-v7.js',
   './guides-v8.js',
+  './analyst-v9.js',
+  './exam-v9.js',
   './reader-v8.js',
   './manifest.webmanifest',
   './icon.svg',
